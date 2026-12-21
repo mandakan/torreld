@@ -3,15 +3,13 @@
 // ("Copy"). Two kinds of finding:
 //
 //   error    a banned phrase or character, in any pack. Fails the run.
-//   budget   a string longer than its field allows. Fails the run for a pack
-//            that has been through the copy pass; only reported for a pack
-//            listed in NOT_YET_TRIMMED.
+//   budget   a string longer than its field allows. Fails the run, except
+//            for the few safety rules listed in SAFETY_ROOM.
 //
 // A machine can catch padding words and length. It cannot tell whether a
 // sentence is needed: that is the review in the new-pack skill.
 //
 //   node scripts/copy-lint.mjs            check src/packs
-//   node scripts/copy-lint.mjs --report   also list every budget overrun
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,14 +17,15 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const packDir = join(root, "src", "packs");
-const report = process.argv.includes("--report");
 
-// Packs written before the copy pass. Remove a pack from this list in the
-// change that trims it; never add one.
-const NOT_YET_TRIMMED = new Set([
-  "draw", "grip-conditioning", "grip-first", "movement", "non-standard-starts",
-  "one-hand", "reloads", "stage-planning", "transitions", "trigger-control",
-]);
+// A string that holds a safety rule may run over its field's budget when the
+// rule does not fit: a safety step is never cut to make a number. Each entry
+// names the pack, the field, how the string begins and its own ceiling. Add
+// one only for a safety rule, and say which in the pull request.
+const SAFETY_ROOM = [
+  { pack: "movement", path: "data.drills.intro", starts: "Put two or three small marks", max: 64 },
+  { pack: "one-hand", path: "data.drills.items[].steps[]", starts: "On the beep, open both thumbs", max: 48 },
+];
 
 // Words in a field, tags and entities not counted. A budget is a ceiling,
 // not a target: most strings should sit well under it.
@@ -84,10 +83,8 @@ const plain = (t) => t.replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
 const words = (t) => plain(t).split(/\s+/).filter(Boolean).length;
 const skip = (path) => /\.url$|\.links\[\]\.label$|^id$|\.cls$/.test(path);
 
-let errors = 0, overruns = 0, held = 0;
+let errors = 0, overruns = 0;
 for (const { file, pack } of loadPacks()) {
-  const legacy = NOT_YET_TRIMMED.has(pack.id);
-  let packOver = 0;
   for (const { path, text } of strings(pack, "", [])) {
     if (skip(path)) continue;
     const where = `${file} ${path}`;
@@ -97,15 +94,12 @@ for (const { file, pack } of loadPacks()) {
     const m = bannedRe.exec(plain(text));
     if (m) { errors++; say("error ", `"${m[2]}" is padding; cut it`); }
     const budget = BUDGETS.find(([re]) => re.test(path));
-    if (budget && words(text) > budget[1]) {
-      packOver++;
-      if (!legacy) { overruns++; say("budget", `${words(text)} words, the field allows ${budget[1]}`); }
-      else if (report) say("legacy", `${words(text)} words, the field allows ${budget[1]}`);
-    }
+    if (!budget) continue;
+    const room = SAFETY_ROOM.find((r) => r.pack === pack.id && r.path === path && plain(text).trim().startsWith(r.starts));
+    const max = room ? room.max : budget[1];
+    if (words(text) > max) { overruns++; say("budget", `${words(text)} words, the field allows ${max}`); }
   }
-  if (legacy) held += packOver;
-  if (legacy && packOver) console.log(`note    ${file}: ${packOver} strings over budget, not yet trimmed`);
 }
 
-console.log(`\ncopy-lint: ${errors} banned, ${overruns} over budget, ${held} over budget in packs not yet trimmed`);
+console.log(`\ncopy-lint: ${errors} banned, ${overruns} over budget`);
 process.exit(errors || overruns ? 1 : 0);

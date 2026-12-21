@@ -13,28 +13,28 @@ registerPack({
   share: {
     title: "Movement",
     tagline: "Leave on the shot, arrive aimed",
-    description: "A par-time dry-fire week on leaving a shooting position at the click and arriving at the next one with the sights already on the mark.",
+    description: "A dry-fire week: leave a position at the click, arrive at the next one aimed.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
     hero: {
       eyebrow: "Dry-fire fundamentals &middot; dynamic pistol shooting",
       title: ["Arrive", "ready."],
-      lede: "A move loses time at both ends: standing still after the last shot, and aiming after the feet stop. This week works on both ends in one to three steps, so the <strong>sights are on the next mark as the last foot lands</strong>. Any pistol, dot or iron sights.",
+      lede: "A move loses time standing still after the last shot and aiming after the feet stop. This week trains both in one to three steps, so the <strong>sights are on the next mark as the last foot lands</strong>. Any pistol, dot or irons.",
       readout: { num: "2.00", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "SKILL",
       title: "Where movement loses time",
-      intro: "The coaches cited below work on the ends of a move: leaving the last position sooner, and arriving at the next one already aimed. A move has three parts: the exit, the travel and the entry. A living room has room for the first and the last, and those are the parts this week trains. <em>The eyes reach the next mark first and the gun stays up with them, so the press can come as the sights settle.</em>",
+      intro: "Of a move's exit, travel and entry, a living room fits the first and last. <em>The eyes reach the next mark first and the gun stays up with them, so the press comes as the sights settle.</em>",
       chain: [
         { root: true, tag: "Base", title: "Arriving aimed",       body: "The sights are on the next mark when the last foot lands. No search for them after the stop." },
         {              tag: "Next", title: "Pressing on arrival", body: "The press follows the sights settling, with no pause to check that they are there." },
         {              tag: "Then", title: "Leaving at the click", body: "The weight is already shifting as you press, and the feet go the moment the shot is gone." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "The eyes leading to the next mark, the gun staying up through the steps, the foot that lands without a bounce and the press on arrival. You can see the sights the whole way, which recoil and a timer on the range hide." },
-        cant: { title: "&#10007; What it doesn't",        body: "Long runs, shooting while the feet are still moving, and recoil as you leave. Your finger is out of the trigger guard whenever your feet move in this pack, so shooting on the move belongs on the range." }
+        can:  { title: "&#10003; What dry fire gives",   body: "Eyes leading to the next mark, the gun up through the steps, a soft landing and the press on arrival, with the sights in view the whole way." },
+        cant: { title: "&#10007; What it doesn't",        body: "Long runs, recoil as you leave, and shooting on the move: in this pack your finger is out of the trigger guard whenever your feet move." }
       }
     },
     program: {
@@ -47,41 +47,41 @@ registerPack({
         { n: "Session 04", primary: false, focus: "Position work",    items: ["Exit on the click", "Spot to spot"] },
         { n: "Session 05", primary: false, focus: "Mixed moves",      items: ["Spot to spot", "Mixed moves"] }
       ],
-      note: "10-15 min/session. Quality over volume - a rep where the sights arrived late or moved at the click doesn't count. <b>Spend ~70% of the time on Enter and press</b>: the entry is where most of the time goes, and the exit drills only work once you arrive aimed."
+      note: "10-15 min/session. A rep where the sights arrived late or moved at the click doesn't count. <b>Spend ~70% of the time on Enter and press</b>: the entry is where most of the time goes, and the exit drills need you to arrive aimed."
     },
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Put two or three small marks on your safe wall at eye height, about a metre apart, and a piece of tape on the floor in front of each one, three to five metres back. Every move in this pack goes <strong>sideways along that wall</strong>, facing it: the muzzle stays on the wall the whole time, the finger comes out of the trigger guard before a foot lifts, and you never turn away from it. Clear the floor between the tapes, and walk the steps once with your eyes down before the first rep. The par times are <em>starting values</em>; the timer tightens them as your sets go clean. Rack between reps for a real click.",
+      intro: "Put two or three small marks on a safe wall at eye height, a metre apart, and a floor tape 3-5&nbsp;m back from each. Move only <strong>sideways along the wall</strong>, always facing it, muzzle on the wall, finger out of the trigger guard before a foot lifts. Clear the floor and walk the steps once, eyes down, first. Rack between reps.",
       items: [
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Entry" }],
           title: "Arrive on the mark",
-          why: "The entry is the part of a move you can see most clearly, and the slowest part for most shooters. With no press to think about, the only job is to have the sights on the mark as the last foot lands.",
+          why: "The entry is most shooters' slowest part of a move, and the easiest to see. With no press, watch only where the sights arrive.",
           steps: [
-            "Stand one or two steps to the side of a floor tape, facing the wall. Gun up and pointed at the wall in front of you, finger straight along the frame.",
+            "Stand one or two steps to the side of a floor tape, facing the wall. Gun up and pointed at the wall, finger straight along the frame.",
             "<em>Look at the small mark in front of the tape</em> before the beep and keep your eyes on it.",
             "On the beep, step sideways onto the tape. The gun stays up, the sights follow your eyes to the mark, and the last step lands softly.",
             "No press. Freeze when the last foot is down.",
-            "The sights were on the mark as the foot landed and stayed there: the rep counts. They arrived after the stop, or bounced when the foot landed: it doesn't."
+            "Sights on the mark as the foot lands, and staying there: the rep counts. Arriving after the stop, or bouncing on landing: it doesn't."
           ],
           read: {
             gate: {
               sign: "The sights land somewhere new on every arrival: high one rep, off to the side the next.",
               cause: "The steps are not the same twice yet, so the gun has no repeatable place to arrive.",
-              fix: "Halve the speed and ignore the par. Walk onto the tape in the same number of steps until the sights land on the mark ten times in a row, then bring the par back."
+              fix: "Halve the speed, no par. Take the same number of steps onto the tape until the sights land on the mark ten times running, then restore the par."
             },
             biases: [
               {
                 sign: "The sights jump down and back up as the last foot lands.",
                 cause: "The last foot is stamped down, and the jolt runs up into the gun.",
-                fix: "Slow down on the last step and set the foot down softly. Check that the sights stay on the mark as the foot touches.",
+                fix: "Slow down on the last step and set the foot down softly. Check the sights stay on the mark as it touches.",
                 ref: "Ken Verderame - Outer Limits, part 2"
               },
               {
                 sign: "The gun sinks below the mark during the steps and has to come back up.",
                 cause: "The eyes dropped to the floor to find the tape, and the gun followed them down.",
-                fix: "Walk the same number of steps every rep until your feet know where the tape is, with your eyes on the mark. Run five reps where the sights never leave your view of it.",
+                fix: "Eyes on the mark, take the same number of steps every rep until your feet find the tape. Then run five reps with the sights never out of view.",
                 ref: "Ken Verderame - Outer Limits, part 2"
               },
               {
@@ -99,13 +99,13 @@ registerPack({
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Entry &middot; press" }],
           title: "Enter and press",
-          why: "A gun that arrives aimed is only half the entry; the shot has to follow at once. Pressing as the sights settle, with no pause to confirm them, is where an entry saves its time.",
+          why: "Arriving aimed is half the entry. The other half is pressing as the sights settle, with no pause to confirm them.",
           steps: [
-            "Stand one or two steps to the side of a floor tape, facing the wall, gun up and pointed at the wall, finger straight along the frame. Start each rep from the other side of the tape than the last one.",
+            "Stand one or two steps to the side of a floor tape, facing the wall, gun up and pointed at it, finger straight along the frame. Switch sides each rep.",
             "<em>Eyes on the small mark in front of the tape</em> before the beep.",
             "On the beep, step onto the tape with the gun up and the sights following your eyes to the mark.",
             "As the last foot lands, put your finger on the trigger and press as the sights settle on the mark, before the second beep.",
-            "Finger out of the guard before a foot lifted, and the sights still on the mark at the click: the rep counts. A pause before the press, or the sights moving at the click: it doesn't."
+            "Finger out of the guard before a foot lifted, and sights on the mark at the click: the rep counts. Pausing before the press, or sights moving at the click: it doesn't."
           ],
           read: {
             gate: {
@@ -118,7 +118,7 @@ registerPack({
               {
                 sign: "The sights arrive on the mark and sit there before the press.",
                 cause: "You wait to confirm a sight picture that was already there when the foot landed.",
-                fix: "Have the finger ready to go onto the trigger as the last foot lands, and press as soon as the sights stop. Check that the click comes inside the par.",
+                fix: "Have the finger ready as the last foot lands and press as soon as the sights stop. Check the click comes inside the par.",
                 ref: "Rob Epifania - understanding the fundamentals of transitions"
               },
               {
@@ -130,7 +130,7 @@ registerPack({
               {
                 sign: "A press after a move pulls the sights off, while the same press standing still does not.",
                 cause: "The hands shifted on the gun during the steps, so you arrive with a looser grip than you started with.",
-                fix: "Keep both hands set and the gun still in your view through the move. If the grip has to be rebuilt on every arrival, run Move-and-regrip in <a href=\"?pack=grip-first\">Grip-first</a> until a press after a move is as clean as one standing still."
+                fix: "Keep both hands set through the move. If the grip needs rebuilding on each arrival, run Move-and-regrip in <a href=\"?pack=grip-first\">Grip-first</a> until a press after a move matches one standing still."
               }
             ]
           },
@@ -140,13 +140,13 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Exit" }],
           title: "Exit on the click",
-          why: "Standing still after the last shot of a position is time nobody notices losing. Shifting the weight toward the next spot during the press means the feet can go the instant the shot is gone.",
+          why: "Standing still after a position's last shot is time nobody notices losing. A weight shift during the press lets the feet go at the click.",
           steps: [
             "Stand on a tape, aimed at its mark, finger on the trigger. The next tape is one or two steps to the side.",
             "<em>Eyes on the sights against the mark.</em>",
             "On the beep, lean your weight toward the next tape as you press. The feet stay planted until the click.",
             "At the click, finger out of the guard, eyes to the next mark, and the first foot leaves. Stop after that first step.",
-            "Sights still on the mark at the click, and the first foot moving before the second beep: the rep counts. The sights moved at the click, or a foot lifted before your finger was out: it doesn't."
+            "Sights on the mark at the click, foot moving before the second beep: the rep counts. Sights moving, or a foot lifting with the finger in the guard: it doesn't."
           ],
           read: {
             gate: {
@@ -175,13 +175,13 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Position to position" }],
           title: "Spot to spot",
-          why: "A position on a stage is both ends at once: you arrive, shoot and leave. Joining the exit and the entry shows whether the gun stays up and the eyes stay ahead across the whole move.",
+          why: "On a stage you arrive, shoot and leave. Joining exit and entry shows whether the gun stays up and the eyes stay ahead through the move.",
           steps: [
-            "Stand on one tape, aimed at its mark, finger on the trigger. Start with the next tape one step to the side; later, use the far tape. Each rep goes back the other way.",
+            "Stand on one tape, aimed at its mark, finger on the trigger. Move to the next tape one step away; later, to the far tape. Reverse direction each rep.",
             "<em>Eyes on the sights against the mark.</em>",
             "On the beep, press, finger out at the click, eyes to the next mark, and step across with the gun up.",
             "As the last foot lands, finger on the trigger, press as the sights settle. That press is on a dead trigger; press it the same way.",
-            "Both presses with the sights on the mark, the finger out of the guard while the feet moved, and done before the second beep: the rep counts. Any of those missing: it doesn't."
+            "Both presses with the sights on the mark, finger out of the guard while the feet moved, done before the second beep: the rep counts. Any of those missing: it doesn't."
           ],
           read: {
             gate: {
@@ -212,10 +212,10 @@ registerPack({
           title: "Mixed moves",
           why: "A stage never gives you the same move twice. Changing the length and direction every rep keeps you from settling into one pattern of steps.",
           steps: [
-            "Three tapes along the wall, each with its mark. Each rep, move to a different tape than last time, so the moves change between near and far and between directions. Rack during the rest. Count your clean reps out of nine.",
+            "Three tapes, each with its mark. Each rep, move to a different tape than last time, so length and direction change. Rack during the rest. Count clean reps out of nine.",
             "<em>Eyes on the sights against the mark</em> of the tape you stand on.",
             "On the beep, press, finger out at the click, eyes to the next mark, step across with the gun up, and press on arrival.",
-            "Both presses with the sights on the mark and the finger out while the feet moved: the rep counts. Either press off the mark, or the finger in the guard while a foot moved: it doesn't."
+            "Both presses on the mark, finger out while the feet moved: the rep counts. Either press off the mark, or the finger in the guard while a foot moved: it doesn't."
           ],
           read: {
             gate: {
@@ -236,12 +236,12 @@ registerPack({
       title: "The science, mapped to the drills",
       intro: "What to do at each end of a move comes from competition shooters and their coaching. How the week is built around it comes from motor-learning research.",
       items: [
-        { map: "Every drill &middot; eyes to the next mark",    h: "The eyes settle before the hand moves", body: "In aiming tasks, skilled performers fix their gaze on the target earlier and hold it longer before they act. Each drill sends the eyes to the next mark before the feet and the gun arrive there." },
-        { map: "Step wording &middot; sights, mark, tape",       h: "Attend to the effect, not the limb",   body: "People learn a movement faster when they attend to what it does in the world than to their own joints. The steps name the sights, the mark and the tape first." },
-        { map: "Mixed moves &middot; random delay",              h: "Varied practice carries over better",  body: "Changing the task from rep to rep lowers performance on the day and improves retention and transfer. The move length and direction change each rep, and the beep comes at a random moment." },
-        { map: "Dry fire &middot; what it can show",             h: "You learn what is present",            body: "Skills are specific to the conditions they are practised in. The exit, the entry and the press are all present in a living room. A long run and shooting on the move are not, so they stay for the range." }
+        { map: "Every drill &middot; eyes to the next mark",    h: "The eyes settle before the hand moves", body: "In aiming tasks, skilled performers fix their gaze on the target earlier and hold it longer before they act." },
+        { map: "Step wording &middot; sights, mark, tape",       h: "Attend to the effect, not the limb",   body: "People learn a movement faster when they attend to what it does in the world than to their own joints." },
+        { map: "Mixed moves &middot; random delay",              h: "Varied practice carries over better",  body: "Changing the task from rep to rep lowers performance on the day and improves retention and transfer." },
+        { map: "Dry fire &middot; what it can show",             h: "You learn what is present",            body: "Skills are specific to the conditions they are practised in." }
       ],
-      caveat: "<b>Honest limit.</b> No study has measured position exits and entries in pistol shooting. The reads on stamping the foot, dropping the gun and braking late come from coaching articles by competitors and a military team, not from research. The entry reads borrow what Epifania writes about the gun arriving on a target and apply it to arriving in a position; that step is this pack's own. The motor-learning findings come from other sports and laboratory tasks. Your own timer and your stage times are the final word."
+      caveat: "<b>Honest limit.</b> No study has measured pistol exits and entries; the reads come from coaching, and applying Epifania's target entry to positions is this pack's own step. Motor-learning findings come from other sports and lab tasks."
     },
     references: {
       lane: "SOURCES",
@@ -250,16 +250,16 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park. Stoeger's Easy Exit drill teaches leaving a position while the last shot is still being fired, and starting with a weight shift toward the next one, since that disturbs the sights less than lifting a foot. Exit on the click is the dry version, with the feet waiting for the click.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Stoeger - Easy Exit drill", url: "https://www.benstoeger.com/livefire-drill-easy-exit" }] },
-            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this framework mirrors.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
+            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Stoeger's Easy Exit drill teaches leaving during the last shot, starting with a weight shift toward the next position, which disturbs the sights less than lifting a foot. Exit on the click is the dry version.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Stoeger - Easy Exit drill", url: "https://www.benstoeger.com/livefire-drill-easy-exit" }] },
+            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this page mirrors.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coaching article", body: "Places movement third in a ranking of stage skills by how often they come up, and describes the exit and the entry of the gun: eyes lead to a small spot and the gun arrives there precisely enough to shoot at once. Grounds the eyes-first steps and the entry reads.", links: [{ label: "ssusa.org (2025)", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] },
-            { src: "USAMU Pro Tips - movement",                                  grade: "Military team",    body: "The US Army Marksmanship Unit on exiting, moving and entering: a hard and an easy exit chosen by target difficulty, the gun kept up while moving, and momentum slowed before the position with the knees bent. Grounds the reads on braking late and extra steps.", links: [{ label: "shootingusa.com archive", url: "https://archive.shootingusa.com/PRO_TIPS/USAMU4-1/usamu4-1.html" }] },
-            { src: "Ken Verderame - Outer Limits, part 2",                       grade: "Coaching article", body: "On moving between boxes in Steel Challenge: never lower the gun while moving, do not stamp the lead foot on entry because the sights bounce, and do not look at the ground because the gun follows the eyes down. Grounds the bounce and dropped-gun reads.", links: [{ label: "ssusa.org (2025)", url: "https://www.ssusa.org/content/steel-challenge-shooting-strategies-outer-limits-part-2/" }] }
+            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coaching article", body: "Ranks movement third among stage skills by frequency. On the gun's exit and entry: eyes lead to a small spot and the gun arrives there precisely enough to shoot at once. Grounds the entry reads.", links: [{ label: "ssusa.org (2025)", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] },
+            { src: "USAMU Pro Tips - movement",                                  grade: "Military team",    body: "On exiting, moving and entering: a hard or easy exit chosen by target difficulty, the gun up while moving, momentum slowed before the position with the knees bent. Grounds the braking and extra-step reads.", links: [{ label: "shootingusa.com archive", url: "https://archive.shootingusa.com/PRO_TIPS/USAMU4-1/usamu4-1.html" }] },
+            { src: "Ken Verderame - Outer Limits, part 2",                       grade: "Coaching article", body: "On moving between Steel Challenge boxes: keep the gun up, don't stamp the lead foot on entry (the sights bounce), don't look at the ground (the gun follows the eyes). Grounds the bounce and dropped-gun reads.", links: [{ label: "ssusa.org (2025)", url: "https://www.ssusa.org/content/steel-challenge-shooting-strategies-outer-limits-part-2/" }] }
           ]
         },
         {
@@ -269,7 +269,7 @@ registerPack({
             { src: "Wulf (2013) - attentional focus and motor learning", grade: "Review", body: "Fifteen years of studies showing that attending to the effect of a movement beats attending to the body. Grounds the wording of the steps.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
             { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Random and varied practice improves retention and transfer versus blocked repetition; the effect is clearer in the lab than in complex applied tasks. Grounds Mixed moves.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
             { src: "Specificity &amp; variability of practice", grade: "Review", body: "Motor skills are largely specific to the task practised. Grounds the split between what a living room shows and what needs the range.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
-            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard reference for the practice-schedule and feedback principles above. Book, no single link.", links: [] }
+            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard reference for the practice-schedule and feedback principles above. A book, no link.", links: [] }
           ]
         }
       ]

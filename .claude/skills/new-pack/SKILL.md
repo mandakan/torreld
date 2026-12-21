@@ -287,7 +287,7 @@ Full build/deploy detail in [`docs/BUILD.md`](../../../docs/BUILD.md). Branching
 
 ## Copy check - before the pull request
 
-Read CLAUDE.md "Copy: a hard rule" and go through every string of the pack against it: one plain sentence per thing the shooter needs, nothing said twice, no reassurance, no selling. Then run `node scripts/copy-lint.mjs`; it must pass with the pack **not** in its `NOT_YET_TRIMMED` list. A field over its word budget is cut, not excused. Never cut or soften a safety step to fit.
+Read CLAUDE.md "Copy: a hard rule" and go through every string of the pack against it: one plain sentence per thing the shooter needs, nothing said twice, no reassurance, no selling. Then run `node scripts/copy-lint.mjs`; it must pass. A field over its word budget is cut, not excused. Never cut or soften a safety step to fit: if a safety rule cannot fit its field, give that one string its own ceiling in the script's `SAFETY_ROOM` and say so in the pull request.
 
 ## Common mistakes
 

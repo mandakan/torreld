@@ -20,11 +20,11 @@ registerPack({
   documentTitle: "TORRELD - Off-range grip conditioning",
   kind: "supplement",
   noGun: true,
-  symptom: "Grip is right on the first array and gone by the last. No gun needed; pairs with grip-first.",
+  symptom: "Grip is right on the first array and gone by the last. No gun needed.",
   share: {
     title: "Off-range grip conditioning",
-    tagline: "Grip work for when there's no gun to hand",
-    description: "A short conditioning supplement that raises the capacity floor - support-hand crush endurance and a forearm-driven wrist lock - so the grip your technique already knows survives a full stage.",
+    tagline: "Grip work with no gun to hand",
+    description: "Support-hand crush endurance and a forearm-driven wrist lock, so your grip survives a full stage.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -38,21 +38,21 @@ registerPack({
     hero: {
       eyebrow: "Conditioning supplement &middot; companion to grip-first",
       title: ["No gun", "needed."],
-      lede: "When you can't dry-fire, you can still condition the hands. This raises the <strong>capacity floor</strong> - support-hand crush endurance and a forearm-driven wrist lock - so a good grip doesn't fade late in a stage.",
+      lede: "When you can't dry-fire, condition the hands. This raises the <strong>capacity floor</strong>: support-hand crush endurance and a forearm-driven wrist lock, so a good grip doesn't fade late in a stage.",
       readout: { num: "12", label: "hold &middot; seconds" }
     },
     diagnosis: {
       lane: "SCOPE",
       title: "What this pack can and can't move",
-      intro: "A consistent grip is built from three things: placement (tactile index), support-hand crush, and a locked wrist - and almost all of that needs the gun in your hands. This pack can't build that consistency; what it builds is the <em>capacity floor</em> underneath it, so the grip your technique already knows still holds on the last array. Consistency itself is built in <a href=\"?pack=grip-first\">grip-first</a> plus live fire; this is the off-range supplement that keeps a good grip durable.",
+      intro: "A consistent grip is built from placement (tactile index), support-hand crush and a locked wrist, and almost all of that needs the gun. This pack builds the <em>capacity floor</em> under it, so your grip holds on the last array.",
       chain: [
-        { root: true, tag: "Root",      title: "Support-hand crush endurance", body: "The support hand does the recoil work and is the hand that fails late, when the forearm is cooked. Build the endurance and the crush you make fresh is still there at the end." },
+        { root: true, tag: "Root",      title: "Support-hand crush endurance", body: "The support hand does the recoil work, so its endurance sets how late a good grip lasts." },
         {              tag: "Capacity",   title: "Wrist lock",                   body: "A forearm-driven joint lock, distinct from crush (Kim). Trained here off the gun, felt on the gun." },
         {              tag: "Needs the gun", title: "Placement + index",         body: "The tactile reference and the grip pattern itself can't be trained without the gun. Punted to <a href=\"?pack=grip-first\">grip-first</a>." }
       ],
       notes: {
         can:  { title: "&#10003; What conditioning gives",  body: "Support-hand crush endurance, forearm and wrist-lock engagement, and extensor balance to hold the lock. A grip that survives fatigue late in a long stage." },
-        cant: { title: "&#10007; What it doesn't",           body: "Placement, index and the grip pattern itself need the gun, and recoil control needs live fire. Grip strength sits below technique; a floor matters only once the technique is there. Consistency is <a href=\"?pack=grip-first\">grip-first</a>'s job." }
+        cant: { title: "&#10007; What it doesn't",           body: "Placement, index and the grip pattern need the gun; recoil control needs live fire. A strength floor matters only once technique is there. Consistency is <a href=\"?pack=grip-first\">grip-first</a>'s job." }
       }
     },
     program: {
@@ -63,41 +63,41 @@ registerPack({
         { n: "Session 02", primary: false, focus: "Wrist + extensor", items: ["Wrist-lock + forearm set"] },
         { n: "Session 03", primary: true,  focus: "Crush + lock",   items: ["Support-hand crush endurance", "Wrist-lock + forearm set"] }
       ],
-      note: "5-8 min/session. This runs <b>alongside</b> grip-first, never in place of range or dry-fire time. Leave a rest day between the two hard crush sessions - it's endurance work and needs recovery; the wrist-lock and extensor work is lighter and fine most days. Progress by holding longer or adding resistance as it gets easy, and log your own numbers - the hold times are starting values."
+      note: "5-8 min/session, <b>alongside</b> grip-first, never in place of range or dry-fire time. Leave a rest day between the two hard crush sessions; the wrist-lock and extensor work is fine most days. When it gets easy, hold longer or add resistance."
     },
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Two drills, both worth the time. Each card arms the timer with a starting setup. The hold times are <em>starting values</em> - adjust them and log your own. On these the par beep marks the <em>end of the hold</em>, not a shot.",
+      intro: "Each card sets up the timer. Hold times are <em>starting values</em>; adjust them and log your own. The par beep marks the <em>end of the hold</em>, not a shot.",
       items: [
         {
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Grip &middot; endurance" }],
           title: "Support-hand crush endurance",
-          why: "The support hand carries the recoil work, and it's the hand that fails late in a stage when the forearm is cooked. Build the endurance so the crush you make on the first array is still there on the last. This raises capacity; placement is built in grip-first, with the gun in hand.",
+          why: "The support hand fails late in a stage, when the forearm is cooked. Endurance keeps the crush from the first array there on the last.",
           steps: [
-            "Crush a rolled towel in the support hand near-max, short of pain or shaking. Zero-equipment: wring a hand towel as hard as you can hold. If you have it: a hand gripper held closed, or a dead hang from a bar.",
-            "Hold the crush to the par beep - the beep marks the end of the hold, not a shot.",
-            "Rest, then repeat. Keep the work in the support hand; the firing hand is not the point.",
-            "Stop the moment the crush fades to a limp squeeze - 'right place, no force' is the failure to avoid, same logic as grip-first's Grip under load.",
-            "Below the floor? If you can't hold rep 1 to par even fresh, add a little grip <em>strength</em> work first - a set of near-max gripper closes or towel squeezes on off days. Keep it small: the transfer is task-specific and modest, so treat it as a way onto the floor before the endurance work."
+            "Crush a rolled towel in the support hand near-max, short of pain or shaking. Or wring it, or hold a gripper closed, or dead-hang from a bar.",
+            "Hold the crush to the par beep.",
+            "Rest, then repeat. Keep the work in the support hand.",
+            "Stop the moment the crush fades to a limp squeeze: 'right place, no force' is the failure to avoid.",
+            "Can't hold rep 1 to par even fresh? Add a little grip <em>strength</em> work on off days first: a set of near-max gripper closes or towel squeezes. Keep it small."
           ],
           read: {
             gate: {
               sign: "You can't hold to par even on rep 1, fresh.",
               cause: "The starting hold is longer than your current endurance.",
-              fix: "Cut the hold time until you can hold rep 1 to the beep, then add seconds back rep by rep as sessions pass. If rep 1 still fails at any length fresh, add the tiered strength work from the steps until you can hold to the beep at all."
+              fix: "Cut the hold until rep 1 lasts to the beep, then add seconds back as sessions pass. Still failing at any length? Do the strength step first."
             },
             biases: [
               {
-                sign: "The crush fades to a soft squeeze partway through the set - the hand is closed but there's almost no force in it.",
+                sign: "Partway through the set the crush fades: the hand is closed with almost no force in it.",
                 cause: "The forearm is spent; the hold is holding a shape, not a crush.",
-                fix: "That's the stop signal - end the set here. More reps in this state only train the limp squeeze you're trying to avoid late in a stage."
+                fix: "End the set here. More reps only train the limp squeeze you want to avoid late in a stage."
               },
               {
                 sign: "The firing hand or the arm starts bracing to help the hold.",
                 cause: "The support hand alone can't carry the hold, so the body recruits help.",
-                fix: "Keep the work in the support hand and end the set when it alone can't hold. Recruiting the other hand hides the exact capacity you're training."
+                fix: "End the set when the support hand alone can't hold. Help from the other hand hides the capacity you're training."
               }
             ]
           },
@@ -108,16 +108,16 @@ registerPack({
           primary: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "par", label: "Par" }, { cls: "", label: "Wrist &middot; forearm" }],
           title: "Wrist-lock + forearm set",
-          why: "Kim's point: recoil stability comes from locking the wrist through forearm engagement, a capacity separate from crush. Train the lock so it's there on the gun, and train the finger extensors that balance it - the antagonist that keeps the lock even.",
+          why: "Kim's point: recoil stability comes from locking the wrist through forearm engagement, a capacity separate from crush. The finger extensors balance the lock.",
           steps: [
             "Extend the arms as if presenting, no gun.",
-            "Engage the forearm to lock the wrist flat and neutral against a static load - press the knuckles into a wall, or hold a weighted object at extension. Zero-equipment: a wall press or a full water bottle held at extension. If you have it: a resistance band or a light dumbbell.",
+            "Lock the wrist flat and neutral with the forearm against a static load: knuckles pressed into a wall, or a full water bottle, resistance band or light dumbbell at extension.",
             "Hold to the par beep. Feel the forearm doing the locking, not the hand crushing.",
-            "Between holds, open the fingers against a rubber band for a controlled set of extensor reps - the antagonist that balances the lock."
+            "Between holds, open the fingers against a rubber band for a controlled set of extensor reps."
           ],
           read: {
             gate: {
-              sign: "Only the hand tightens - the forearm never engages and the wrist isn't locking.",
+              sign: "Only the hand tightens; the forearm never engages and the wrist isn't locking.",
               cause: "The lock is being driven from the hand instead of the forearm, so there's nothing setting the joint.",
               fix: "Regress to isolating the wrist lock with no load until you can feel the forearm set, then add load back.",
               ref: "Hwansik Kim"
@@ -126,7 +126,7 @@ registerPack({
               {
                 sign: "The wrist breaks or flexes under the hold instead of staying neutral.",
                 cause: "The load is past what the forearm can lock against right now.",
-                fix: "Reduce the load and hold the neutral lock. The point is a clean set at the joint, not a heavy hold."
+                fix: "Reduce the load and hold the neutral lock: a clean set at the joint, not a heavy hold."
               },
               {
                 sign: "The shoulder or elbow starts taking over the hold.",
@@ -143,15 +143,15 @@ registerPack({
     evidence: {
       lane: "WHY IT WORKS",
       title: "The science, mapped to the drills",
-      intro: "This pack sits on practitioner consensus about the competition grip plus a small body of strength and motor-learning research. Here's the mapping - and the honest limits, which are large here.",
+      intro: "This pack sits on practitioner consensus about the competition grip plus a small body of strength and motor-learning research. The limits are large.",
       items: [
-        { map: "Crush endurance &middot; support hand", h: "The grip is support-hand-dominant", body: "Near-unanimous across camps: the firing hand stays light and just runs the trigger, the support hand crushes near-max, short of pain or shaking. Joel Park frames the split that way; Scott Jedlinski puts nearly all the steadying work on the support hand. So the hand worth conditioning is the support hand." },
-        { map: "Wrist-lock + forearm set",              h: "Joints over raw crush",             body: "Hwansik Kim treats recoil management as mostly a joint-locking problem - wrists, elbows, shoulders - and works those over grip strength. That's why the second drill trains a forearm-driven wrist lock as a capacity of its own, separate from crush force." },
-        { map: "Both drills &middot; the honest limit",  h: "Off-gun strength is small and specific", body: "Hand-strength training gives about a 4&nbsp;kg gain (Hedges g around 0.44); gripper work mostly raises device scores with little transfer; measured grip force is specific to the exact hand configuration. A police study links grip-strength magnitude to qualification scores, but it's correlational and in a weak-gripped population. This is a conditioning floor, not a source of consistency." },
-        { map: "Why no pressure-matching drill",         h: "Force reproduction is poor at light load", body: "Reproducing a force is unreliable at light levels and only dependable at higher force. That's why the doctrine loads the support hand hard and keeps the firing hand light, and why there's no drill here asking you to hit an exact pressure number." },
-        { map: "Placement stays with the gun",           h: "Specificity of practice",           body: "Motor skill is largely task-specific. Placement and index are trained with the gun in hand, so they live in grip-first, not here. Conditioning transfers to capacity, not to the grip pattern itself." }
+        { map: "Crush endurance &middot; support hand", h: "The grip is support-hand-dominant", body: "Near-unanimous across camps: the firing hand stays light and runs the trigger; the support hand crushes near-max. Park and Jedlinski both teach this split." },
+        { map: "Wrist-lock + forearm set",              h: "Joints over raw crush",             body: "Hwansik Kim treats recoil management as mostly a joint-locking problem (wrists, elbows, shoulders) and trains those over grip strength." },
+        { map: "Both drills &middot; the honest limit",  h: "Off-gun strength is small and specific", body: "Hand-strength training adds ~4&nbsp;kg (Hedges g ~0.44); gripper gains barely transfer; grip force is configuration-specific. Police data on grip and scores is correlational." },
+        { map: "Why no pressure-matching drill",         h: "Force reproduction is poor at light load", body: "Reproducing a force is unreliable at light levels and dependable only at higher force." },
+        { map: "Placement stays with the gun",           h: "Specificity of practice",           body: "Motor skill is largely task-specific. Conditioning transfers to capacity, not to the grip pattern itself." }
       ],
-      caveat: "<b>Honest limit.</b> The transfer evidence is drawn from non-shooting or non-elite populations and applies here by analogy, not by direct measurement in dynamic pistol. A maximal <em>equal</em> left-and-right crush is also taught - Chris Sajnog, from a tactical rather than IPSC background - as documented dissent from the support-hand-dominant view this pack follows. Treat all of it as direction and let your own log settle it.",
+      caveat: "<b>Honest limit.</b> The transfer evidence comes from non-shooting or non-elite populations and applies by analogy. Chris Sajnog, from tactical rather than IPSC shooting, teaches a maximal <em>equal</em> crush in both hands. Your log settles it.",
     },
     references: {
       lane: "SOURCES",
