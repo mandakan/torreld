@@ -39,7 +39,9 @@ async function axe(page, where) {
 for (const name of engines) {
   const browser = await pw[name].launch();
   for (const vp of VIEWPORTS) {
-    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    // Reduced motion: the page cancels its transitions, so a scan never lands
+    // mid-fade and reads a half-blended colour.
+    const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, reducedMotion: 'reduce' });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => fail(`${name} ${vp.name}`, `page error: ${e.message}`));
     await page.goto(base);
@@ -89,7 +91,7 @@ for (const name of engines) {
 
   // Reflow (1.4.10): 320 CSS px wide is 1280 px at 400% zoom. No sideways scroll.
   // Text spacing (1.4.12): the WCAG overrides must not clip or cause overflow.
-  const ctx = await browser.newContext({ viewport: { width: 320, height: 256 } });
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 256 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   await page.goto(base);
   const packs = await page.evaluate(() => window.TORRELD.packs.map((p) => p.id));
