@@ -6,7 +6,11 @@
  * committed artifact stays sandbox-legal, adaptation just resets on reload.
  *
  * Store shape (one versioned key):
- *   torreld.progress.v1 -> { "<packId>::<drillLabel>": { par:Number, streak:Number } }
+ *   torreld.progress.v1 -> { "<packId>::<drillLabel>": { par:Number, streak:Number, at:Number } }
+ *
+ * `at` is when the entry last changed (ms), so two devices' stores can be
+ * joined: the later change wins. A reset is an entry too, { at } with no
+ * par, which reads as "the pack's starting par" and wins the same way.
  */
 (function(){
   var T = window.TORRELD;
@@ -52,10 +56,14 @@
     var s = storage();
     if(!s) return;
     try { s.setItem(STORAGE_KEY, JSON.stringify(store)); } catch(e){}
+    if(T.progress && T.progress.onChange) T.progress.onChange();
   }
 
   function entry(key, defaultPar){
-    if(!store[key]) store[key] = { par: round2(parseFloat(defaultPar)), streak: 0 };
+    if(!store[key] || typeof store[key].par !== "number"){
+      store[key] = { par: round2(parseFloat(defaultPar)), streak: 0 };
+    }
+    store[key].at = Date.now();
     return store[key];
   }
 
@@ -101,16 +109,17 @@
   function setPar(key, val){
     var v = round2(parseFloat(val));
     if(isNaN(v)) return;
-    store[key] = { par: v, streak: 0 };
+    store[key] = { par: v, streak: 0, at: Date.now() };
     persist();
   }
 
   function reset(key){
-    if(store[key]){ delete store[key]; persist(); }
+    if(store[key]){ store[key] = { at: Date.now() }; persist(); }
   }
 
   function resetAll(){
-    store = {};
+    var now = Date.now();
+    Object.keys(store).forEach(function(k){ store[k] = { at: now }; });
     persist();
   }
 
@@ -128,6 +137,8 @@
     setPar: setPar,
     reset: reset,
     resetAll: resetAll,
-    streakTarget: STREAK_TARGET
+    streakTarget: STREAK_TARGET,
+    reload: load,
+    onChange: null
   };
 })();

@@ -85,6 +85,7 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | A press on Start, Next drill, the judge buttons, the switches | Scales to 97% for 80 ms | The touch landed |
 | Timer armed from a card, par changed by the progression | One glow or colour flash, 700 ms | The page changed something the reader was not looking at |
 | A link lands on a card | The card's border flashes amber once | Which card |
+| The Sync sheet opens | Fades in and rises 12 px, like a view | It is a place, not a notice |
 
 Left still on purpose: the digits (they count, they do not tween), the streak and progression figures, and the Start button during a set.
 

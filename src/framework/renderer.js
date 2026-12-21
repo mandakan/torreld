@@ -490,7 +490,7 @@
       '<p class="lede">New to this: begin with Start here, then take one ' +
       'fundamental a week. Know your fault: pick the program built for it.</p>' +
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
-      landingWeek() + '</div>';
+      landingWeek() + (T.sync ? T.sync.buttonHtml() : "") + '</div>';
 
     var groups = KIND_GROUPS.map(function(g){
       var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; }).sort(byOrder);

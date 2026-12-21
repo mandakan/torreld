@@ -10,7 +10,9 @@ The output is byte-self-contained and runs from file:// with no server.
 """
 
 from __future__ import annotations
+import base64
 import glob
+import hashlib
 import pathlib
 import re
 import shutil
@@ -23,7 +25,11 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SHELL = SRC / "framework" / "shell.html"
 STYLES = SRC / "framework" / "styles.css"
-FRAMEWORK_ORDER = ["progress.js", "log.js", "timer.js", "renderer.js", "switcher.js"]
+FRAMEWORK_ORDER = ["progress.js", "log.js", "sync-blob.js", "timer.js",
+                   "renderer.js", "switcher.js", "sync.js"]
+VENDOR_SYNC = ["sync-client.js", "sync-engine.js", "sync-player-id.js",
+               "sync-link.js", "sync-seal.js"]
+SYNC_HOSTS = "https://sync.gelopard.com https://sync-staging.gelopard.com"
 PACK_GLOB = str(SRC / "packs" / "*.js")
 
 SITE_ORIGIN = "https://torreld.urdr.dev"
@@ -225,6 +231,33 @@ def rasterize(svg_path, png_path, width: int, height: int, background=None) -> b
     return True
 
 
+def vendor_bundle() -> str:
+    """The vendored ES modules as one classic script. Each file keeps its own
+    scope (they share names like ALPHABET), loses `export`, and hands its
+    exported names to TORRELD.vendor.sync."""
+    parts = ["window.TORRELD.vendor = { sync: {} };"]
+    for name in VENDOR_SYNC:
+        src = read(SRC / "vendor" / "sync" / name)
+        if re.search(r"^\s*import\s", src, re.M):
+            raise SystemExit(f"{name}: a vendored module may not import")
+        names = re.findall(r"^export\s+(?:async\s+)?(?:function|const|let|class)\s+([A-Za-z_$][\w$]*)", src, re.M)
+        body = re.sub(r"^export\s+", "", src, flags=re.M)
+        if re.search(r"^\s*export\b", body, re.M):
+            raise SystemExit(f"{name}: an export form the build does not read")
+        give = "".join(f"\n  window.TORRELD.vendor.sync.{n} = {n};" for n in names)
+        parts.append(f"/* vendored: {name} */\n(function(){{\n{body}{give}\n}})();")
+    return "\n\n".join(parts)
+
+
+def csp(script: str) -> str:
+    """Scripts only by the hash of the one inlined block; connections only to
+    the sync hosts. Styles stay inline: the file is one document."""
+    digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
+    return ("default-src 'none'; script-src 'sha256-" + digest + "'; "
+            "style-src 'unsafe-inline'; img-src 'self' data:; "
+            "connect-src " + SYNC_HOSTS + "; base-uri 'none'; form-action 'none'")
+
+
 def read(p: pathlib.Path) -> str:
     return p.read_text(encoding="utf-8")
 
@@ -236,7 +269,7 @@ def main() -> int:
 
     shell = read(SHELL)
     styles = read(STYLES)
-    framework = "\n\n".join(
+    framework = vendor_bundle() + "\n\n" + "\n\n".join(
         read(SRC / "framework" / name) for name in FRAMEWORK_ORDER
     )
 
@@ -264,6 +297,13 @@ def main() -> int:
         .replace("<!-- INJECT:PACKS -->", packs)
         .replace("<!-- INJECT:FRAMEWORK -->", framework)
     )
+
+    blocks = re.findall(r"<script>(.*?)</script>", out, re.S)
+    if len(blocks) != 1 or "<script" in out.replace("<script>", "", 1):
+        print("expected exactly one plain <script> block", file=sys.stderr)
+        return 1
+    policy = '<meta http-equiv="Content-Security-Policy" content="' + csp(blocks[0]) + '">'
+    out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, 1)
 
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(out, encoding="utf-8")

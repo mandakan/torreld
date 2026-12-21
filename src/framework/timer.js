@@ -868,5 +868,7 @@
   }
 
   T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded,
-              onPop: onPop, leave: leave };
+              onPop: onPop, leave: leave,
+              /* A set is running: sync does not swap the stores under it. */
+              busy: function(){ return state !== "idle" && state !== "done"; } };
 })();

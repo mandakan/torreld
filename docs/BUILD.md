@@ -34,7 +34,8 @@ Install locally:
 
 ```sh
 python3 -m unittest discover -s tests -t .
-node --test tests/log.test.mjs      # framework logic (the session log)
+node --test tests/log.test.mjs tests/sync-blob.test.mjs   # framework logic (the session log, joining two saves)
+node scripts/sync-check.mjs         # sync in a browser against a stand-in service (needs playwright, axe-core; port 8000)
 node scripts/copy-lint.mjs          # copy check: banned padding, word budgets per field
 ```
 
