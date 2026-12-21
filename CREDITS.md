@@ -47,6 +47,40 @@ notes and links. This file is the consolidated list.
 - **George Harris** - the wall drill: pressing the trigger with the muzzle close
   to a blank wall so only the sights hold the eye. "Wall press" in the Start here
   pack is that drill on a par timer. https://pistol-training.com/drills/wall-drill
+- **Rob Epifania** - "Understanding the fundamentals of transitions" (Shooting
+  Sports USA, 2025): eyes and head lead at full speed to a small spot, leaving a
+  target as soon as the shot is gone, a precise entry, the head, eyes, arms, gun
+  progression (which he credits to Hwansik Kim), and a ranking of skills by how
+  often a stage uses them. Grounds the Transitions pack; also used by Draw and
+  Movement. https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions
+- **Travis Pike** - "Target Transitions: A To B" (Inside Safariland): eyes locked
+  on a small part of the next target before the gun moves; two notes on a wall as
+  the dry-fire setup. https://inside.safariland.com/blog/target-transitions-a-to-b/
+- **Brennan Brennecke and Chris Urrutia** - the "trigger control at speed" drill
+  as reported from their class in Outdoor Life: hit the trigger on a random beep
+  and read the hold from what the sights do. Grounds the Trigger control pack.
+  https://www.outdoorlife.com/guns/the-simple-drill-that-made-me-a-better-pistol-shot/
+- **Dick Jones** - "Improving Draw Stroke" (Shooting Sports USA, 2021): the
+  shooting grip set at first contact with the holstered gun, the same draw path
+  every time. https://www.ssusa.org/articles/2021/4/21/improving-draw-stroke
+- **Chris Christian** - Shooting Sports USA articles on the first shot from the
+  holster and on one-handed shooting: the grip taken in the holster, moving the
+  gun between hands, options for the free hand and the support-hand sight picture.
+  https://www.ssusa.org/content/make-your-first-shot-count ,
+  https://ssusa.org/content/become-an-ambidextrous-shooter-to-boost-your-scores ,
+  https://www.ssusa.org/content/master-weak-hand-only-shooting/
+- **Jeff Gonzales** - "One-Handed Shooting" (Shooting Illustrated): constant grip
+  pressure through the string and reading a one-hand miss as a trigger-finger
+  fault. Written for self-defence, cited for the reads only.
+  https://shootingillustrated.com/content/handbook-one-handed-shooting
+- **Ben Stoeger** - the Easy Exit drill: leaving a position as early as possible,
+  starting with a shift of weight. https://www.benstoeger.com/livefire-drill-easy-exit
+- **USAMU Pro Tips** - movement (2009, archived): hard and easy exits, the gun
+  kept up while moving, slowing before the position.
+  https://archive.shootingusa.com/PRO_TIPS/USAMU4-1/usamu4-1.html
+- **Ken Verderame** - "Steel Challenge Shooting Strategies: Outer Limits (Part 2)"
+  (Shooting Sports USA, 2025): the gun never lowered while moving, a stamped lead
+  foot bounces the sights. https://www.ssusa.org/content/steel-challenge-shooting-strategies-outer-limits-part-2/
 - **Griffith Shooting Solutions** - red-dot presentation diagnostics: reading
   where the dot sits to separate a trajectory error from a support-side error.
   https://www.griffithshootingsolutions.com

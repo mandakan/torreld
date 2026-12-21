@@ -1,4 +1,4 @@
-/* Reloads dry-fire - IPSC Production Optics / dynamic pistol.
+/* Reloads dry-fire - a fundamental pack for dynamic pistol shooting.
  *
  * Pack contract:
  *   id            - stable identifier used in ?pack=<id> URLs
