@@ -1,6 +1,6 @@
 # The test: find your largest leak
 
-Status: approved by the owner 2026-12-21.
+Status: approved by the owner 2026-12-21, built the same day ("As built" at the end).
 
 ## Why
 
@@ -121,3 +121,14 @@ The exact wording, the bar's drawing, how the per-rep judge sits in the sheet, a
 - **Not covered:** one hand, movement, grip under load, accuracy at speed on a small mark.
 - **The test trains the test.** Some gain between two tests is familiarity with the five reps.
 - **Fifteen minutes is long for a first visit.** The short test exists for that, and it cannot tell holster from presentation or say anything about reloads.
+
+## As built
+
+Calls the builder made, 2026-12-21:
+
+- **The rep is shown in the test's own view, not in the timer sheet.** The readout, the status and Clean / Not clean sit under the test's instructions on one screen, and fit 360 x 640 without scrolling. The sheet belongs to the drills and stays out of it. `timer.js` gained `rep()` only.
+- **The delay before a rep differs by test** (press 1.5 to 3.5 s, ready-up and transition 2 to 4, draw 3 to 5, reload 5 to 7), so there is time to holster or swap the magazine back.
+- **A test that never held a rung outranks every measured leak.** With more than one such test, the larger computed leak decides.
+- **Rows are named by test and show the element's cost**: "Ready-up 1.10, presentation 0.60 s, target 0.40".
+- **Set-up is one screen.** A reload in the test shows the last result, or set-up when there is none.
+- **Sync.** Every save is written as schema 2 once the page is updated, also one with no test in it.

@@ -210,11 +210,11 @@ Everything shown is derived from the list: sessions done per pack (distinct sess
 
 Design and reasons: `docs/superpowers/specs/2026-12-21-sync-design.md`. The service is gelopard-sync; its client is vendored unchanged in `src/vendor/sync/` and inlined by `build.py` as `TORRELD.vendor.sync`, each file in its own function with `export` removed.
 
-- **`sync-blob.js`** is the only place that knows what a save holds: the session log and the par times. Joining two saves is the union of the log on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
+- **`sync-blob.js`** is the only place that knows what a save holds: the session log, the par times and the finished tests (schema 2; it reads schema 1, and a page still on schema 1 refuses a schema 2 save and asks for a reload). Joining two saves is the union of the log on id, the union of the tests on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
 - **`sync.js`** makes the engine, schedules it and owns the sheet. Pull on open and when the page comes back to the front (not while a set runs); push three seconds after the log or a par time changes, and when the page is hidden.
 - **Sealed.** The save is encrypted on the device; the key travels in the link code (36 characters, shown as a QR code and a link) and never reaches the service.
 - **Linking joins.** The engine takes the other device's save as it is; `sync.js` reads this device's save first and merges it back in, so linking removes nothing.
 - **Unlink** forgets the link, the player id and the key on this device. Linking again starts a new record.
-- **Storage keys:** `torreld.player`, `torreld.sync`, `torreld.seal`, next to `torreld.log.v1` and `torreld.progress.v1`.
+- **Storage keys:** `torreld.player`, `torreld.sync`, `torreld.seal`, next to `torreld.log.v1`, `torreld.progress.v1` and `torreld.tests.v1`.
 - **Where:** `https://torreld.urdr.dev` talks to `sync.gelopard.com`; `localhost` talks to staging. Anywhere else, or with storage or Web Crypto missing, `TORRELD.sync.available()` is false and nothing is shown.
 - **Content-Security-Policy:** written by `build.py` with the hash of the one script block. A second `<script>` block, or an inline event handler, will not run.
