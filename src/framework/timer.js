@@ -153,7 +153,7 @@
   var consoleEl, scrim, grip, barInfo, bar,
       readout, readoutMini,
       armedLabel, armedLabelFull,
-      statusEl, fPar, fDmin, fDmax, fReps, fRest,
+      statusEl, liveEl, fPar, fDmin, fDmax, fReps, fRest,
       goBtn, goMini, resetBtn,
       mPar, mCyc;
   var judge, judgeMade, judgeTight, parMeta, parMetaText, parReset, progResetAll;
@@ -184,6 +184,9 @@
   function setStatus(txt, live){
     statusEl.innerHTML = '<span class="dot"></span>' + txt;
     statusEl.classList.toggle("live", !!live);
+    /* Speak the state. statusEl sits in the panel, which is inert while the
+       sheet is collapsed, so the announcement goes through its own region. */
+    if(liveEl) liveEl.textContent = statusEl.textContent;
   }
   function setGo(text, stop){
     goBtn.textContent = text;
@@ -200,8 +203,34 @@
   }
 
   /* ----- Sheet expand / collapse ----- */
+  /* Below 860px the open console is a sheet over the page: the page behind it
+     goes inert, focus moves into the sheet, and closing puts focus back where
+     it was. At desktop widths the console is a dock beside the content and
+     none of this applies. */
+  var returnFocus = null;
+  var BEHIND = [".topbar", "#hero", "#app", ".colophon"];
+  function isSheet(){
+    return !(window.matchMedia && window.matchMedia("(min-width:860px)").matches);
+  }
+  function setBehindInert(on){
+    BEHIND.forEach(function(sel){
+      var el = document.querySelector(sel);
+      if(!el) return;
+      if(on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+    });
+  }
+  function focusQuiet(el){
+    if(!el || !el.focus) return;
+    try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
+  }
   function setExpanded(expand){
     var v = !!expand;
+    var was = consoleEl.getAttribute("aria-expanded") === "true";
+    var sheet = isSheet();
+    if(v && !was && sheet){
+      var a = document.activeElement;
+      returnFocus = (a && a !== document.body) ? a : null;
+    }
     consoleEl.setAttribute("aria-expanded", v ? "true" : "false");
     if(grip){
       grip.setAttribute("aria-expanded", v ? "true" : "false");
@@ -209,7 +238,6 @@
     }
     if(barInfo){
       barInfo.setAttribute("aria-expanded", v ? "true" : "false");
-      barInfo.setAttribute("aria-label", v ? "Collapse timer" : "Expand timer");
     }
     if(scrim){
       scrim.classList.toggle("active", v);
@@ -226,6 +254,19 @@
        shorter than the open panel. This class drives the desktop-only
        --console-h override (no effect at mobile widths). */
     document.body.classList.toggle("console-collapsed", !v);
+
+    setBehindInert(v && sheet);
+    if(v && sheet){
+      var judgeEl = document.getElementById("judge");
+      var first = (judgeEl && !judgeEl.hidden) ? document.getElementById("judgeMade") : goBtn;
+      if(!consoleEl.contains(document.activeElement) || document.activeElement === barInfo || document.activeElement === goMini){
+        focusQuiet(first);
+      }
+    } else if(!v && was && sheet){
+      var back = (returnFocus && document.contains(returnFocus)) ? returnFocus : barInfo;
+      returnFocus = null;
+      focusQuiet(back);
+    }
   }
   function toggleExpanded(){
     setExpanded(consoleEl.getAttribute("aria-expanded") !== "true");
@@ -430,6 +471,7 @@
     armedLabel    = $("armedLabel");
     armedLabelFull= $("armedLabelFull");
     statusEl      = $("status");
+    liveEl        = $("timerLive");
 
     fPar  = $("fPar");  fDmin = $("fDmin"); fDmax = $("fDmax");
     fReps = $("fReps"); fRest = $("fRest");

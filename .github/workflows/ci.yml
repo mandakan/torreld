@@ -56,6 +56,33 @@ jobs:
       - name: Syntax-check inline JS
         run: node scripts/check-js.mjs
 
+  # WCAG 2.2 AA: axe on the landing and every pack (sheet closed and open) in Chromium
+  # and WebKit, plus reflow at 320 px, text spacing, sheet focus and the spoken timer state.
+  a11y:
+    runs-on: ubuntu-latest
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build dist/index.html
+        run: make build
+
+      - name: Install Playwright, axe-core, Chromium and WebKit
+        run: |
+          npm install --prefix "$RUNNER_TEMP/a11y" "playwright@${PLAYWRIGHT_VERSION}" axe-core@4
+          "$RUNNER_TEMP/a11y/node_modules/.bin/playwright" install --with-deps chromium webkit
+
+      - name: Accessibility check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/a11y.mjs
+
   screenshots:
     runs-on: ubuntu-latest
     needs: verify
