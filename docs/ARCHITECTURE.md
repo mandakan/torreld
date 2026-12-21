@@ -10,8 +10,8 @@ How TORRELD assembles, boots, and renders. Read [`../CLAUDE.md`](../CLAUDE.md) f
 
 1. **Pack registry bootstrap** - `window.TORRELD = { packs: [], activeId: null }` and the `registerPack(p)` helper.
 2. **Packs** (`src/packs/*.js`) - each file calls `registerPack({ id, name, documentTitle, kind?, symptom?, share?, data })`. The `share` block holds `{ title, tagline, description }`. The build uses it to generate per-pack OG images and share stubs; at runtime the landing picker reads `share.tagline` and `share.description` for each pack card. `data` is the PROGRAM object (see "Data model" below). `kind` ("protocol" | "overlay" | "supplement", default protocol) groups the pack on the landing picker; `symptom` is the one-sentence "run this if" line on its landing card.
-3. **Framework** (`src/framework/progress.js`, `log.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.log`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.setActivePack`, `TORRELD.showLanding`, and `TORRELD.boot`.
-4. **Boot** - `TORRELD.boot()` picks the initial view three ways: a valid `?pack=<id>` in the URL enters that pack; otherwise a remembered pack (`torreld.lastPack.v1`, read through `TORRELD.storage()`) resumes it; otherwise the **landing picker** renders. It then wires the timer.
+3. **Framework** (`src/framework/progress.js`, `log.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.log`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.openPack`, `TORRELD.goHome`, and `TORRELD.boot`.
+4. **Boot** - `TORRELD.boot()` picks the initial view three ways: a valid `?pack=<id>` in the URL enters that pack; otherwise a remembered pack (`torreld.lastPack.v1`, read through `TORRELD.storage()`) resumes it, with the landing entry put below it in history so Back reaches the list; otherwise the **landing picker** renders. It then wires the timer.
 
 The timer **console markup is static HTML** in the shell (`#console`), not rendered from pack data - it's shared UI, not content. On the landing view it is hidden via `body.is-landing`.
 
@@ -23,12 +23,23 @@ There is no in-topbar pack switcher. Pack selection is a **landing view** (`rend
 
 `switcher.js` mirrors the last-entered pack to feature-detected `localStorage` under `torreld.lastPack.v1`, via the shared `TORRELD.storage()` probe that `progress.js` exposes (one storage-detection path for both features). When storage is blocked (the no-storage preview sandbox) the mirror is skipped and every bare visit shows the landing - a clean degradation. Deep links, bookmarks, and the per-pack share stubs all use `?pack=<id>`, which always enters the pack directly.
 
+### History: Back and Forward
+
+`switcher.js` owns the history model; every entry's state is `{v, pack, fromLanding, sheet, y}`, and every history call is guarded so the page still works without history (it only loses Back between views).
+
+- **Push:** a landing card, and the "Next: <pack>" link after a pack's last session. The new pack opens at the top; the entry left behind keeps its scroll (`y`).
+- **Up:** the brand link goes back to the landing entry below the pack when there is one (`fromLanding`), otherwise it pushes a new landing entry. It never replaces.
+- **No entry:** the section tabs scroll to their section and replace the hash. Other in-page anchors (session items, Go to, Source) keep the browser default, so Back returns to the place the reader jumped from. `?sound=` is a preference and replaces, keeping the entry's state.
+- **Sheet:** on a phone each opening of the timer sheet pushes an entry on the same URL (`sheet:true`, see `timer.js`). Back closes the sheet first; closing it any other way steps off that entry. Forward into an old sheet entry does not reopen it.
+- **popstate** renders the view the URL names (landing or pack) at that entry's scroll and lets the timer match the sheet to the entry. Leaving a pack, by Up, Back or a pack link, stops the timer and ends a running session without recording it (`TORRELD.timer.leave`).
+- **Arrivals:** a shared `?pack=` link only adds state to its entry, so Back leaves to where the link was followed from. A bare URL that resumes the last pack has the landing entry below it.
+
 ### Pack page: train first
 
 The pack view leads with what you do and ends with why:
 
 - **Section tabs.** `renderer.js` owns four tabs (Plan, Drills, Why, Sources) shown in the top bar at every width. Evidence sits under Why. An `IntersectionObserver` marks the tab of the section on screen with `aria-current`.
-- **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" and a Next drill button in the console (and "Drill 1/2" in the compact bar). Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
+- **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" in the sheet's header, a Next drill button beside Start (and "Drill 1/2" in the compact bar). Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
 - **Drill cards open short.** Steps sit in a collapsed "How to run it" block, like "Reading the result". Arming a card opens its steps. `beforeprint` opens every block.
 - **Safety routine.** `renderSafety()` is framework copy, shown above the drill cards in every pack (unless the pack sets `noGun: true`) and on the landing.
 
@@ -151,10 +162,13 @@ The choice persists via `?sound=quiet` (`?sound=match` is the implicit default a
 
 The fixed timer console renders two layouts off the same DOM, switched by a `min-width: 860px` media query:
 
-- **Mobile (default):** a compact ~80 px bar at the bottom (drill label, mini readout, Start/Stop). Tapping the grip handle or the label expands a bottom-sheet panel with the mode toggle, the big readout, fields, and Reset. A scrim dims the page behind the sheet; scrim-tap, ESC, or grip-tap collapses it. Arming a drill auto-expands the sheet so the user can verify the new par. State is driven by `aria-expanded` on `#console`; the panel gets the `inert` attribute when collapsed so focus and screen readers skip it. Body gets `console-open` to lock scroll while the sheet is up.
-- **Desktop (≥ 860 px):** a collapsible non-modal dock, open by default. A chevron grip toggles between the full panel (single horizontal row: mode + label / big readout + status / fields + actions) and the slim compact bar; the scrim stays hidden so page content is never dimmed. `--console-h` drops to the slim-bar height via `body.console-collapsed` when collapsed. The dock opens at boot (which also clears the panel's `inert`), and resizing across the breakpoint resets to that side's default.
+- **Phone (default):** a compact ~80 px bar at the bottom (drill label, mini readout, Start/Stop). Tapping or dragging the grip or the bar opens a bottom sheet sized to its content. Top to bottom: the header (the grip: session line and drill name), the readout block (readout, status, par line), the result prompt after a finished set, the Edit timer disclosure (mode, sound, the five fields, Reset par, Reset, Reset progression), and the action row (Start/Stop, and Next drill in a session) pinned at the foot. Only the middle scrolls, so the header and the action row stay on screen; at 360 x 640 the armed sheet is about 340 px tall with Edit timer closed. A scrim dims the page behind the sheet; scrim-tap, ESC, the grip, a drag down, or the system Back closes it. Arming a drill auto-expands the sheet. State is driven by `aria-expanded` on `#console`; the panel gets the `inert` attribute when collapsed so focus and screen readers skip it. Body gets `console-open` to lock scroll while the sheet is up.
+- **Drag (phone):** pointer events on the grip and the bar (not on Start, not on the sheet body, which scrolls). Under 8 px a press is a tap. The sheet follows the finger, with a 24 px rubber band past open; a release at 0.5 px/ms or more goes the fling's way, a slower one toggles past 25% of the travel or 80 px, whichever is less, else snaps back (200 ms; instant with reduced motion). The grip button's tap, Enter and Space do the same, which is the single-pointer alternative WCAG 2.5.7 asks for.
+- **Phone landscape (height <= 480 px):** two columns, the readout block on the left, the action row, result prompt and Edit timer on the right.
+- **Desktop (>= 860 px):** a collapsible non-modal dock, open by default, laid out as one grid: mode and sound / readout, status and par line, result prompt / fields, actions, and the resets (Reset par, Reset, Reset progression). Edit timer is always open there. A chevron grip that names the drill toggles between the panel and the slim compact bar; the scrim stays hidden. `timer.js` sets `--console-h` to the dock's real height, so the page's last lines are never under it. The dock opens at boot (which also clears the panel's `inert`), and resizing across the breakpoint resets to that side's default.
+- **Reset progression** asks first, in place: Reset all par times or Cancel.
 
-The bar and panel share state via four pairs of synced elements (`#readout`/`#readoutMini`, `#armedLabel`/`#armedLabelFull`, `#go`/`#goMini`). `timer.js` updates all of them in lockstep via `setReadoutText`, `setReadoutClass`, `setGo`, `setLabel` - never poke one without the other.
+The bar and panel share state via three pairs of synced elements (`#readout`/`#readoutMini`, `#armedLabel`/`#armedLabelFull`, `#go`/`#goMini`). `timer.js` updates all of them in lockstep via `setReadoutText`, `setReadoutClass`, `setGo`, `setLabel` - never poke one without the other.
 
 The currently armed drill is also marked with `.card.armed` in the renderer's click handler, so users can see which drill the timer is set up for without expanding the sheet.
 
