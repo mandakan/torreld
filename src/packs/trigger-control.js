@@ -19,8 +19,8 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire fundamentals &middot; dynamic pistol shooting",
       title: ["Press", "at speed."],
-      lede: "A careful press is easy. A match asks for a fast one, and the sights have to <strong>stay on the mark while the trigger is hit hard</strong>. This week you press on the beep, harder each session, and let the sights tell you what the gun did.",
-      readout: { num: "0.50", label: "par &middot; seconds" }
+      lede: "A careful press is easy. A match asks for a fast one, and the sights have to <strong>stay on the mark while the trigger is hit hard</strong>. This week you press on the beep, and the sights tell you what the hold did.",
+      readout: { num: "0.60", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "SKILL",
@@ -32,7 +32,7 @@ registerPack({
         {              tag: "Then", title: "The second press",             body: "Pressing again at once, with the same result, is what a pair on one target needs." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "A clear view of the sights at the instant the trigger breaks. On the range recoil hides it; at home nothing does. A press that holds the sights still dry is the same press live." },
+        can:  { title: "&#10003; What dry fire gives",   body: "A clear view of the sights at the instant the trigger breaks. On the range recoil hides it; at home nothing does. A press that holds the sights still dry is the press you carry to the range." },
         cant: { title: "&#10007; What it doesn't",        body: "Recoil, and the flinch that anticipates it. A press that is clean at home can still dip on the range if you push into the shot. Confirm on paper at speed." }
       }
     },
@@ -51,7 +51,7 @@ registerPack({
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card sets up the timer at the bottom. Use a small mark, two or three centimetres across, about five metres away. The par times are <em>starting values</em>; the timer tightens them as your sets go clean. Rack between reps for a real click. Where a drill asks for a second press, press the dead trigger the same way.",
+      intro: "Each card sets up the timer at the bottom. Use a small mark, two or three centimetres across, about five metres away. The par times are <em>starting values</em>; the timer tightens them as your sets go clean. Rack between reps for a real click. Where a drill asks for a second press, press the dead trigger the same way. Wall press in Start here asks for a smooth press; here the trigger is hit on purpose, to test the hold.",
       items: [
         {
           primary: true, span: true,
@@ -75,7 +75,7 @@ registerPack({
               {
                 sign: "The sights move toward your support side at the click.",
                 cause: "The firing hand pushes the gun sideways and nothing on the other side stops it.",
-                fix: "Clamp the support hand around the gun until a hard press leaves the sights on the mark.",
+                fix: "Add support-hand pressure, a little each set, until a hard press leaves the sights on the mark.",
                 ref: "Outdoor Life - trigger control at speed"
               },
               {
@@ -86,7 +86,7 @@ registerPack({
               }
             ]
           },
-          timer: { mode: "circuit", par: "0.5", dmin: "1.5", dmax: "3.5", reps: "10", rest: "4", floor: "0.3" },
+          timer: { mode: "circuit", par: "0.6", dmin: "1.5", dmax: "3.5", reps: "10", rest: "4", floor: "0.35" },
           label: "Prepped press"
         },
         {
@@ -110,12 +110,12 @@ registerPack({
               {
                 sign: "Clean with the slack out, a dip without it.",
                 cause: "A longer finger movement brings the whole firing hand along with it.",
-                fix: "Firm up the firing hand before the beep and let the support hand carry the clamp. Check with a set of ten.",
+                fix: "Have the lower fingers of the firing hand firm before the beep, and let the support hand do the rest of the holding. Check with a set of ten.",
                 ref: "Outdoor Life - trigger control at speed"
               }
             ]
           },
-          timer: { mode: "par", par: "0.6", dmin: "1.5", dmax: "3.5", reps: "1", rest: "0", floor: "0.35" },
+          timer: { mode: "par", par: "0.7", dmin: "1.5", dmax: "3.5", reps: "1", rest: "0", floor: "0.4" },
           label: "Full press"
         },
         {
@@ -123,7 +123,7 @@ registerPack({
           title: "Off the trigger",
           why: "The hardest case on purpose: the finger starts clear of the trigger and hits it. If the sights hold through this, they will hold through anything a stage asks.",
           steps: [
-            "Aim at the small mark. Finger straight, off the trigger, inside the guard.",
+            "Aim at the small mark. Finger off the trigger, just clear of it.",
             "<em>Eyes on the sights against the mark</em>.",
             "On the beep, hit the trigger and go straight through it.",
             "Sights on the mark at the click: the rep counts. This one is harder than a match; a small wobble that stays on the mark still counts."
@@ -138,12 +138,12 @@ registerPack({
             biases: [
               {
                 sign: "The sights bounce and return to the mark.",
-                cause: "The gun is knocked and recovers, which a firmer clamp would prevent.",
-                fix: "Clamp the support hand harder and run five more. Keep the change if the bounce shrinks."
+                cause: "The gun is knocked and recovers, which a firmer hold would prevent.",
+                fix: "Add support-hand pressure and run five more. Keep the change if the bounce shrinks."
               }
             ]
           },
-          timer: { mode: "par", par: "0.7", dmin: "1.5", dmax: "3.5", reps: "1", rest: "0", floor: "0.4" },
+          timer: { mode: "par", par: "0.8", dmin: "1.5", dmax: "3.5", reps: "1", rest: "0", floor: "0.45" },
           label: "Off the trigger"
         },
         {
@@ -167,7 +167,7 @@ registerPack({
               {
                 sign: "First press clean, second one moves the sights.",
                 cause: "The hold loosens when the finger lets the trigger out.",
-                fix: "Keep the clamp exactly as it is while the finger moves out and back. Run the pair slowly five times, then on the par."
+                fix: "Keep the hold exactly as it is while the finger moves out and back. Run the pair slowly five times, then on the par."
               }
             ]
           },
@@ -193,7 +193,7 @@ registerPack({
             },
             biases: []
           },
-          timer: { mode: "circuit", par: "0.7", dmin: "1.5", dmax: "3.5", reps: "9", rest: "4", floor: "0.4" },
+          timer: { mode: "circuit", par: "0.8", dmin: "1.5", dmax: "3.5", reps: "9", rest: "4", floor: "0.45" },
           label: "Mixed starts"
         }
       ]
@@ -203,12 +203,12 @@ registerPack({
       title: "The science, mapped to the drills",
       intro: "The idea that a firm enough hold makes the style of press unimportant comes from competition shooters and their classes. The way the week is built around it comes from motor-learning research.",
       items: [
-        { map: "Every drill &middot; watch the sights",       h: "Attend to the effect, not the finger", body: "Learners improve faster when they attend to what a movement does than to the body part doing it. Each rep is judged by the sights on the mark, never by how the finger felt." },
+        { map: "Every drill &middot; watch the sights",       h: "Attend to the effect, not the finger", body: "Learners improve faster when they attend to what a movement does than to the body part doing it. Each rep is judged by the sights on the mark." },
         { map: "Mixed starts &middot; random delay",           h: "Varied practice carries over better",  body: "Changing the task from rep to rep lowers performance on the day and improves retention and transfer. The start changes each rep and the beep comes at a random moment." },
         { map: "Dry fire &middot; what it can show",            h: "You learn what is present",            body: "Skills are specific to the conditions they are practised in. The press and the hold are fully present dry; recoil is absent, so nothing here trains its control." },
         { map: "Par beep &middot; counts or doesn't",           h: "A deadline and a plain test",          body: "A par puts the press at the speed a match needs, and a yes or no result after each rep is enough feedback to learn from without picking every rep apart." }
       ],
-      caveat: "<b>Honest limit.</b> No study has tested whether a hard press on a firmly held pistol shoots as well as a careful one. It is what top competitors teach and what their targets show. The directions in the reading blocks (toward the support side, a dip) come from one class report and are the common case for a two-handed grip; your own sights are the final word."
+      caveat: "<b>Honest limit.</b> No study has tested whether a hard press on a firmly held pistol shoots as well as a careful one. It is what two USPSA Master class instructors teach in the class cited below. The sources disagree on the firing hand: that class sets its lower fingers firm before the press, and Joel Park keeps the firing hand light and lets the support hand do the gripping. Try both and keep the one that leaves your sights on the mark. The directions in the reading blocks (toward the support side, a dip) come from one class report and are the common case for a two-handed grip; your own sights are the final word."
     },
     references: {
       lane: "SOURCES",
@@ -217,7 +217,7 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park. Their material treats trigger control at speed as a question of how the gun is held, and Park's articles on grip pressure set out the light firing hand and firm support hand this pack assumes.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Park - grip pressure, part 1", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-1/" }] },
+            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park. Park's article on grip pressure sets out a light firing hand and a support hand that grips as hard as it can.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Park - grip pressure, part 1", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-1/" }] },
             { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this framework mirrors.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
           ]
         },
