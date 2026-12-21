@@ -1335,6 +1335,8 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   pointer-events:auto;
 }
 .scrim.dragging{transition:none;pointer-events:none}
+/* Just tapped shut: still in the way of a touch while it fades. */
+.scrim.leaving{pointer-events:auto}
 
 /* Section a tab moved focus to: no ring on the whole section. */
 section[tabindex="-1"]:focus{outline:none}

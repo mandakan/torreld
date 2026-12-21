@@ -223,6 +223,14 @@
       if(on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
     });
   }
+  var SHIELD_MS = 400, shieldUntil = 0, shieldTimer = 0;
+  function shield(){
+    shieldUntil = performance.now() + SHIELD_MS;
+    if(!scrim) return;
+    scrim.classList.add("leaving");
+    clearTimeout(shieldTimer);
+    shieldTimer = setTimeout(function(){ scrim.classList.remove("leaving"); }, SHIELD_MS);
+  }
   function focusQuiet(el){
     if(!el || !el.focus) return;
     try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
@@ -820,7 +828,16 @@
     /* Sheet toggles */
     if(grip)    grip.addEventListener("click", toggleExpanded);
     if(barInfo) barInfo.addEventListener("click", toggleExpanded);
-    if(scrim)   scrim.addEventListener("click", function(){ setExpanded(false); });
+    if(scrim)   scrim.addEventListener("click", function(){ shield(); setExpanded(false); });
+    /* A tap that closes the sheet must not also reach the page under it. For
+       a moment after the scrim is tapped it still takes touches, and a click
+       that lands on the page anyway is dropped. */
+    document.addEventListener("click", function(e){
+      if(performance.now() > shieldUntil) return;
+      if(consoleEl.contains(e.target) || e.target === scrim) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
 
     /* ESC to dismiss the sheet when expanded. */
     document.addEventListener("keydown", function(e){
