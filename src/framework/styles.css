@@ -1317,22 +1317,6 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 }
 .sess-next:hover{border-color:var(--amber)}
 .sess-next:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.btn-ghost{
-  flex:0 0 auto;
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  background:transparent;
-  color:var(--muted);
-  border:1px solid var(--line2);
-  border-radius:var(--radius-sm);
-  padding:13px 18px;
-  min-height:var(--tap);
-  cursor:pointer;
-}
-.btn-ghost:hover{color:var(--text)}
-.btn-ghost:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
 /* --- Scrim (phone only, visible when sheet is expanded) --- */
 .scrim{
@@ -1440,7 +1424,6 @@ section[tabindex="-1"]:focus{outline:none}
   .btn-go{flex:0 0 auto;padding:11px 26px;min-height:48px}
   .sess-next{min-height:48px}
   .set-resets{grid-area:resets;justify-content:flex-end}
-  .btn-ghost{padding:6px 14px;min-height:28px}
   .par-reset,.prog-reset-all,.prog-yes,.prog-no{min-height:28px}
 }
 
@@ -1463,9 +1446,9 @@ section[tabindex="-1"]:focus{outline:none}
 
 /* A pressed control gives 3%. The readout and the status change colour with
    no transition: they are the signal, and a signal is on time. */
-.btn-go,.bar-go,.sess-next,.btn-ghost,.set-toggle,
+.btn-go,.bar-go,.sess-next,.set-toggle,
 .judge-btns button,.modeswitch button{transition:transform var(--dur-press) var(--ease-enter)}
-.btn-go:active,.bar-go:active,.sess-next:active,.btn-ghost:active,.set-toggle:active,
+.btn-go:active,.bar-go:active,.sess-next:active,.set-toggle:active,
 .judge-btns button:active,.modeswitch button:active,.arm button:active{transform:scale(.97)}
 
 @media(prefers-reduced-motion:reduce){

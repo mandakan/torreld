@@ -156,7 +156,7 @@
       readout, readoutMini,
       armedLabel, armedLabelFull,
       statusEl, liveEl, fPar, fDmin, fDmax, fReps, fRest,
-      goBtn, goMini, resetBtn,
+      goBtn, goMini,
       mPar, mCyc;
   var judge, judgeMade, judgeTight, parMeta, parMetaText, parReset, progResetAll;
   var gripAct, setToggle, settingsEl, progConfirm, progYes, progNo;
@@ -753,7 +753,7 @@
 
     fPar  = $("fPar");  fDmin = $("fDmin"); fDmax = $("fDmax");
     fReps = $("fReps"); fRest = $("fRest");
-    goBtn = $("go");    goMini = $("goMini"); resetBtn = $("reset");
+    goBtn = $("go");    goMini = $("goMini");
     mPar  = $("mPar");  mCyc = $("mCyc");
     judge        = $("judge");
     judgeMade    = $("judgeMade");
@@ -797,7 +797,6 @@
         startOrStop();
       });
     }
-    resetBtn.addEventListener("click", stopAll);
     if(judgeMade)    judgeMade.addEventListener("click", onMadeIt);
     if(judgeTight)   judgeTight.addEventListener("click", onTooTight);
     if(parReset)     parReset.addEventListener("click", onParReset);

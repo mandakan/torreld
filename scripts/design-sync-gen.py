@@ -379,7 +379,7 @@ card("timer/console-desktop.html", "Timer", "Timer console - desktop",
      '<div class="field"><label>Delay min</label><input value="1.5"></div>'
      '<div class="field"><label>Delay max</label><input value="3.5"></div></div>'
      '<div class="actions"><button class="btn-go">Start</button>'
-     '<button class="btn-ghost">Reset</button></div></div>'
+     '</div></div>'
      '</div></div></aside></div>',
      w=980, h=320)
 
@@ -413,7 +413,7 @@ card("timer/console-mobile.html", "Timer", "Timer console - mobile",
      '<div class="fields"><div class="field"><label>Par (s)</label><input value="1.50"></div>'
      '<div class="field"><label>Delay min</label><input value="1.5"></div></div>'
      '<div class="actions"><button class="btn-go">Start</button>'
-     '<button class="btn-ghost">Reset</button></div>'
+     '</div>'
      '</div></div></aside></div></div>'
      '</div>',
      w=720, h=560)
@@ -428,7 +428,6 @@ card("controls/buttons.html", "Controls", "Buttons",
      '<div class="ds-row" style="align-items:center;gap:16px">'
      '<button class="btn-go" style="min-width:120px">Start</button>'
      '<button class="btn-go stop" style="min-width:120px">Stop</button>'
-     '<button class="btn-ghost">Reset</button>'
      '<button class="bar-go">Start</button>'
      '<button class="bar-go stop">Stop</button>'
      '</div>'
