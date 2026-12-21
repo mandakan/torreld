@@ -127,12 +127,13 @@
           ' aria-label="Run ' + s.n + ': ' + s.focus + '">Run</button>'
         : "";
       return '<div class="day' + (s.primary ? " primary" : "") + '" data-session="' + i + '">' +
-        '<div class="n">' + s.n + '</div>' +
+        '<div class="n">' + s.n + '<span class="day-state"></span></div>' +
         '<div class="focus">' + s.focus + '</div>' +
         '<ul>' + items + '</ul>' + run + '</div>';
     }).join("");
     return '<section id="program">' + head(pr.lane, pr.title) +
       '<div class="week">' + days + '</div>' +
+      '<p class="weekprog" id="weekProg"></p>' +
       '<p class="weeknote">' + pr.note + '</p></section>';
   }
 
@@ -291,7 +292,7 @@
       short: (session.at + 1) + "/" + session.labels.length,
       next: last ? "End session" : "Next drill",
       onNext: function(){
-        if(last){ endSession(); return; }
+        if(last){ finishSession(); return; }
         session.at++;
         armSessionDrill();
       }
@@ -308,6 +309,59 @@
     session = null;
     paintSession();
   }
+  /* The last drill's End session button: the session counts as run. Arming
+     a card by hand or leaving the pack ends a session without counting it. */
+  function finishSession(){
+    var s = session;
+    endSession();
+    if(!s || !T.log || !T.activeId) return;
+    T.log.record(T.activeId, s.index);
+    paintProgress(s.name + " done. ");
+    var el = document.getElementById("weekProg");
+    if(el && T.timer.sessionEnded) T.timer.sessionEnded(el.textContent);
+  }
+
+  /* ----- Progress -----
+     Which sessions of this pack have been run, and where that leaves the
+     week. Marks are text as well as colour. `lead` is spoken first when a
+     session has just ended; the timer's live region speaks the line. */
+  function fundamentalAfter(pack){
+    if(packKind(pack) !== "fundamental") return null;
+    var list = T.packs.filter(function(p){ return packKind(p) === "fundamental"; }).sort(byOrder);
+    var i = list.indexOf(pack);
+    return (i >= 0 && i < list.length - 1) ? list[i + 1] : null;
+  }
+  /* "This week: 2 of 3 sessions", then the streak once there is one. Past
+     the target the count stands alone: "This week: 4 sessions". */
+  function weekText(now){
+    var c = T.log.weekCount(now), t = T.log.weekTarget, st = T.log.streak(now);
+    return "This week: <b>" + (c < t ? c + " of " + t : c) + "</b> session" + (c === 1 && c >= t ? "" : "s") +
+      (st ? " &middot; <b>" + st + "</b> week" + (st === 1 ? "" : "s") + " in a row" : "");
+  }
+  function paintProgress(lead){
+    var el = document.getElementById("weekProg");
+    if(!el || !T.log) return;
+    var pack = T.packs.find(function(p){ return p.id === T.activeId; });
+    if(!pack) return;
+    var seen = T.log.sessionsDone(pack.id);
+    var n = 0, total = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(".day"), function(d){
+      total++;
+      var on = !!seen[d.getAttribute("data-session")];
+      if(on) n++;
+      d.classList.toggle("done", on);
+      var st = d.querySelector(".day-state");
+      if(st) st.textContent = on ? " \u00B7 done" : "";
+    });
+    if(!n){ el.textContent = ""; el.hidden = true; return; }
+    var now = Date.now();
+    var html = (lead || "") + n + " of " + total + " sessions done. " + weekText(now) + ".";
+    var next = (n === total) ? fundamentalAfter(pack) : null;
+    if(next) html += ' Next: <a href="?pack=' + next.id + '">' + next.name + '</a>.';
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+
   function runSession(index, pr, dr){
     var labelOf = {};
     dr.items.forEach(function(c){ labelOf[c.title] = c.label; });
@@ -402,6 +456,22 @@
     return known ? p.kind : "protocol";
   }
 
+  /* Landing: this week's sessions and the week streak, once anything has
+     been run; and on each card how far into the pack the shooter is. */
+  function landingWeek(){
+    if(!T.log || !T.log.total()) return "";
+    return '<p class="hero-week">' + weekText(Date.now()) + '</p>';
+  }
+  function cardProgress(p){
+    if(!T.log) return "";
+    var total = (p.data && p.data.program && p.data.program.sessions || []).length;
+    var n = Object.keys(T.log.sessionsDone(p.id)).length;
+    if(!n || !total) return "";
+    if(n > total) n = total;
+    return '<span class="pcard-prog">' +
+      (n === total ? "All " + total + " sessions done" : n + " of " + total + " sessions done") + '</span>';
+  }
+
   function renderLanding(){
     T.activeId = null;
     document.body.classList.add("is-landing");
@@ -417,7 +487,8 @@
       '<p class="lede">Par-time dry-fire packs. New to this, or no diagnosis yet: ' +
       'begin with Start here, then take one fundamental a week. If you know your ' +
       'fault, pick the program built around it.</p>' +
-      '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div></div>';
+      '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
+      landingWeek() + '</div>';
 
     var groups = KIND_GROUPS.map(function(g){
       var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; }).sort(byOrder);
@@ -431,6 +502,7 @@
           (s.tagline ? '<span class="pcard-tagline">' + s.tagline + '</span>' : "") +
           (p.symptom ? '<span class="pcard-symptom"><b>Run this if</b>' + p.symptom + '</span>' : "") +
           (s.description ? '<span class="pcard-desc">' + s.description + '</span>' : "") +
+          cardProgress(p) +
         '</a>';
       }).join("");
       return '<div class="pgroup">' +
@@ -474,6 +546,7 @@
     wireDrills(P);
     watchSections();
     refreshAllCardNow();
+    paintProgress();
   }
 
   T.render = render;

@@ -97,6 +97,16 @@ for (const name of engines) {
       }));
       if (!end.hidden) fail(where, 'the session never ended');
       if (end.focus === 'BODY') fail(where, 'focus is lost when the session ends');
+      // The finished session is marked in text, counted, and spoken.
+      const done = await page.evaluate(() => ({
+        mark: document.querySelector('.day .day-state').textContent,
+        line: document.getElementById('weekProg').textContent,
+        live: document.getElementById('timerLive').textContent,
+      }));
+      if (!/done/.test(done.mark)) fail(where, 'the finished session is not marked done');
+      if (!/1 of \d+ sessions done/.test(done.line)) fail(where, `progress line reads "${done.line}"`);
+      if (done.live !== done.line) fail(where, `the result is not spoken (live region says "${done.live}")`);
+      await axe(page, `${where} done`);
       break;
     }
 

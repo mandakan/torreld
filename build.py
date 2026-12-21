@@ -23,7 +23,7 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SHELL = SRC / "framework" / "shell.html"
 STYLES = SRC / "framework" / "styles.css"
-FRAMEWORK_ORDER = ["progress.js", "timer.js", "renderer.js", "switcher.js"]
+FRAMEWORK_ORDER = ["progress.js", "log.js", "timer.js", "renderer.js", "switcher.js"]
 PACK_GLOB = str(SRC / "packs" / "*.js")
 
 SITE_ORIGIN = "https://torreld.urdr.dev"
