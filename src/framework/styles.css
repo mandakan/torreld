@@ -103,15 +103,16 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   border-bottom:1px solid var(--line);
   padding-top:var(--safe-top);
 }
-/* Single flex row at every width: brand on the left, section nav on the right
-   (the nav is hidden below 860px, leaving the brand alone). The old pack-chip
-   rail is gone - pack selection lives on the landing view now. */
+/* One flex row at every width: brand on the left, section tabs on the right.
+   On a phone the four tabs fit beside the brand; if they ever do not (large
+   text, wide spacing) the row wraps and the tabs take a line of their own. */
 .topbar .wrap{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  padding-block:9px;
+  flex-wrap:wrap;
+  gap:0 10px;
+  padding-block:4px;
   min-height:52px;
 }
 .brandmark{
@@ -145,25 +146,29 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
 }
 .brand-home:hover .brand-chevron{color:var(--amber);transform:translateX(-2px)}
 
-.topnav{display:none}
+.topnav{
+  display:flex;
+  gap:2px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.topnav:empty{display:none}
+.topnav a{
+  color:var(--muted);
+  border:0;
+  border-bottom:2px solid transparent;
+  display:inline-flex;
+  align-items:center;
+  min-height:var(--tap);
+  padding:0 7px;
+}
+.topnav a:hover{color:var(--text)}
+.topnav a[aria-current]{color:var(--text);border-bottom-color:var(--amber)}
 @media(min-width:860px){
   .topbar .wrap{padding-block:0}
-  .topnav{
-    display:flex;
-    gap:22px;
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-  }
-  .topnav a{
-    color:var(--muted);
-    border:0;
-    display:inline-flex;
-    align-items:center;
-    min-height:32px;
-  }
-  .topnav a:hover{color:var(--text)}
+  .topnav{gap:10px;letter-spacing:.12em}
 }
 
 /* ===== Hero ===== */
@@ -467,7 +472,31 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   flex-direction:column;
   gap:6px;
 }
-.day li::before{content:"\203A  ";color:var(--amber-soft)}
+.day li{display:flex;gap:.7em}
+.day li::before{content:"\203A";color:var(--amber-soft);flex:0 0 auto}
+.day li:has(a)::before{padding-top:5px}
+.day li a{color:inherit;border:0;display:block;padding:5px 0}
+.day li a:hover{color:var(--text)}
+.day ul:has(a){gap:0}
+.day-run{
+  margin-top:auto;
+  align-self:stretch;
+  min-height:var(--tap);
+  background:transparent;
+  border:1px solid var(--line2);
+  border-radius:var(--radius-sm);
+  color:var(--amber);
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.day ul{margin-bottom:12px}
+.day-run:hover{background:rgba(255,176,46,.1)}
+.day-run:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.day.running{border-color:var(--go)}
+.day.running .n::after{content:" \00B7  running";color:var(--go)}
 .day.primary{border-color:var(--amber)}
 .day.primary .focus{color:var(--amber)}
 @media(min-width:780px){
@@ -613,6 +642,46 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 .read[open]>summary{border-bottom:1px solid var(--line)}
 .read>summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
 .read-body{padding:4px 14px 10px}
+.read.how .read-body{padding:14px 14px 2px}
+.read.how>summary{color:var(--text)}
+
+/* ===== Dry-fire safety routine ===== */
+.safety{
+  margin:0 0 24px;
+  padding:16px 18px;
+  border:1px solid var(--line2);
+  border-left:3px solid var(--hot);
+  border-radius:var(--radius-sm);
+  background:var(--steel);
+}
+.safety h3{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--text);
+  margin-bottom:10px;
+}
+.safety ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.6;color:#c3cccf}
+.safety li{margin-bottom:4px}
+.landing .safety{margin:36px 0 0}
+
+/* ===== Session strip in the timer ===== */
+.sess{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sess[hidden]{display:none}
+.sess-text{font:500 12px var(--mono);color:var(--go);letter-spacing:.06em}
+.sess-next{
+  min-height:var(--tap);
+  padding:0 16px;
+  background:transparent;
+  border:1px solid var(--line2);
+  border-radius:var(--radius);
+  color:var(--text);
+  font:600 14px var(--sans);
+  cursor:pointer;
+}
+.sess-next:hover{border-color:var(--amber)}
+.sess-next:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .read-row{
   padding:11px 0;
   border-bottom:1px solid var(--line);
@@ -675,7 +744,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
    entry). A one-shot fade so it marks arrival and decays - persistent amber
    stays reserved for .card.armed. scroll-margin keeps the sticky topbar from
    covering the landing point. */
-.card,.ref{scroll-margin-top:calc(64px + var(--safe-top))}
+.card,.ref,section{scroll-margin-top:calc(60px + var(--safe-top))}
 /* Only a "from" frame: the browser animates back to each element's own
    computed border (plain card --line, primary card --line2, armed amber),
    so the flash never fights another card state. */

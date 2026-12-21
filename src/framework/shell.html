@@ -61,7 +61,7 @@
             type="button"
             aria-controls="consolePanel"
             aria-expanded="false">
-      <span class="bar-pill">Drill</span>
+      <span class="bar-pill" id="barPill">Drill</span>
       <span class="bar-label" id="armedLabel">- none -</span>
     </button>
     <div class="bar-readout" id="readoutMini" aria-hidden="true">1.50</div>
@@ -95,6 +95,10 @@
           </div>
         </div>
         <div class="armed-label">Drill: <b id="armedLabelFull">- none -</b></div>
+        <div class="sess" id="sess" hidden>
+          <span class="sess-text" id="sessText"></span>
+          <button class="sess-next" id="sessNext" type="button">Next drill</button>
+        </div>
         <div class="par-meta" id="parMeta" hidden>
           <span id="parMetaText"></span>
           <button class="par-reset" id="parReset" type="button" hidden>Reset</button>

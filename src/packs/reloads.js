@@ -18,7 +18,8 @@ registerPack({
   id: "reloads",
   name: "Reloads",
   documentTitle: "TORRELD - Reloads dry-fire",
-  kind: "protocol",
+  kind: "fundamental",
+  order: 40,
   symptom: "Reloads feel like a pause - eyes leave the mag early and the seat is a gamble.",
   share: {
     title: "Reloads dry-fire",
@@ -35,7 +36,7 @@ registerPack({
       { id: "references", label: "References" }
     ],
     hero: {
-      eyebrow: "Dry-fire protocol &middot; dynamic pistol shooting",
+      eyebrow: "Dry-fire fundamentals &middot; dynamic pistol shooting",
       title: ["Reloads", "on the eye."],
       lede: "A fast reload is an <strong>eye-led, indexed motor sequence</strong>. The mag goes where you look; the magwell is a small target. This is a par-time-driven dry-fire program that builds the look-in and the carrier index until the seat happens without thought.",
       readout: { num: "2.00", label: "par &middot; seconds" }
@@ -69,7 +70,7 @@ registerPack({
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card arms the timer at the bottom with a starting setup. Use dummy mags or empty mags - never live rounds in dry fire. The par times are <em>starting values</em> for an intermediate Production Optics shooter; adjust them and log your own.",
+      intro: "Each card arms the timer at the bottom with a starting setup. Use dummy mags or empty mags - never live rounds in dry fire. The par times are <em>starting values</em>; the timer tightens them as your sets go clean.",
       items: [
         {
           primary: true, span: true,
@@ -251,7 +252,7 @@ registerPack({
           items: [
             { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger, Hwansik Kim and Joel Park. Stoeger's PSTG class material covers the reload as a vision-and-index problem - eye to the magwell, carrier indexed off the support hand - and Park's reload mechanics are a recurring class theme. Much is paywalled; the free class videos are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
             { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this framework mirrors - <em>Reload + 1</em> is one of its named drills, ported directly here. <em>That Shooting Show</em> returns to slide-lock vs in-battery reload technique across episodes.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
-            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski on vision: the reload, like the draw, finds the mag with the eye first; the hand is sent to where the eye already is.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com/path-to-performance" }] },
+            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski on vision: the reload, like the draw, finds the mag with the eye first; the hand is sent to where the eye already is.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
             { src: "Hwansik Kim",                        grade: "Top GM",                body: "Analytical reload mechanics: the carrier index, the look-in, and the firm commit. Channel videos free; the deep work is in PSTG classes.", links: [] }
           ]
         },

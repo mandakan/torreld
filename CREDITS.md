@@ -44,6 +44,9 @@ notes and links. This file is the consolidated list.
   match-mode mindset and rehearsal-as-practice.
 - **Charlie Delta Academy** - plain-language grip and support-hand reference
   points. https://charliedeltaacademy.com
+- **George Harris** - the wall drill: pressing the trigger with the muzzle close
+  to a blank wall so only the sights hold the eye. "Wall press" in the Start here
+  pack is that drill on a par timer. https://pistol-training.com/drills/wall-drill
 - **Griffith Shooting Solutions** - red-dot presentation diagnostics: reading
   where the dot sits to separate a trajectory error from a support-side error.
   https://www.griffithshootingsolutions.com
@@ -53,6 +56,8 @@ notes and links. This file is the consolidated list.
 - Fitts (1954), *The information capacity of the human motor system*.
 - Chase & Simon (1973), *Perception in chess* (chunking / expert memory).
 - Vickers (1996), visual control when aiming at a far target (the "quiet eye").
+- Walker, Stickgold et al. (2005), sleep-dependent motor memory plasticity.
+- Ericsson, Krampe & Tesch-Romer (1993), the role of deliberate practice.
 - Masters (1992), *Knowledge, knerves and know-how* (re-investment).
 - Holmes & Collins (2001), the PETTLEP model of motor imagery.
 - Wulf (2013), attentional focus and motor learning (15-year review).
@@ -69,6 +74,15 @@ notes and links. This file is the consolidated list.
   reliable at higher force). https://pubmed.ncbi.nlm.nih.gov/38170961/
 - Police grip strength vs shooting qualification (correlational).
   https://www.forcescience.com/2021/09/new-study-grip-strength-and-shooting-performance/
+
+## Safety routine
+
+The "Before every session" routine shown in the app (unload and check, no live
+ammunition in the room, one safe direction, a clear end to the session) is common
+practice among instructors, written here in TORRELD's own words. Two public
+statements of it:
+https://www.nrafamily.org/content/how-to-dry-fire-your-gun-safely ,
+https://mantisx.com/pages/dry-practice-rules
 
 ## Match data
 
