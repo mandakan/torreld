@@ -11,7 +11,8 @@
  * Mobile UX: the console is a compact bar by default. The grip (the sheet's
  * header), the compact bar's label area, the scrim, and the ESC key all
  * toggle the expanded sheet, and the grip and the bar can be dragged. Arming
- * a drill auto-expands the sheet. On a phone each opening of the sheet is a
+ * a drill leaves the sheet closed, so the drill can be read; Start in the bar
+ * opens it. On a phone each opening of the sheet is a
  * history entry, so the system Back closes it (see the history notes in
  * switcher.js).
  *
@@ -254,9 +255,15 @@
     if(hState().sheet) return;
     try { history.pushState(withSheet(true), "", window.location.href); } catch(e){}
   }
+  var ownBack = false;     /* the next popstate is this file stepping off the sheet's entry */
   function leaveSheetEntry(){
     if(!hState().sheet) return;
-    try { history.back(); } catch(e){
+    try {
+      ownBack = true;
+      history.back();
+      setTimeout(function(){ ownBack = false; }, 1000);     /* never left set if no popstate comes */
+    } catch(e){
+      ownBack = false;
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e2){}
     }
   }
@@ -353,13 +360,17 @@
 
   /* Called by switcher.js on popstate: the sheet is open exactly when the
      entry says so. Forward into an old sheet entry does not reopen it. */
+  /* True when the step was about the sheet: the page must not move. */
   function onPop(st){
-    if(!isSheet()) return;
+    if(ownBack){ ownBack = false; return true; }
+    if(!isSheet()) return false;
     var want = !!(st && st.sheet);
-    if(!want && isOpen()) setExpanded(false, { fromPop: true });
-    else if(want && !isOpen()){
+    if(!want && isOpen()){ setExpanded(false, { fromPop: true }); return true; }
+    if(want && !isOpen()){
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e){}
+      return true;
     }
+    return false;
   }
 
   /* Leaving the pack: the timer stops, the session ends, the sheet closes
@@ -739,7 +750,12 @@
     consoleEl.classList.remove("flash");
     void consoleEl.offsetWidth;
     consoleEl.classList.add("flash");
-    setExpanded(true);
+    /* On a phone the armed drill shows in the bar and the page stays in
+       view, so the drill can be read; the sheet opens when the set starts.
+       Armed from inside the sheet (Next drill), the sheet closes for the
+       same reason. The desktop dock covers nothing and opens. */
+    if(isSheet()){ if(isOpen()) setExpanded(false, { silent: true }); }
+    else setExpanded(true);
     hideJudge();
     updateParMeta();
     if(liveEl) liveEl.textContent = "Armed: " + spec.label;
@@ -803,7 +819,11 @@
     if(goMini){
       goMini.addEventListener("click", function(e){
         e.stopPropagation();        /* prevent bubbling to bar-info toggle */
+        var starting = (state === "idle" || state === "done");
         startOrStop();
+        /* Started from the bar: the sheet opens, so the readout can be seen
+           from where the shooter stands and the result prompt has a place. */
+        if(starting && isSheet() && !isOpen()) setExpanded(true);
       });
     }
     if(judgeMade)    judgeMade.addEventListener("click", onMadeIt);

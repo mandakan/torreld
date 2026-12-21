@@ -242,8 +242,9 @@
   }
 
   /* Arm the timer from a drill card's button. The armed card is marked and
-     its steps open, so the drill the timer is set up for is readable at a
-     glance when the sheet closes. */
+     its steps open, and the page moves so the card starts under the top
+     bar: the drill the timer is set up for is there to read, with Start in
+     the bar below it. */
   function armCard(b){
     var card = b.closest(".card");
     Array.prototype.forEach.call(document.querySelectorAll(".card"), function(c){
@@ -266,6 +267,19 @@
       label: d.label
     });
     return card;
+  }
+  /* Bring the armed card to the top of the page's window. The scroll is the
+     page's own (smooth, or at once with reduced motion). `focus` moves the
+     focus to the card's title, for when the control that armed it is gone
+     from view (Run on a session card, Next drill in the sheet). */
+  function showCard(card, focus){
+    if(!card) return;
+    if(card.scrollIntoView) card.scrollIntoView({ block: "start" });
+    if(!focus) return;
+    var h = card.querySelector("h3");
+    if(!h) return;
+    h.setAttribute("tabindex", "-1");
+    try { h.focus({ preventScroll: true }); } catch(e){ h.focus(); }
   }
   function armButton(label){
     var found = null;
@@ -301,11 +315,7 @@
   function armSessionDrill(){
     var b = armButton(session.labels[session.at]);
     if(!b){ endSession(); return; }
-    var card = armCard(b);
-    /* On a phone the sheet and its scrim cover the page, so the card is put
-       in place at once; on a desktop the page is in view and scrolls there. */
-    var wide = !!(window.matchMedia && window.matchMedia("(min-width:860px)").matches);
-    if(card && card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: wide ? "smooth" : "instant" });
+    showCard(armCard(b), true);
     paintSession();
   }
   function endSession(){
@@ -321,7 +331,13 @@
     T.log.record(T.activeId, s.index);
     paintProgress(s.name + " done. ");
     var el = document.getElementById("weekProg");
-    if(el && T.timer.sessionEnded) T.timer.sessionEnded(el.textContent);
+    if(!el) return;
+    if(T.timer.sessionEnded) T.timer.sessionEnded(el.textContent);
+    /* The result is under the plan, far from the last drill: bring it into
+       view with the sessions above it, and put the focus on it. */
+    if(el.scrollIntoView) el.scrollIntoView({ block: "center" });
+    el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
   }
 
   /* ----- Progress -----
@@ -382,7 +398,7 @@
       function(b){
         b.addEventListener("click", function(){
           if(session) endSession();
-          armCard(b);
+          showCard(armCard(b), false);
         });
       }
     );

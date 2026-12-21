@@ -88,7 +88,10 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | Into a program, or Forward | Page fades in and rises 12 px | Going deeper |
 | Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
 | A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
-| Next drill in a session | Desktop: the page scrolls to the card. Phone: the card is put in place at once | On a phone the sheet covers the page; a scroll behind the scrim is motion nobody can read |
+| Arm timer, Run, Next drill | The page scrolls to the armed card, which starts under the top bar with its steps open; the bar flashes once. On a phone the sheet stays shut (Next drill closes it) | The drill is there to read before it is run, and the bar is where Start is |
+| Start in the phone's bar | The sheet slides up with the set already under way | The readout is read from where the shooter stands, and the result prompt has a place |
+| End session | The sheet closes and the page scrolls to the result under the plan, which takes the focus | The result is far from the last drill; it must be seen, not only spoken |
+| Opening or closing the sheet, by tap, drag, Escape or Back | The page behind does not move | The sheet is a layer over the page, not a place in it |
 | "How to run it", Edit timer, the judge row, the reset confirm | Content fades in and drops 4 px from its control; closing is instant | What was dismissed is gone |
 | A press on Start, Next drill, the judge buttons, the switches | Scales to 97% for 80 ms | The touch landed |
 | Timer armed from a card, par changed by the progression | One glow or colour flash, 700 ms | The page changed something the reader was not looking at |
@@ -117,7 +120,7 @@ These are non-regression standards. A change that breaks one of these should not
   - When the sheet is collapsed, the panel gets `inert` so focus and screen readers skip the hidden controls.
 - **Accessibility: WCAG 2.2 AA** - `scripts/a11y.mjs` is the gate and runs on every PR in Chromium and WebKit. It covers:
   - axe's WCAG 2.2 A and AA rules on the landing and every pack, with the timer sheet closed, open, and with Edit timer open.
-  - At 360 x 640 the armed sheet shows the readout, the status, Start/Stop and Next drill without scrolling, and every sheet control is at least 44 px.
+  - At 360 x 640 the open sheet shows the readout, the status, Start/Stop and Next drill without scrolling, and every sheet control is at least 44 px.
   - Back and Forward (landing, pack, tabs, the sheet, a resumed pack), a timer stopped when its pack is left, and dragging the sheet.
   - Contrast: body-size text is at least 4.5:1 on every surface. `--muted2` is the dimmest token allowed for text; `--dim` is for decoration and display-size type only.
   - Names: a control's accessible name contains its visible text, and each Arm button names its drill.
