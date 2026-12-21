@@ -266,14 +266,6 @@
       var back = (returnFocus && document.contains(returnFocus)) ? returnFocus : barInfo;
       returnFocus = null;
       focusQuiet(back);
-      /* The compact bar is still visibility:hidden for an instant when the
-         reduced-motion rule gives every property a (tiny) transition, and a
-         hidden element refuses focus. Try once more after it has shown. */
-      if(document.activeElement !== back){
-        setTimeout(function(){
-          if(consoleEl.getAttribute("aria-expanded") !== "true") focusQuiet(back);
-        }, 60);
-      }
     }
   }
   function toggleExpanded(){

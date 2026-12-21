@@ -1216,7 +1216,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 /* ===== Motion preferences ===== */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  /* transition:none, not a near-zero duration: a tiny transition still
+     leaves a property (visibility on the timer bar) at its old value for a
+     frame, and a hidden control refuses focus in that frame. */
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition:none !important}
   .status.live .dot{animation:none}
   .console.flash{animation:none}
 }
