@@ -302,7 +302,10 @@
     var b = armButton(session.labels[session.at]);
     if(!b){ endSession(); return; }
     var card = armCard(b);
-    if(card && card.scrollIntoView) card.scrollIntoView({ block: "start" });
+    /* On a phone the sheet and its scrim cover the page, so the card is put
+       in place at once; on a desktop the page is in view and scrolls there. */
+    var wide = !!(window.matchMedia && window.matchMedia("(min-width:860px)").matches);
+    if(card && card.scrollIntoView) card.scrollIntoView({ block: "start", behavior: wide ? "smooth" : "instant" });
     paintSession();
   }
   function endSession(){

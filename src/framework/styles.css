@@ -23,6 +23,16 @@
   /* Console height (drives body padding-bottom). Mobile shows the compact
      bar only; the expanded sheet floats above content without resizing it. */
   --console-h: 94px;
+
+  /* Motion. Every transition and animation takes its length and curve from
+     here (docs/DESIGN.md, "Motion"); tests/test_motion.py fails a raw value. */
+  --dur-press: 80ms;      /* a control answering a press */
+  --dur-quick: 140ms;     /* hover and focus colour, chevrons */
+  --dur-reveal: 180ms;    /* content that opens in place */
+  --dur-surface: 240ms;   /* the sheet, the scrim, a change of view */
+  --dur-notice: 700ms;    /* a one-shot flash that points at a change */
+  --dur-lamp: 1s;         /* the status lamp while the timer is live */
+  --ease-enter: cubic-bezier(.2,0,0,1);   /* fast start, soft landing */
 }
 @media(min-width:860px){
   /* Desktop dock defaults open; the reservation must match the open console's
@@ -88,7 +98,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   font-family:var(--mono); font-size:12px; font-weight:700;
   padding:10px 14px; border-radius:var(--radius-sm); border:0;
   letter-spacing:.16em; text-transform:uppercase;
-  z-index:100; transition:top .15s;
+  z-index:100; transition:top var(--dur-quick) var(--ease-enter);
 }
 .skip:focus{top:calc(var(--safe-top) + 8px); outline:2px solid var(--text); outline-offset:2px}
 
@@ -133,7 +143,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   gap:6px;
   color:inherit;
   border:0;
-  transition:color .15s;
+  transition:color var(--dur-quick) var(--ease-enter);
 }
 .brand-home:hover{color:var(--muted)}
 .brand-home:hover b{color:var(--amber-soft)}
@@ -142,7 +152,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   color:var(--muted);
   font-size:18px;
   line-height:1;
-  transition:transform .15s,color .15s;
+  transition:transform var(--dur-quick) var(--ease-enter),color var(--dur-quick) var(--ease-enter);
 }
 .brand-home:hover .brand-chevron{color:var(--amber);transform:translateX(-2px)}
 
@@ -275,7 +285,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   border-radius:var(--radius-sm);
   color:var(--text);
   text-decoration:none;
-  transition:border-color .15s,transform .15s,background .15s;
+  transition:border-color var(--dur-quick) var(--ease-enter),transform var(--dur-quick) var(--ease-enter),background var(--dur-quick) var(--ease-enter);
 }
 .pcard:hover{
   border-color:var(--amber);
@@ -303,7 +313,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
 .pcard-arrow{
   color:var(--muted);
   font-weight:400;
-  transition:transform .15s,color .15s;
+  transition:transform var(--dur-quick) var(--ease-enter),color var(--dur-quick) var(--ease-enter);
 }
 .pcard:hover .pcard-arrow{color:var(--amber);transform:translateX(3px)}
 .pcard-tagline{
@@ -593,7 +603,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   border-radius:var(--radius-sm);
   padding:12px;
   cursor:pointer;
-  transition:background .15s,color .15s;
+  transition:background var(--dur-quick) var(--ease-enter),color var(--dur-quick) var(--ease-enter),transform var(--dur-press) var(--ease-enter);
 }
 .arm button:hover{background:rgba(255,176,46,.1)}
 .arm button:active{background:rgba(255,176,46,.18)}
@@ -636,7 +646,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   content:"\203A";
   display:inline-block;
   color:var(--amber-soft);
-  transition:transform .15s;
+  transition:transform var(--dur-quick) var(--ease-enter);
 }
 .read[open]>summary::before{transform:rotate(90deg)}
 .read[open]>summary{border-bottom:1px solid var(--line)}
@@ -735,7 +745,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 @keyframes target-flash{
   from{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber-glow)}
 }
-.card:target,.ref:target{animation:target-flash 1.6s ease-out 1}
+.card:target,.ref:target{animation:target-flash calc(var(--dur-notice)*2) var(--ease-enter) 1}
 
 /* ===== Evidence ===== */
 .evidence-grid{
@@ -864,7 +874,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   color:var(--muted2);
   border:0;
   padding:8px 4px;
-  transition:color .15s;
+  transition:color var(--dur-quick) var(--ease-enter);
 }
 .colophon-link svg{flex:0 0 auto}
 .colophon-link:hover{color:var(--text);border:0}
@@ -896,14 +906,13 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   max-height:calc(100vh - 8px);
   max-height:calc(100dvh - 8px);
 }
-.console.flash{animation:armflash .6s ease}
+.console.flash{animation:armflash var(--dur-notice) var(--ease-enter)}
 @keyframes armflash{
   0%{box-shadow:0 -10px 40px -10px var(--amber-glow)}
   100%{box-shadow:none}
 }
 .console.dragging,.console.snapping{will-change:transform}
-.console.snapping{transition:transform 200ms cubic-bezier(.2,0,0,1)}
-.console.dragging .console-panel{transition:none}
+.console.snapping{transition:transform var(--dur-surface) var(--ease-enter)}
 .console.settle,.console.settle *{transition:none !important}
 
 /* --- Grip: a 24px strip over the bar; the open sheet's header --- */
@@ -932,7 +941,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   height:4px;
   border-radius:2px;
   background:var(--line2);
-  transition:background .15s,width .15s;
+  transition:background var(--dur-quick) var(--ease-enter),width var(--dur-quick) var(--ease-enter);
 }
 .console-grip:hover .grip-bar,
 .console-grip:focus-visible .grip-bar{background:var(--amber-soft);width:54px}
@@ -1024,7 +1033,6 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   text-shadow:0 0 14px var(--amber-glow);
   min-width:64px;
   text-align:right;
-  transition:color .08s;
 }
 .bar-readout.go{color:var(--go);text-shadow:0 0 14px rgba(67,210,122,.45)}
 .bar-readout.par{color:var(--hot);text-shadow:0 0 18px var(--hot-glow)}
@@ -1065,10 +1073,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   max-height:0;
   overflow:hidden;
   opacity:0;
-  transition:max-height .28s ease, opacity .2s ease;
 }
 .console[aria-expanded="true"] .console-panel,
-.console.dragging .console-panel{
+.console.dragging .console-panel,
+.console.closing .console-panel{
   max-height:calc(100vh - 64px);
   max-height:calc(100dvh - 64px);
   opacity:1;
@@ -1101,7 +1109,6 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   color:var(--amber);
   text-shadow:0 0 28px var(--amber-glow);
   font-variant-numeric:tabular-nums;
-  transition:color .08s;
 }
 .readout.go{color:var(--go);text-shadow:0 0 28px rgba(67,210,122,.45)}
 .readout.par{color:var(--hot);text-shadow:0 0 32px var(--hot-glow)}
@@ -1128,7 +1135,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 .status.live .dot{
   background:var(--amber);
   box-shadow:0 0 8px var(--amber);
-  animation:blink 1s steps(2,end) infinite;
+  animation:blink var(--dur-lamp) steps(2,end) infinite;
 }
 @keyframes blink{50%{opacity:.25}}
 
@@ -1138,7 +1145,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   font:500 12px/18px var(--mono); color:var(--muted);
 }
 .par-meta[hidden]{ display:none; }
-.par-meta.flash{ animation:parflash .9s ease-out; }
+.par-meta.flash{ animation:parflash var(--dur-notice) var(--ease-enter); }
 @keyframes parflash{ 0%{ color:var(--amber); } 100%{ color:var(--muted); } }
 
 /* Result prompt - shown only when a run finishes. */
@@ -1175,7 +1182,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 }
 .set-toggle:hover{color:var(--text)}
 .set-toggle:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.set-toggle svg{flex:0 0 auto;transition:transform .18s ease}
+.set-toggle svg{flex:0 0 auto;transition:transform var(--dur-quick) var(--ease-enter)}
 .set-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .settings{display:none;flex-direction:column;gap:16px;padding-bottom:8px}
 .settings.open{display:flex}
@@ -1335,7 +1342,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   z-index:49;
   opacity:0;
   pointer-events:none;
-  transition:opacity .2s ease;
+  transition:opacity var(--dur-surface) var(--ease-enter);
   backdrop-filter:blur(2px);
   -webkit-backdrop-filter:blur(2px);
 }
@@ -1388,7 +1395,7 @@ section[tabindex="-1"]:focus{outline:none}
   .console-grip .grip-bar{display:none}
   .console-grip .grip-chevron{
     display:block;color:var(--muted);
-    transition:transform .18s ease,color .15s;
+    transition:transform var(--dur-quick) var(--ease-enter),color var(--dur-quick) var(--ease-enter);
   }
   .console-grip:hover .grip-chevron,
   .console-grip:focus-visible .grip-chevron{color:var(--text)}
@@ -1438,6 +1445,29 @@ section[tabindex="-1"]:focus{outline:none}
 }
 
 /* ===== Motion preferences ===== */
+/* ===== Motion (docs/DESIGN.md, "Motion") =====
+   Content that opens in place fades in and drops 4 px from the control that
+   opened it. Closing is instant: what the reader dismissed is gone. */
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
+.read[open]>:not(summary),
+.settings.open,
+.judge:not([hidden]),
+.prog-confirm:not([hidden]){animation:reveal var(--dur-reveal) var(--ease-enter)}
+
+/* A change of view. Into a program the page rises into place; back out it
+   comes down from above, the way the brand link points. */
+@keyframes view-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes view-back{from{opacity:0;transform:translateY(-12px)}}
+[data-enter="in"]{animation:view-in var(--dur-surface) var(--ease-enter)}
+[data-enter="back"]{animation:view-back var(--dur-surface) var(--ease-enter)}
+
+/* A pressed control gives 3%. The readout and the status change colour with
+   no transition: they are the signal, and a signal is on time. */
+.btn-go,.bar-go,.sess-next,.btn-ghost,.set-toggle,
+.judge-btns button,.modeswitch button{transition:transform var(--dur-press) var(--ease-enter)}
+.btn-go:active,.bar-go:active,.sess-next:active,.btn-ghost:active,.set-toggle:active,
+.judge-btns button:active,.modeswitch button:active,.arm button:active{transform:scale(.97)}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   /* transition:none, not a near-zero duration: a tiny transition still

@@ -259,6 +259,10 @@
     var v = !!expand;
     var was = isOpen();
     var sheet = isSheet();
+    /* A tap moves the sheet the way a drag does: measure before the change,
+       slide from there after it. A drag has already shown the movement. */
+    var slide = sheet && v !== was && !reduced() && !consoleEl.classList.contains("settle");
+    var topBefore = slide ? consoleEl.getBoundingClientRect().top : 0;
     if(v && !was && sheet){
       var a = document.activeElement;
       returnFocus = (a && a !== document.body) ? a : null;
@@ -299,6 +303,40 @@
     }
     if(!v && was) returnFocus = null;
     syncConsoleH();
+    if(slide) slideSheet(v, topBefore);
+  }
+
+  /* The top edge starts where it was and travels to where it rests. Closing
+     keeps the panel laid out until the sheet is down. */
+  var slideTimer = 0;
+  function slideSheet(open, topBefore){
+    clearTimeout(slideTimer);
+    consoleEl.classList.remove("snapping", "closing");
+    setY(0);
+    var restTop = consoleEl.getBoundingClientRect().top, to = 0;
+    if(!open){
+      consoleEl.classList.add("closing");
+      to = restTop - consoleEl.getBoundingClientRect().top;
+    }
+    var from = topBefore - consoleEl.getBoundingClientRect().top;
+    if(Math.abs(to - from) < 1){ consoleEl.classList.remove("closing"); return; }
+    setY(from);
+    void consoleEl.offsetWidth;
+    consoleEl.classList.add("snapping");
+    setY(to);
+    slideTimer = setTimeout(function(){
+      consoleEl.classList.add("settle");
+      consoleEl.classList.remove("snapping", "closing");
+      setY(0);
+      void consoleEl.offsetWidth;
+      setTimeout(function(){ consoleEl.classList.remove("settle"); }, 30);
+    }, surfaceMs() + 20);
+  }
+  function surfaceMs(){
+    var raw = "";
+    try { raw = getComputedStyle(document.documentElement).getPropertyValue("--dur-surface"); } catch(e){}
+    var n = parseFloat(raw);
+    return n > 0 ? n : 240;
   }
   function toggleExpanded(){
     setExpanded(!isOpen());
@@ -362,7 +400,7 @@
      fling at 0.5 px/ms or more goes its way; a slow release toggles past 25%
      of the travel or 80 px, whichever is less, and otherwise snaps back. The
      button tap stays the single-pointer way to do the same (WCAG 2.5.7). */
-  var SLOP = 8, FLING = 0.5, SNAP_MS = 200;
+  var SLOP = 8, FLING = 0.5;
   var drag = null, swallowClick = false, closedH = 94;
   function dragZone(t){
     if(!t || !t.closest) return false;
@@ -383,6 +421,9 @@
   }
   function beginDrag(e){
     drag.on = true;
+    clearTimeout(slideTimer);
+    consoleEl.classList.remove("snapping", "closing");
+    setY(0);
     try { consoleEl.setPointerCapture(drag.id); } catch(er){}
     if(!drag.open) closedH = consoleEl.offsetHeight;
     consoleEl.classList.add("dragging");
@@ -430,7 +471,7 @@
     var target = toOpen ? 0 : d.travel;
     if(reduced()){ done(); return; }
     var cur = consoleEl.style.transform ? parseFloat(consoleEl.style.transform.replace(/[^0-9.\-]/g, "")) || 0 : 0;
-    var ms = Math.max(120, Math.round(SNAP_MS * Math.abs(target - cur) / d.travel));
+    var ms = Math.max(120, Math.round(surfaceMs() * Math.abs(target - cur) / d.travel));
     consoleEl.classList.add("snapping");
     consoleEl.style.transitionDuration = ms + "ms";
     if(scrim){ scrim.classList.remove("dragging"); scrim.style.transitionDuration = ms + "ms"; }
