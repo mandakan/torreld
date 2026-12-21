@@ -57,7 +57,7 @@ Every word a shooter reads: pack text, the landing page, the timer, buttons, mes
 - **Cut, then read it as the shooter.** Delete what the text survives without, then check they still know what to do. Cutting an instruction is as wrong as padding it. **A safety step is never cut or softened.**
 - **Every claim is true and sourced as before.** A copy pass changes wording, never what a source is said to have found.
 
-`node scripts/copy-lint.mjs` runs in CI and before deploy: banned padding words and characters fail in every pack, and each field has a word budget (a ceiling, not a target). Packs written before the rule are listed in the script as not yet trimmed; trim a pack, take it off the list, and never add one. The lint cannot tell whether a sentence is needed, so read the pack against the rule before opening a pull request.
+`node scripts/copy-lint.mjs` runs in CI and before deploy: banned padding words and characters fail in every pack, and each field has a word budget (a ceiling, not a target). A string that holds a safety rule and cannot fit is listed in the script with its own ceiling; that list is for safety rules only. The lint cannot tell whether a sentence is needed, so read the pack against the rule before opening a pull request.
 
 ## Writing style (pack copy and these docs)
 

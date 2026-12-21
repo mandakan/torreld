@@ -12,28 +12,28 @@ registerPack({
   share: {
     title: "Draw",
     tagline: "Grip in the holster, sights on the mark",
-    description: "A par-time dry-fire week on the draw: a shooting grip taken while the gun is still holstered, a path that brings the sights onto a small mark, and a press as they settle.",
+    description: "A par-time dry-fire week on the draw, from the hand meeting the gun to the press.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
     hero: {
       eyebrow: "Dry-fire fundamentals &middot; dynamic pistol shooting",
       title: ["Draw", "to the mark."],
-      lede: "Most stages start from the holster, and the first shot is often the worst one on them. This week builds the draw from the moment the hand meets the gun: <strong>the grip you shoot with is taken in the holster</strong>, the gun travels one line to the mark, and the press goes as the sights settle. Any pistol, dot or iron sights.",
+      lede: "Most stages start from the holster, where the first shot is often the worst. This week: <strong>take the grip you shoot with in the holster</strong>, send the gun one line to the mark, press as the sights settle. Any pistol, dot or irons.",
       readout: { num: "1.80", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "SKILL",
       title: "Where a draw loses time",
-      intro: "A slow draw is rarely slow hands. Time goes when the grip has to be fixed after the gun is out, when the sights arrive somewhere other than the mark and have to be found, or when the press waits for a second look. All three start in the first fraction of a second. So the week starts there too: <em>land the shooting grip on the holstered gun, keep the eyes on the mark, and let the sights come to them</em>.",
+      intro: "A slow draw is rarely slow hands. Time goes to fixing the grip on the way out, finding the sights off the mark, or a second look before the press. All three start in the first fraction of a second.",
       chain: [
         { root: true, tag: "Base", title: "The grip in the holster", body: "The firing hand takes the grip it will shoot with before the gun moves. Nothing later should need adjusting." },
         {              tag: "Next", title: "One line to the mark",    body: "The gun travels the same path every time and stops with the sights already on the aim point." },
         {              tag: "Then", title: "The press on arrival",    body: "The shot goes as the sights settle, at the speed the size and distance of the mark allow." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "The whole draw: the hand meeting the gun, the path out, the sights arriving and the click. You can repeat it many more times at home than on a range, and see the sights at the click without recoil hiding them." },
-        cant: { title: "&#10007; What it doesn't",        body: "Recoil, and whether the first shot lands where you called it. On the range, compare a few shots from the holster with a few from the ready position on the same target; the two groups should look alike." }
+        can:  { title: "&#10003; What dry fire gives",   body: "The whole draw, hand on gun to click, in more reps than a range gives. You also see the sights at the click, which recoil hides." },
+        cant: { title: "&#10007; What it doesn't",        body: "Recoil, and whether the first shot lands where you called it. On the range, compare holster shots with ready shots on one target; the groups should match." }
       }
     },
     program: {
@@ -46,28 +46,28 @@ registerPack({
         { n: "Session 04", primary: false, focus: "Start positions",   items: ["Hands to gun", "Start positions"] },
         { n: "Session 05", primary: false, focus: "Mixed",             items: ["Draw and press", "Start positions", "Small mark draw"] }
       ],
-      note: "10-15 min/session. Quality over volume - a rep where the grip had to be fixed after the gun left the holster doesn't count. <b>Spend ~70% of the time on Draw to the mark</b>: it is the whole draw without the press, so the sights at the end tell you what the grip and the path did."
+      note: "10-15 min/session. A rep where the grip had to be fixed after the gun left the holster doesn't count. <b>Spend ~70% of the time on Draw to the mark</b>: the sights at the end show what the grip and the path did."
     },
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card sets up the timer at the bottom. Use a small mark at eye height, three to five metres away in your safe direction. The par times are <em>starting values</em>; the timer tightens them as your sets go clean. Every start faces the mark: turning draws are left out, because a turn would sweep the room. Put the gun back slowly, finger straight, eyes on the holster. No holster? Run <a href=\"?pack=start-here\">Ready-up in Start here</a>, or start each rep with the gun on a table in front of you.",
+      intro: "Par times are <em>starting values</em>. Use a small mark at eye height, 3-5&nbsp;m away in your safe direction. Every start faces the mark: turning sweeps the room. Holster slowly, finger straight, eyes on it. No holster? Start from a table in front of you, or run <a href=\"?pack=start-here\">Start here's Ready-up</a>.",
       items: [
         {
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Draw" }],
           title: "Draw to the mark",
-          why: "The draw without the press shows where the gun arrives and nothing else. If the sights stop on the mark without being looked for, the grip and the path are both right.",
+          why: "With no press, the rep shows only where the gun arrives. If the sights stop on the mark with no search, grip and path are right.",
           steps: [
             "Gun holstered, hands relaxed at your sides, facing the small mark.",
             "<em>Lock your eyes on the mark</em> before the beep and keep them there until the gun stops.",
             "On the beep, draw and send the gun along the line between your eye and the mark. The sights rise into your view of it. Finger stays off the trigger.",
-            "The sights stopped on the mark before the second beep and you never had to look for them: the rep counts. They arrived somewhere else, or the grip had to be fixed on the way: it doesn't."
+            "Sights stopped on the mark before the second beep, with no search: the rep counts. They arrived elsewhere, or the grip needed fixing on the way: it doesn't."
           ],
           read: {
             gate: {
               sign: "The sights show up in a different place on each rep.",
-              cause: "The hand takes a different grip on the gun each time, so the gun leaves the holster pointing a new way and there is no single error to correct.",
+              cause: "The grip differs each rep, so the gun leaves the holster pointing a new way: no single error to correct.",
               fix: "Go back to <strong>Hands to gun</strong> until ten grips in a row line up the sights with no change, then return here at half speed before arming the par.",
               regressTo: "Hands to gun",
               ref: "Dick Jones - Improving draw stroke"
@@ -76,7 +76,7 @@ registerPack({
               {
                 sign: "With a dot: the window is empty when the gun stops, and the dot comes in from above.",
                 cause: "The muzzle arrives pointing high, so the dot sits above the top of the window.",
-                fix: "Send the gun out as if the front of the slide leads the way to the mark. Check that the dot is in the window as the gun stops, ten reps out of ten.",
+                fix: "Send the gun out as if the front of the slide leads to the mark. Check: dot in the window as the gun stops, ten reps out of ten.",
                 ref: "Modern Samurai Project"
               },
               {
@@ -98,11 +98,11 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Grip" }],
           title: "Hands to gun",
-          why: "The draw is decided when the firing hand lands on the gun. If that is the grip you shoot with, nothing has to be fixed later and the first shot is not held up.",
+          why: "The draw is decided when the firing hand lands on the gun. If that is your shooting grip, nothing holds up the first shot.",
           steps: [
             "Gun holstered, hands relaxed at your sides, facing the mark. Without a holster, the gun lies on a table in front of you, muzzle toward your safe direction.",
             "<em>Eyes on the mark</em>. They stay there; the hands find the gun without them.",
-            "On the beep, land a full shooting grip on the gun with the firing hand, finger straight along the frame, and bring the support hand to the spot in front of you where the hands will meet. The gun stays where it is.",
+            "On the beep, land a full shooting grip with the firing hand, finger straight along the frame. Support hand to where the hands meet, in front of you. The gun stays put.",
             "Freeze before the second beep. Then draw slowly to the mark without letting the firing hand move on the gun.",
             "The sights lined up on the mark with no change to the grip: the rep counts. The hand had to shift or slide into place: it doesn't."
           ],
@@ -116,7 +116,7 @@ registerPack({
               {
                 sign: "The hand lands low and has to slide up the grip once the gun is out.",
                 cause: "The hand reaches the gun from below and closes before it is all the way up under the slide.",
-                fix: "Reach for the top of the grip and let the fingers close only once the hand is as high as it goes. Check that there is no slide-up in ten reps."
+                fix: "Reach for the top of the grip and close the fingers only once the hand is as high as it goes. Check: no slide-up in ten reps."
               }
             ]
           },
@@ -126,7 +126,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Draw &middot; press" }],
           title: "Draw and press",
-          why: "A fast draw is wasted if the press waits after the sights arrive. Adding the click makes the trigger part of the draw, so the shot goes as the sights settle.",
+          why: "A fast draw is wasted if the press waits after the sights arrive. The click makes the trigger part of the draw.",
           steps: [
             "Rack the gun, then holster it, so the press has a real click. Hands at your sides, facing the small mark.",
             "<em>Eyes on the mark</em> before the beep.",
@@ -150,7 +150,7 @@ registerPack({
               {
                 sign: "The sights sit on the mark for a moment before the click.",
                 cause: "The slack is still in the trigger when the gun arrives, so the press only starts then.",
-                fix: "Once the muzzle is on the line to the mark, take up the slack in the last part of the travel, so only the break is left when the sights settle. Check that the click comes as the sights stop, five reps out of five."
+                fix: "Take up the slack once the muzzle is on the line, so only the break waits for the sights to settle. Check: click as they stop, five of five."
               }
             ]
           },
@@ -160,7 +160,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Starts" }],
           title: "Start positions",
-          why: "Stages start with the hands in more than one place, and the hands travel a different path to the gun from each. Changing the start every rep keeps the grip from depending on one path.",
+          why: "Each stage start puts the hands on a different path to the gun. Changing it every rep keeps the grip from depending on one.",
           steps: [
             "Rack the gun and holster it before each rep. Facing the small mark, change the start every rep: hands relaxed at your sides, then wrists above your shoulders.",
             "<em>Eyes on the mark</em> from before the beep until the click.",
@@ -182,11 +182,11 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Small mark" }],
           title: "Small mark draw",
-          why: "A draw grooved on a big, close mark runs at the speed that mark allows. A small or distant mark needs the sights to settle finer, and the draw has to give it that time without being slower anywhere else.",
+          why: "A draw grooved on a big, close mark is too fast for a small or far one. Add only the time the sights need to settle.",
           steps: [
             "Put a mark two or three centimetres across at eye height, at the far end of your three to five metres. Rack before each rep.",
             "<em>Look at the centre of the small mark</em>, the smallest spot you can see on it, before the beep.",
-            "Run three reps from the ready position, gun in both hands with the muzzle at the foot of the safe wall, then three from the holster. On each beep, bring the sights to the mark and press as they settle.",
+            "Three reps from the ready (gun in both hands, muzzle at the foot of the safe wall), then three holstered. On the beep, press as the sights settle on the mark.",
             "Sights inside the small mark at the click, before the second beep: the rep counts. They were still moving, or outside it: it doesn't."
           ],
           read: {
@@ -215,12 +215,12 @@ registerPack({
       title: "The science, mapped to the drills",
       intro: "Taking the grip in the holster and bringing the gun out along one line are what competition coaches teach. How the week is built around them comes from research on aiming and motor learning.",
       items: [
-        { map: "Every drill &middot; eyes on the mark first",       h: "The eyes settle before the hand moves",    body: "Skilled performers in aiming tasks fix their gaze on the target earlier and hold it longer before they act. Each drill puts the eyes on the mark before the beep and keeps them there while the hands find the gun." },
-        { map: "Step wording &middot; sights, mark, line",           h: "Attend to the effect, not the limb",       body: "People learn a movement faster when they attend to what it does than to their own joints and muscles. Each rep is judged by where the sights arrive." },
-        { map: "Small mark draw &middot; size and distance",         h: "Smaller and farther targets cost time",    body: "The time an aimed movement takes grows as the target gets smaller or farther away. A draw that is right for a big, close mark is too fast for a small one; this drill makes you match the two." },
-        { map: "Start positions &middot; random delay",              h: "Varied practice carries over better",      body: "Changing the task from rep to rep lowers performance on the day and improves retention and transfer. The start changes every rep and the beep comes at a random moment." }
+        { map: "Every drill &middot; eyes on the mark first",       h: "The eyes settle before the hand moves",    body: "Skilled performers in aiming tasks fix their gaze on the target earlier and hold it longer before they act." },
+        { map: "Step wording &middot; sights, mark, line",           h: "Attend to the effect, not the limb",       body: "People learn a movement faster when they attend to what it does than to their own joints and muscles." },
+        { map: "Small mark draw &middot; size and distance",         h: "Smaller and farther targets cost time",    body: "The time an aimed movement takes grows as the target gets smaller or farther away." },
+        { map: "Start positions &middot; random delay",              h: "Varied practice carries over better",      body: "Changing the task from rep to rep lowers performance on the day and improves retention and transfer." }
       ],
-      caveat: "<b>Honest limit.</b> The aiming and learning findings come from laboratory tasks and other sports, not from drawing a pistol. The grip and path advice is practitioner teaching; the directional reads come from coaching articles and are the common case, so let your own sights be the final word. Timing the press to the size of the mark applies an aiming-time law measured on simple pointing tasks; that step is this pack's own. Whether your first shot from the holster hits as well as one from the ready position is settled only on the range."
+      caveat: "<b>Honest limit.</b> The aiming and learning findings come from labs and other sports. Directional reads are the common case; your sights decide. Matching the press to mark size is this pack's reading of a pointing-task law."
     },
     references: {
       lane: "SOURCES",
@@ -230,16 +230,16 @@ registerPack({
           tier: "Elite practitioners",
           items: [
             { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park. Their dry-fire books and classes are built on short par-time drills, the format this week uses.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this framework mirrors: a start beep, a par beep, and a par you lower over time.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] },
-            { src: "Modern Samurai Project",            grade: "Red-dot specialist", body: "Scott Jedlinski on presenting a pistol with a dot: the gun comes out along the line between eye and target, so the dot is in the window when it arrives. Grounds the dot reading in Draw to the mark.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] }
+            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this page mirrors: a start beep, a par beep, and a par you lower over time.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] },
+            { src: "Modern Samurai Project",            grade: "Red-dot specialist", body: "Scott Jedlinski on presenting a pistol with a dot: the gun comes out along the eye-target line, so the dot is in the window on arrival. Grounds the dot reading in Draw to the mark.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Dick Jones - Improving draw stroke", grade: "Instructor", body: "A Shooting Sports USA article on dry-fire draw practice: the shooting grip is set at first contact with the holstered gun so nothing needs adjusting later, the gun travels the same path every time, and the muzzle stays level instead of rising late. Hands to gun and the path reads in Draw to the mark come from it; the cue for a hand that lands low is this pack's own.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/articles/2021/4/21/improving-draw-stroke" }] },
-            { src: "Chris Christian - Make your first shot count", grade: "Field editor", body: "A Shooting Sports USA article: the first shot from the holster is often the worst of a stage, the grip is taken while the gun is still holstered, and a draw should shoot as small a group as the same shot from the ready position. Small mark draw uses that comparison.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/make-your-first-shot-count" }] },
-            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coach", body: "A Shooting Sports USA article that treats the draw as the first presentation of a stage and puts a draw to a hit at seven yards in about one second as a first goal for a new competitor. The starting pars here sit above that, for dry fire with room to tighten.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] }
+            { src: "Dick Jones - Improving draw stroke", grade: "Instructor", body: "A Shooting Sports USA article: grip set at first contact in the holster, one path every time, muzzle level. Hands to gun and the path reads come from it; the low-hand cue is this pack's own.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/articles/2021/4/21/improving-draw-stroke" }] },
+            { src: "Chris Christian - Make your first shot count", grade: "Field editor", body: "A Shooting Sports USA article: the first holster shot is often a stage's worst, the grip is taken in the holster, and draws should group as tight as ready shots. Small mark draw uses that comparison.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/make-your-first-shot-count" }] },
+            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coach", body: "A Shooting Sports USA article: the draw is a stage's first presentation, and a draw to a hit at seven yards in about one second is a new competitor's first goal. Starting pars here are slower.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] }
           ]
         },
         {
