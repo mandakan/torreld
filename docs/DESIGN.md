@@ -69,6 +69,14 @@ These are non-regression standards. A change that breaks one of these should not
   - Skip-link at the top of the page so keyboard users can jump past the header.
   - ESC dismisses the mobile timer sheet.
   - When the sheet is collapsed, the panel gets `inert` so focus and screen readers skip the hidden controls.
+- **Accessibility: WCAG 2.2 AA** - `scripts/a11y.mjs` is the gate and runs on every PR in Chromium and WebKit. It covers:
+  - axe's WCAG 2.2 A and AA rules on the landing and every pack, with the timer sheet closed and open.
+  - Contrast: body-size text is at least 4.5:1 on every surface. `--muted2` is the dimmest token allowed for text; `--dim` is for decoration and display-size type only.
+  - Names: a control's accessible name contains its visible text, and each Arm button names its drill.
+  - Timer state is spoken through the `#timerLive` status region (stand by, go, rest, done). The digit readout stays silent.
+  - The mobile sheet behaves as a dialog: the page behind it is `inert`, focus moves into the sheet, and closing returns focus to where it was.
+  - Reflow: no sideways scroll at 320 px (1280 px at 400% zoom), also with the WCAG text-spacing overrides applied.
+  - Targets are at least 24 px; the `--tap` token (44 px) stays the aim on phones.
 - **Print** - `@media print` hides the timer, topbar, scrim, and skip-link. The page renders as a flat document on white.
 - **Offline** - no runtime network. System font stacks only. No CDNs, no web fonts. (Also a hard constraint; see [`../CLAUDE.md`](../CLAUDE.md).)
 

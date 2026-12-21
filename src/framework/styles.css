@@ -4,7 +4,7 @@
 :root{
   --void:#0a0d0e; --steel:#12171a; --steel2:#1a2125; --raise:#212a2e;
   --line:#283034; --line2:#3a4549;
-  --text:#dce3e5; --muted:#8a9599; --muted2:#5d676b;
+  --text:#dce3e5; --muted:#8a9599; --muted2:#828d91; --dim:#5d676b;
   --amber:#ffb02e; --amber-soft:#caa15a; --amber-glow:rgba(255,176,46,.45);
   --hot:#ff3b30; --hot-glow:rgba(255,59,48,.5); --go:#43d27a;
 
@@ -22,14 +22,14 @@
 
   /* Console height (drives body padding-bottom). Mobile shows the compact
      bar only; the expanded sheet floats above content without resizing it. */
-  --console-h: 92px;
+  --console-h: 94px;
 }
 @media(min-width:860px){
   /* Desktop dock defaults open; the reservation must match the open console's
      real height (grip strip + panel, ~224px) so the last page content never
      slips into the dead zone beneath it. The collapsed override is in the
      desktop-layout block below. */
-  :root{ --console-h: 228px; --gutter: 24px; }
+  :root{ --console-h: 232px; --gutter: 24px; }
 }
 
 /* ===== Reset / base ===== */
@@ -72,6 +72,13 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   text-transform:uppercase;
   color:var(--muted);
   margin:0 0 14px;
+}
+
+/* Text for screen readers only (the timer's spoken status). */
+.sr-only{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
 }
 
 /* Skip link for keyboard users. */
@@ -172,7 +179,7 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
   letter-spacing:-.01em;
   text-transform:uppercase;
 }
-.hero h1 .dim{color:var(--muted2)}
+.hero h1 .dim{color:var(--dim)}
 .lede{
   max-width:620px;
   margin:18px 0 0;
@@ -420,16 +427,18 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 /* ===== Program week ===== */
 .week{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
-@media(min-width:780px){.week{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:780px){.week{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .day{
   background:var(--steel);
   border:1px solid var(--line);
   border-radius:5px;
   padding:14px;
   min-height:120px;
+  min-width:0;
+  overflow-wrap:anywhere;
   display:flex;
   flex-direction:column;
 }
@@ -841,7 +850,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   align-items:flex-start;
   justify-content:center;
   width:100%;
-  height:22px;
+  height:24px;
   background:transparent;
   border:0;
   padding:0;
@@ -1164,7 +1173,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   /* Grip becomes a slim full-width strip with a chevron affordance. */
   .console-grip{
     display:flex;align-items:center;justify-content:center;
-    height:20px;min-height:20px;
+    height:24px;min-height:24px;
   }
   .console-grip .grip-bar{display:none}
   .console-grip .grip-chevron{
@@ -1207,7 +1216,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 /* ===== Motion preferences ===== */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  /* transition:none, not a near-zero duration: a tiny transition still
+     leaves a property (visibility on the timer bar) at its old value for a
+     frame, and a hidden control refuses focus in that frame. */
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition:none !important}
   .status.live .dot{animation:none}
   .console.flash{animation:none}
 }
@@ -1251,8 +1263,10 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   color:var(--amber-soft); font:500 12px var(--sans);
   text-decoration:underline;
 }
+.prog-reset-all{ display:inline-flex; align-items:center; min-height:var(--tap); }
+.par-reset{ display:inline-flex; align-items:center; min-height:24px; }
 .par-reset[hidden]{ display:none; }
-.prog-reset-all{ display:inline-block; }
+@media(min-width:860px){ .prog-reset-all{ min-height:28px; } }
 
 .now{ margin-left:6px; color:var(--go); font:600 11px var(--mono); }
 .now[hidden]{ display:none; }

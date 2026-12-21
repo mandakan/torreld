@@ -72,6 +72,7 @@ On a headless host the Playwright MCP browser tools work too, once pointed at bu
 `.github/workflows/ci.yml` runs on every PR. It never deploys - it just gates merges.
 
 - **`verify` job** (fast, no browser): build tests, `make build`, `scripts/verify-dist.sh`, `scripts/check-js.mjs`. These are the same checks deploy runs pre-ship, so a green PR means a green deploy.
+- **`a11y` job**: builds, installs Playwright with Chromium and WebKit plus axe-core, and runs `node scripts/a11y.mjs`. It fails on any WCAG 2.2 AA finding; see [DESIGN.md](DESIGN.md), "Accessibility". Run it locally the same way, with `NODE_PATH` pointing at a folder that has `playwright` and `axe-core`.
 - **`screenshots` job**: builds, installs Playwright + Chromium (cached), runs `node scripts/shot.mjs --all-packs`, uploads the PNGs as a `torreld-screenshots` artifact, and posts a sticky PR comment showing them inline (one `<details>` block per pack).
 
 `scripts/verify-dist.sh` and `scripts/check-js.mjs` are shared with `deploy.yml`, so the two workflows can't drift. `verify-dist.sh` discovers pack IDs from `dist/p/*` - a new pack is checked automatically, no hardcoded list.

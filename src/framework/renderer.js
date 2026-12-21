@@ -24,7 +24,7 @@
        switcher.js intercepts the click. The chevron marks it as tappable so it
        does not lean on the weak logo-as-home convention alone. */
     document.getElementById("brand").innerHTML =
-      '<a class="brand-home" href="./" aria-label="All programs">' +
+      '<a class="brand-home" href="./" aria-label="TORRELD, all programs">' +
         '<span class="brand-chevron" aria-hidden="true">&#8249;</span>' +
         '<span class="brand-word"><b>' + P.brand.pre + '</b>' + P.brand.post + '</span>' +
       '</a>';
@@ -131,7 +131,8 @@
         ' data-reps="' + t.reps + '"' +
         ' data-rest="' + t.rest + '"' +
         ' data-floor="' + (t.floor != null ? t.floor : "") + '"' +
-        ' data-label="' + c.label + '">Arm timer</button>';
+        ' data-label="' + c.label + '"' +
+        ' aria-label="Arm timer: ' + c.label + '">Arm timer</button>';
       return '<div class="card' + (c.primary ? " primary" : "") + (c.span ? " span" : "") +
         '" id="drill-' + slug(c.label) + '">' +
         '<div class="card-top">' + chips + '</div>' +
