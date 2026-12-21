@@ -102,6 +102,17 @@
     html.style.scrollBehavior = was;
   }
 
+  /* The arriving view moves in: "in" for deeper, "back" for up or Back. */
+  function enter(dir){
+    ["hero", "app"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.removeAttribute("data-enter");
+      void el.offsetWidth;
+      el.setAttribute("data-enter", dir);
+    });
+  }
+
   function showPack(id){
     writeLast(id);
     T.render(id);
@@ -117,6 +128,7 @@
     if(!url || !hPush(viewState(id, fromLanding), url)) hReplace(viewState(id, false), url);
     showPack(id);
     jumpTo(0);
+    enter("in");
   }
 
   /* Up: back to the landing entry under this pack, or a new landing entry. */
@@ -130,6 +142,7 @@
     if(!url || !hPush(viewState(null), url)) hReplace(viewState(null), url);
     T.renderLanding();
     jumpTo(0);
+    enter("back");
   }
 
   function onPop(e){
@@ -139,6 +152,7 @@
       if(T.timer.leave) T.timer.leave();
       if(id) showPack(id); else T.renderLanding();
       jumpTo(st.y || 0);
+      enter(id ? "in" : "back");
     }
     if(T.timer.onPop) T.timer.onPop(st);
   }

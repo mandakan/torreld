@@ -57,6 +57,41 @@ See [ARCHITECTURE.md → Console UX](ARCHITECTURE.md#console-ux-mobile-sheet-des
 
 ---
 
+## Motion
+
+Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.
+
+| Token | Length | Used for |
+|---|---|---|
+| `--dur-press` | 80 ms | a pressed control giving 3% |
+| `--dur-quick` | 140 ms | hover and focus colour, chevrons, the grip bar |
+| `--dur-reveal` | 180 ms | content that opens in place |
+| `--dur-surface` | 240 ms | the sheet, the scrim, a change of view |
+| `--dur-notice` | 700 ms | a one-shot flash (timer armed, par changed; twice as long for a card a link landed on) |
+| `--dur-lamp` | 1 s | the status lamp blinking while the timer is live |
+
+One curve, `--ease-enter` (fast start, soft landing): everything that moves here is arriving or settling. Nothing animates out.
+
+| What changes | How it moves | Why |
+|---|---|---|
+| The timer goes to GO, to DONE, back to READY | Colour changes at once, no transition | It is the signal. A signal that eases is late. |
+| The sheet, opened or closed by a tap | Slides from where its top edge was to where it rests, 240 ms, the scrim fading with it | Same movement as a drag, so the two ways feel like one control |
+| The sheet, dragged | Follows the finger; on release it travels the rest in proportion (120 ms at least) | Direct manipulation |
+| Into a program, or Forward | Page fades in and rises 12 px | Going deeper |
+| Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
+| A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
+| Next drill in a session | Desktop: the page scrolls to the card. Phone: the card is put in place at once | On a phone the sheet covers the page; a scroll behind the scrim is motion nobody can read |
+| "How to run it", Edit timer, the judge row, the reset confirm | Content fades in and drops 4 px from its control; closing is instant | What was dismissed is gone |
+| A press on Start, Next drill, the judge buttons, the switches | Scales to 97% for 80 ms | The touch landed |
+| Timer armed from a card, par changed by the progression | One glow or colour flash, 700 ms | The page changed something the reader was not looking at |
+| A link lands on a card | The card's border flashes amber once | Which card |
+
+Left still on purpose: the digits (they count, they do not tween), the streak and progression figures, and the Start button during a set.
+
+With `prefers-reduced-motion: reduce` all of it is off; the sheet still follows the finger.
+
+---
+
 ## Quality floor (maintain)
 
 These are non-regression standards. A change that breaks one of these should not ship.
