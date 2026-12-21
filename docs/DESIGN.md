@@ -48,6 +48,7 @@ Do not alter the gradient stops or T cutout geometry without updating both sourc
 Mobile-first. Base styles target mobile; `min-width` media queries scale up.
 
 - Breakpoints: 480 / 640 / 720 / 780 / 860 px
+- Phone landscape (height up to 480 px, under 860 px wide): the timer sheet goes to two columns
 - Touch targets ≥ 44 px (via `--tap` token)
 - Number inputs use 16 px font on mobile to prevent iOS focus-zoom
 - Safe-area-inset respected for notch + home-indicator (`env(safe-area-inset-*)`)
@@ -61,17 +62,19 @@ See [ARCHITECTURE.md → Console UX](ARCHITECTURE.md#console-ux-mobile-sheet-des
 These are non-regression standards. A change that breaks one of these should not ship.
 
 - **Mobile-first** - works at any width from 320 px up.
-- **Reduced motion** - `prefers-reduced-motion: reduce` cancels all transitions, the pulse/flash, and the sheet slide. Keep any new motion behind this query.
+- **Reduced motion** - `prefers-reduced-motion: reduce` cancels all transitions, the pulse/flash, the sheet slide and the snap after a drag (the sheet still follows the finger: that is direct manipulation). Keep any new motion behind this query.
 - **Keyboard access**
   - Real `<button>` elements everywhere - never `<div onclick>`.
   - Visible `:focus-visible` outlines on every interactive element.
   - `aria-pressed` on toggles (the timer's mode and sound switches).
-  - The section tabs are plain links; the one for the section on screen carries `aria-current`.
+  - The section tabs are plain links that scroll without adding history; the one for the section on screen carries `aria-current`.
   - Skip-link at the top of the page so keyboard users can jump past the header.
-  - ESC dismisses the mobile timer sheet.
+  - ESC and the system Back dismiss the mobile timer sheet. Dragging the sheet always has the grip button's tap as its single-pointer alternative (WCAG 2.5.7).
   - When the sheet is collapsed, the panel gets `inert` so focus and screen readers skip the hidden controls.
 - **Accessibility: WCAG 2.2 AA** - `scripts/a11y.mjs` is the gate and runs on every PR in Chromium and WebKit. It covers:
-  - axe's WCAG 2.2 A and AA rules on the landing and every pack, with the timer sheet closed and open.
+  - axe's WCAG 2.2 A and AA rules on the landing and every pack, with the timer sheet closed, open, and with Edit timer open.
+  - At 360 x 640 the armed sheet shows the readout, the status, Start/Stop and Next drill without scrolling, and every sheet control is at least 44 px.
+  - Back and Forward (landing, pack, tabs, the sheet, a resumed pack), a timer stopped when its pack is left, and dragging the sheet.
   - Contrast: body-size text is at least 4.5:1 on every surface. `--muted2` is the dimmest token allowed for text; `--dim` is for decoration and display-size type only.
   - Names: a control's accessible name contains its visible text, and each Arm button names its drill.
   - Timer state is spoken through the `#timerLive` status region (stand by, go, rest, done). The digit readout stays silent.

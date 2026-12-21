@@ -7,10 +7,12 @@
  * State machine: idle -> waiting -> running -> (rest ->) ... -> done
  * All pending timeouts/rAF are tracked and cleared together in clearTimers().
  *
- * Mobile UX: the console is a compact bar by default. The grip handle, the
- * compact bar's label area, the scrim, and the ESC key all toggle the
- * expanded sheet. Arming a drill auto-expands the sheet so the user sees
- * the new params; tapping outside collapses it again.
+ * Mobile UX: the console is a compact bar by default. The grip (the sheet's
+ * header), the compact bar's label area, the scrim, and the ESC key all
+ * toggle the expanded sheet, and the grip and the bar can be dragged. Arming
+ * a drill auto-expands the sheet. On a phone each opening of the sheet is a
+ * history entry, so the system Back closes it (see the history notes in
+ * switcher.js).
  *
  * Audio: WebAudio. Two profiles toggled at runtime:
  *   - "match"   (default): piercing, sustained, IPSC-range-timer-style buzzer.
@@ -123,7 +125,7 @@
       var u = new URL(window.location.href);
       if(audioMode === "match") u.searchParams.delete("sound");
       else                       u.searchParams.set("sound", audioMode);
-      history.replaceState(null, "", u.toString());
+      history.replaceState(history.state, "", u.toString());
     } catch(e) {}
   }
   function readSoundUrl(){
@@ -157,6 +159,7 @@
       goBtn, goMini, resetBtn,
       mPar, mCyc;
   var judge, judgeMade, judgeTight, parMeta, parMetaText, parReset, progResetAll;
+  var gripAct, setToggle, settingsEl, progConfirm, progYes, progNo;
   /* sndMatchBtn / sndQuietBtn are declared above in the Audio section. */
 
   /* ----- State ----- */
@@ -212,6 +215,7 @@
   function isSheet(){
     return !(window.matchMedia && window.matchMedia("(min-width:860px)").matches);
   }
+  function isOpen(){ return consoleEl.getAttribute("aria-expanded") === "true"; }
   function setBehindInert(on){
     BEHIND.forEach(function(sel){
       var el = document.querySelector(sel);
@@ -223,19 +227,45 @@
     if(!el || !el.focus) return;
     try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
   }
-  function setExpanded(expand){
+
+  /* History for the phone sheet. Opening pushes an entry on the same URL
+     ({sheet:true}); closing by any route other than Back steps off it again,
+     so the system Back always closes an open sheet first. Every call is
+     guarded: with no usable history the sheet still opens and closes. */
+  function hState(){
+    try { return history.state || {}; } catch(e){ return {}; }
+  }
+  function withSheet(on){
+    var s = hState(), o = {}, k;
+    for(k in s){ if(Object.prototype.hasOwnProperty.call(s, k)) o[k] = s[k]; }
+    o.sheet = on;
+    return o;
+  }
+  function pushSheet(){
+    if(hState().sheet) return;
+    try { history.pushState(withSheet(true), "", window.location.href); } catch(e){}
+  }
+  function leaveSheetEntry(){
+    if(!hState().sheet) return;
+    try { history.back(); } catch(e){
+      try { history.replaceState(withSheet(false), "", window.location.href); } catch(e2){}
+    }
+  }
+
+  /* opts.fromPop: closing because Back already left the entry.
+     opts.silent: no focus return (the page under it is being replaced). */
+  function setExpanded(expand, opts){
+    opts = opts || {};
     var v = !!expand;
-    var was = consoleEl.getAttribute("aria-expanded") === "true";
+    var was = isOpen();
     var sheet = isSheet();
     if(v && !was && sheet){
       var a = document.activeElement;
       returnFocus = (a && a !== document.body) ? a : null;
     }
     consoleEl.setAttribute("aria-expanded", v ? "true" : "false");
-    if(grip){
-      grip.setAttribute("aria-expanded", v ? "true" : "false");
-      grip.setAttribute("aria-label", v ? "Collapse timer" : "Expand timer");
-    }
+    if(grip) grip.setAttribute("aria-expanded", v ? "true" : "false");
+    if(gripAct) gripAct.textContent = v ? "Collapse timer" : "Expand timer";
     if(barInfo){
       barInfo.setAttribute("aria-expanded", v ? "true" : "false");
     }
@@ -249,27 +279,197 @@
     } else {
       consoleEl.querySelector(".console-panel").setAttribute("inert", "");
       document.body.classList.remove("console-open");
+      closeProgConfirm(false);
     }
     /* Desktop reserves body padding for the dock; the collapsed slim bar is
-       shorter than the open panel. This class drives the desktop-only
-       --console-h override (no effect at mobile widths). */
+       shorter than the open panel. */
     document.body.classList.toggle("console-collapsed", !v);
 
     setBehindInert(v && sheet);
+    if(v && !was && sheet) pushSheet();
+    if(!v && was && sheet && !opts.fromPop) leaveSheetEntry();
     if(v && sheet){
-      var judgeEl = document.getElementById("judge");
-      var first = (judgeEl && !judgeEl.hidden) ? document.getElementById("judgeMade") : goBtn;
+      var first = (judge && !judge.hidden) ? judgeMade : goBtn;
       if(!consoleEl.contains(document.activeElement) || document.activeElement === barInfo || document.activeElement === goMini){
         focusQuiet(first);
       }
-    } else if(!v && was && sheet){
-      var back = (returnFocus && document.contains(returnFocus)) ? returnFocus : barInfo;
-      returnFocus = null;
+    } else if(!v && was && sheet && !opts.silent){
+      var back = (returnFocus && document.contains(returnFocus) && !returnFocus.closest("[inert]")) ? returnFocus : barInfo;
       focusQuiet(back);
     }
+    if(!v && was) returnFocus = null;
+    syncConsoleH();
   }
   function toggleExpanded(){
-    setExpanded(consoleEl.getAttribute("aria-expanded") !== "true");
+    setExpanded(!isOpen());
+  }
+
+  /* Called by switcher.js on popstate: the sheet is open exactly when the
+     entry says so. Forward into an old sheet entry does not reopen it. */
+  function onPop(st){
+    if(!isSheet()) return;
+    var want = !!(st && st.sheet);
+    if(!want && isOpen()) setExpanded(false, { fromPop: true });
+    else if(want && !isOpen()){
+      try { history.replaceState(withSheet(false), "", window.location.href); } catch(e){}
+    }
+  }
+
+  /* Leaving the pack: the timer stops, the session ends, the sheet closes
+     without touching history (the caller is already navigating). */
+  function leave(){
+    stopAll();
+    hideJudge();
+    setSession(null);
+    if(isSheet() && isOpen()) setExpanded(false, { fromPop: true, silent: true });
+  }
+
+  /* Desktop: the body padding follows the dock's real height (it grows with
+     the session button and the result prompt). Phones keep the CSS value. */
+  function syncConsoleH(){
+    if(!consoleEl) return;
+    var root = document.documentElement;
+    if(isSheet()){ root.style.removeProperty("--console-h"); return; }
+    root.style.setProperty("--console-h", consoleEl.offsetHeight + "px");
+  }
+
+  /* ----- Edit timer disclosure (phones; always open on desktop) ----- */
+  function setSettings(open){
+    if(!setToggle || !settingsEl) return;
+    setToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    settingsEl.classList.toggle("open", !!open);
+    if(!open) closeProgConfirm(false);
+  }
+
+  /* Reset progression asks once, in place. */
+  function openProgConfirm(){
+    if(!progConfirm) return;
+    progResetAll.hidden = true;
+    progConfirm.hidden = false;
+    focusQuiet(progNo);
+  }
+  function closeProgConfirm(refocus){
+    if(!progConfirm || progConfirm.hidden) return;
+    var had = progConfirm.contains(document.activeElement);
+    progConfirm.hidden = true;
+    progResetAll.hidden = false;
+    if(refocus || had) focusQuiet(progResetAll);
+  }
+
+  /* ----- Sheet drag (phones) -----
+     The grip (the open sheet's header) and the collapsed bar follow the
+     finger. Under 8 px a press is a tap and the click toggles as before. A
+     fling at 0.5 px/ms or more goes its way; a slow release toggles past 25%
+     of the travel or 80 px, whichever is less, and otherwise snaps back. The
+     button tap stays the single-pointer way to do the same (WCAG 2.5.7). */
+  var SLOP = 8, FLING = 0.5, SNAP_MS = 200;
+  var drag = null, swallowClick = false, closedH = 94;
+  function dragZone(t){
+    if(!t || !t.closest) return false;
+    if(t.closest("#goMini")) return false;
+    return !!t.closest("#consoleGrip, #consoleBar");
+  }
+  function setY(y){
+    consoleEl.style.transform = y ? "translateY(" + y + "px)" : "";
+  }
+  function reduced(){
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  function onDown(e){
+    if(drag || !isSheet() || !dragZone(e.target)) return;
+    if(e.pointerType === "mouse" && e.button !== 0) return;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, on: false, open: isOpen(),
+             samples: [{ t: e.timeStamp, y: e.clientY }] };
+  }
+  function beginDrag(e){
+    drag.on = true;
+    try { consoleEl.setPointerCapture(drag.id); } catch(er){}
+    if(!drag.open) closedH = consoleEl.offsetHeight;
+    consoleEl.classList.add("dragging");
+    drag.travel = Math.max(1, consoleEl.offsetHeight - closedH);
+    if(scrim) scrim.classList.add("dragging");
+  }
+  function offsetFor(dy){
+    /* 0 = open, travel = closed. */
+    var y = (drag.open ? 0 : drag.travel) + dy;
+    if(y < 0) y = -Math.min(24, -y * 0.3);
+    if(y > drag.travel) y = drag.travel;
+    return y;
+  }
+  function paint(y){
+    setY(y);
+    if(scrim) scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - y / drag.travel)));
+  }
+  function onMove(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if(!drag.on){
+      if(Math.abs(dx) < SLOP && Math.abs(dy) < SLOP) return;
+      if(Math.abs(dx) > Math.abs(dy)){ drag = null; return; }
+      beginDrag(e);
+    }
+    if(e.cancelable) e.preventDefault();
+    drag.samples.push({ t: e.timeStamp, y: e.clientY });
+    while(drag.samples.length > 2 && e.timeStamp - drag.samples[0].t > 100) drag.samples.shift();
+    paint(offsetFor(dy));
+  }
+  function finishDrag(toOpen){
+    var d = drag;
+    drag = null;
+    function done(){
+      /* Settle without the panel's own open/close transition: the drag has
+         already shown the movement. */
+      consoleEl.classList.add("settle");
+      consoleEl.classList.remove("dragging", "snapping");
+      setY(0);
+      if(scrim){ scrim.classList.remove("dragging"); scrim.style.opacity = ""; }
+      if(toOpen !== d.open) setExpanded(toOpen);
+      void consoleEl.offsetWidth;
+      setTimeout(function(){ consoleEl.classList.remove("settle"); }, 30);
+    }
+    var target = toOpen ? 0 : d.travel;
+    if(reduced()){ done(); return; }
+    var cur = consoleEl.style.transform ? parseFloat(consoleEl.style.transform.replace(/[^0-9.\-]/g, "")) || 0 : 0;
+    var ms = Math.max(120, Math.round(SNAP_MS * Math.abs(target - cur) / d.travel));
+    consoleEl.classList.add("snapping");
+    consoleEl.style.transitionDuration = ms + "ms";
+    if(scrim){ scrim.classList.remove("dragging"); scrim.style.transitionDuration = ms + "ms"; }
+    void consoleEl.offsetWidth;
+    drag = d;
+    paint(target);
+    drag = null;
+    setTimeout(function(){
+      consoleEl.style.transitionDuration = "";
+      if(scrim) scrim.style.transitionDuration = "";
+      done();
+    }, ms + 20);
+  }
+  function onUp(e){
+    if(!drag || e.pointerId !== drag.id) return;
+    if(!drag.on){ drag = null; return; }
+    swallowClick = true;
+    setTimeout(function(){ swallowClick = false; }, 400);
+    if(e.type === "pointercancel"){ finishDrag(drag.open); return; }
+    var dy = e.clientY - drag.y0;
+    var s = drag.samples, first = s[0], v = 0;
+    if(e.timeStamp - first.t > 0) v = (e.clientY - first.y) / (e.timeStamp - first.t);
+    var need = Math.min(0.25 * drag.travel, 80);
+    var toOpen;
+    if(Math.abs(v) >= FLING) toOpen = v < 0;
+    else if(drag.open) toOpen = !(dy > need);
+    else toOpen = (-dy > need);
+    finishDrag(toOpen);
+  }
+  function bindDrag(){
+    if(!window.PointerEvent) return;
+    consoleEl.addEventListener("pointerdown", onDown);
+    consoleEl.addEventListener("pointermove", onMove);
+    consoleEl.addEventListener("pointerup", onUp);
+    consoleEl.addEventListener("pointercancel", onUp);
+    /* A drag ends with a click on the grip or bar: swallow it. */
+    consoleEl.addEventListener("click", function(e){
+      if(swallowClick){ swallowClick = false; e.stopPropagation(); e.preventDefault(); }
+    }, true);
   }
 
   /* ----- Timer engine ----- */
@@ -361,12 +561,12 @@
   /* ----- Adaptive par UI helpers ----- */
   function drillKey(label){ return (T.activeId || "?") + "::" + label; }
 
-  function showJudge(){ if(judge) judge.hidden = false; }
-  function hideJudge(){ if(judge) judge.hidden = true; }
+  function showJudge(){ if(judge) judge.hidden = false; syncConsoleH(); }
+  function hideJudge(){ if(judge) judge.hidden = true; syncConsoleH(); }
 
   function updateParMeta(){
     if(!parMeta) return;
-    if(!armedKey){ parMeta.hidden = true; return; }
+    if(!armedKey){ parMeta.hidden = true; if(parReset) parReset.hidden = true; return; }
     var cur = T.progress.getPar(armedKey, armedDefaultPar);
     var streak = T.progress.getStreak(armedKey);
     var target = T.progress.streakTarget || 3;
@@ -377,7 +577,11 @@
       + " &middot; " + streak + "/" + target + " clean";
     parMetaText.innerHTML = txt;
     parMeta.hidden = false;
-    if(parReset) parReset.hidden = !adapted;
+    if(parReset){
+      var had = parReset === document.activeElement;
+      parReset.hidden = !adapted;
+      if(had && !adapted) focusQuiet(fPar);
+    }
   }
 
   function flashMeta(){
@@ -417,6 +621,7 @@
   }
 
   function onResetAll(){
+    closeProgConfirm(true);
     T.progress.resetAll();
     if(armedKey){
       fPar.value = parseFloat(armedDefaultPar).toFixed(2);
@@ -438,21 +643,24 @@
      info: { text, short, next, onNext } or null to clear. */
   var sessOnNext = null;
   function setSession(info){
-    var sess = $("sess"), pill = $("barPill");
+    var sess = $("sess"), pill = $("barPill"), head = $("sessText");
     if(!sess) return;
     if(!info){
       sessOnNext = null;
       var hadFocus = sess.contains(document.activeElement);
       sess.hidden = true;
       if(pill) pill.textContent = "Drill";
+      if(head) head.textContent = "Drill";
       if(hadFocus) focusQuiet(goBtn);
+      syncConsoleH();
       return;
     }
-    $("sessText").innerHTML = info.text;
+    if(head) head.innerHTML = info.text;
     $("sessNext").textContent = info.next;
     sessOnNext = info.onNext;
     sess.hidden = false;
     if(pill) pill.textContent = "Drill " + info.short;
+    syncConsoleH();
   }
 
   /* A session has ended: on a phone the sheet closes so the plan and its
@@ -515,6 +723,12 @@
     progResetAll = $("progResetAll");
     sndMatchBtn = $("sndMatch");
     sndQuietBtn = $("sndQuiet");
+    gripAct     = $("gripAct");
+    setToggle   = $("setToggle");
+    settingsEl  = $("settings");
+    progConfirm = $("progConfirm");
+    progYes     = $("progYes");
+    progNo      = $("progNo");
 
     /* Mode toggle */
     mPar.addEventListener("click", function(){ setMode("par"); });
@@ -546,7 +760,13 @@
     if(judgeMade)    judgeMade.addEventListener("click", onMadeIt);
     if(judgeTight)   judgeTight.addEventListener("click", onTooTight);
     if(parReset)     parReset.addEventListener("click", onParReset);
-    if(progResetAll) progResetAll.addEventListener("click", onResetAll);
+    if(progResetAll) progResetAll.addEventListener("click", openProgConfirm);
+    if(progYes)      progYes.addEventListener("click", onResetAll);
+    if(progNo)       progNo.addEventListener("click", function(){ closeProgConfirm(true); });
+    if(setToggle)    setToggle.addEventListener("click", function(){
+      setSettings(setToggle.getAttribute("aria-expanded") !== "true");
+      focusQuiet(setToggle);
+    });
     if($("sessNext")) $("sessNext").addEventListener("click", function(){
       if(sessOnNext) sessOnNext();
     });
@@ -565,10 +785,7 @@
     /* ESC to dismiss the sheet when expanded. */
     document.addEventListener("keydown", function(e){
       if(e.key !== "Escape") return;
-      if(consoleEl.getAttribute("aria-expanded") === "true"){
-        setExpanded(false);
-        if(barInfo) barInfo.focus();
-      }
+      if(isSheet() && isOpen()) setExpanded(false);
     });
 
     /* Desktop is a non-modal dock that starts open, so its controls are live
@@ -576,7 +793,7 @@
        the compact-bar default. Re-apply the per-side default whenever the
        viewport crosses the desktop breakpoint. */
     var desktopMQ = window.matchMedia("(min-width:860px)");
-    function applyConsoleDefault(mq){ setExpanded(mq.matches); }
+    function applyConsoleDefault(mq){ setExpanded(mq.matches, { fromPop: true }); }
     applyConsoleDefault(desktopMQ);
     if(desktopMQ.addEventListener){
       desktopMQ.addEventListener("change", applyConsoleDefault);
@@ -584,8 +801,15 @@
       desktopMQ.addListener(applyConsoleDefault);
     }
 
+    bindDrag();
+    window.addEventListener("resize", syncConsoleH);
+    if(window.ResizeObserver){
+      try { new ResizeObserver(syncConsoleH).observe(consoleEl); } catch(e){}
+    }
     showReady();
+    syncConsoleH();
   }
 
-  T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded };
+  T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded,
+              onPop: onPop, leave: leave };
 })();
