@@ -176,6 +176,18 @@ The currently armed drill is also marked with `.card.armed` in the renderer's cl
 
 See also: [BUILD.md](BUILD.md) · [DESIGN.md](DESIGN.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [`../CLAUDE.md`](../CLAUDE.md)
 
+## The test: find your largest leak
+
+Design and reasons: `docs/superpowers/specs/2026-12-21-fault-test-design.md`.
+
+- `src/framework/assess-core.js` is the rules, pure: the five tests (first par, step, floor), the ladder (`ladder`, `rep`: four clean of five pass a rung, two not clean fail it, a failed first rung walks up to three rungs slower, "over" when none holds), and the reading (`rows`, `pick`, `change`). The table of targets and how often each element comes up in a stage is here and nowhere else. `tests/assess-core.test.mjs` covers it.
+- `src/framework/assess.js` is the view and the stored list (`torreld.tests.v1`, a list that only grows). The view has its own address (`?test=1`) and history entry, owned by `switcher.js`; it is drawn into `#hero` and `#app` with the timer console hidden, like the landing. Its steps: set-up, a test's card with the rep display, the par found, the result. A run lives in memory only, so Back, the brand link or a reload drop a test under way and nothing partial is stored.
+- A rep is `TORRELD.timer.rep({par, dmin, dmax, onGo, onTick, onPar})`: the timer's beeps and random delay, drawn by the test's own readout. The drill timer and its sheet are not used, and a test changes no drill's par.
+- The landing hero shows "Find your fault", or the last result with a link to the program it names.
+- Sync: the blob's schema is 2 and carries `tests`, joined by the union on id (see "Sync between devices").
+
+`scripts/assess-check.mjs` runs two short tests by taps at 360 x 640 in Chromium and WebKit.
+
 ## TV: a remote's arrows, and a big timer
 
 `src/framework/tv.js`. On when the browser's user agent says TV (Tizen, webOS, Android TV and the like) or after a visit with `?tv=1`, which is kept in `torreld.tv`; `?tv=0` turns it off, also on a TV. Off everywhere else, so a desktop keeps its scrolling arrow keys.
@@ -198,11 +210,11 @@ Everything shown is derived from the list: sessions done per pack (distinct sess
 
 Design and reasons: `docs/superpowers/specs/2026-12-21-sync-design.md`. The service is gelopard-sync; its client is vendored unchanged in `src/vendor/sync/` and inlined by `build.py` as `TORRELD.vendor.sync`, each file in its own function with `export` removed.
 
-- **`sync-blob.js`** is the only place that knows what a save holds: the session log and the par times. Joining two saves is the union of the log on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
+- **`sync-blob.js`** is the only place that knows what a save holds: the session log, the par times and the finished tests (schema 2; it reads schema 1, and a page still on schema 1 refuses a schema 2 save and asks for a reload). Joining two saves is the union of the log on id, the union of the tests on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
 - **`sync.js`** makes the engine, schedules it and owns the sheet. Pull on open and when the page comes back to the front (not while a set runs); push three seconds after the log or a par time changes, and when the page is hidden.
 - **Sealed.** The save is encrypted on the device; the key travels in the link code (36 characters, shown as a QR code and a link) and never reaches the service.
 - **Linking joins.** The engine takes the other device's save as it is; `sync.js` reads this device's save first and merges it back in, so linking removes nothing.
 - **Unlink** forgets the link, the player id and the key on this device. Linking again starts a new record.
-- **Storage keys:** `torreld.player`, `torreld.sync`, `torreld.seal`, next to `torreld.log.v1` and `torreld.progress.v1`.
+- **Storage keys:** `torreld.player`, `torreld.sync`, `torreld.seal`, next to `torreld.log.v1`, `torreld.progress.v1` and `torreld.tests.v1`.
 - **Where:** `https://torreld.urdr.dev` talks to `sync.gelopard.com`; `localhost` talks to staging. Anywhere else, or with storage or Web Crypto missing, `TORRELD.sync.available()` is false and nothing is shown.
 - **Content-Security-Policy:** written by `build.py` with the hash of the one script block. A second `<script>` block, or an inline event handler, will not run.

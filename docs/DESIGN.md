@@ -57,6 +57,10 @@ See [ARCHITECTURE.md → Console UX](ARCHITECTURE.md#console-ux-mobile-sheet-des
 
 ---
 
+### The test
+
+The test view (`docs/ARCHITECTURE.md`, "The test") is laid out for the phone and reuses the timer's parts: the readout and its colours, the status lamp, the green Clean and the outlined Not clean. The rep block keeps one height from Start to judging, with the judge buttons shown dimmed while a rep runs, so nothing moves under a thumb. A result row is the test's name and clean par, the element's cost against its target, and a bar whose middle is the target: green up to it, amber past it. At 860 px and up the earlier tests sit beside the rows.
+
 ### TV
 
 TV mode (`docs/ARCHITECTURE.md`, "TV") is the desktop layout zoomed for the room, with a 4 px amber focus ring on every control: focus is the only pointer a remote has. A running timer covers the screen: readout at `min(46vh, 25vw)`, in the same colours as the dock's readout (amber, green on go, red past par, soft amber at rest). It appears with `reveal` and leaves with no transition.

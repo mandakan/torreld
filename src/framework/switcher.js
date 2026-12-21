@@ -3,6 +3,7 @@
  * Views:
  *   - Landing picker (no active pack): the home view. See renderer.renderLanding.
  *   - Pack view (?pack=<id> active).
+ *   - The test (?test=1), drawn by assess.js. Leaving it drops a test under way.
  *
  * Boot decision:
  *   1. ?pack=<valid id> in the URL  -> that pack (deep links, share stubs).
@@ -10,7 +11,7 @@
  *                                      on top of it, so Back reaches the list.
  *   3. otherwise                    -> landing picker.
  *
- * History (each entry's state: {v:"landing"|"pack", pack, fromLanding, sheet, y}):
+ * History (each entry's state: {v:"landing"|"pack"|"test", pack, fromLanding, sheet, y}):
  *   - Opening a pack from the landing or a "Next:" link pushes an entry.
  *   - The brand link is Up: back to the landing entry below when there is
  *     one, otherwise a new landing entry. It never replaces.
@@ -58,11 +59,22 @@
     try { s.setItem(LAST_KEY, id); } catch(e){}
   }
 
-  /* The URL for a view: ?pack=<id> or none, other params kept, no hash. */
+  function urlTest(){
+    try { return !!T.assess && new URL(window.location.href).searchParams.get("test") === "1"; }
+    catch(e){ return false; }
+  }
+  /* What is on screen, and what the address names: "@test", a pack id or null. */
+  var TEST = "@test";
+  function shown(){ return (T.assess && T.assess.isActive()) ? TEST : (T.activeId || null); }
+  function named(){ return urlTest() ? TEST : urlPack(); }
+
+  /* The URL for a view: ?pack=<id>, ?test=1 or neither, other params kept, no hash. */
   function viewUrl(id){
     try {
       var u = new URL(window.location.href);
-      if(id) u.searchParams.set("pack", id);
+      u.searchParams.delete("test");
+      if(id === TEST){ u.searchParams.delete("pack"); u.searchParams.set("test", "1"); }
+      else if(id) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
       u.hash = "";
       return u.toString();
@@ -84,6 +96,7 @@
     return o;
   }
   function viewState(id, fromLanding){
+    if(id === TEST) return { v: "test", pack: null, fromLanding: !!fromLanding, sheet: false, y: 0 };
     return { v: id ? "pack" : "landing", pack: id || null, fromLanding: !!fromLanding, sheet: false, y: 0 };
   }
   /* Keep this entry's scroll so Back can put the reader where they were. */
@@ -114,14 +127,24 @@
   }
 
   function showPack(id){
+    if(T.assess) T.assess.leave();
     writeLast(id);
     T.render(id);
+  }
+  function showLanding(){
+    if(T.assess) T.assess.leave();
+    T.renderLanding();
+  }
+  function show(key){
+    if(key === TEST) T.assess.show();
+    else if(key) showPack(key);
+    else showLanding();
   }
 
   /* A view change from a control: push a new entry. */
   function openPack(id){
     if(!isPack(id)) return;
-    var fromLanding = !T.activeId;
+    var fromLanding = !shown();
     if(T.timer.leave) T.timer.leave();
     saveY();
     var url = viewUrl(id);
@@ -131,28 +154,41 @@
     enter("in");
   }
 
-  /* Up: back to the landing entry under this pack, or a new landing entry. */
+  /* The test, from the landing or from a pack: push a new entry. */
+  function openTest(){
+    if(!T.assess) return;
+    var fromLanding = !shown();
+    if(T.timer.leave) T.timer.leave();
+    saveY();
+    var url = viewUrl(TEST);
+    if(!url || !hPush(viewState(TEST, fromLanding), url)) hReplace(viewState(TEST, false), url);
+    T.assess.show();
+    jumpTo(0);
+    enter("in");
+  }
+
+  /* Up: back to the landing entry under this view, or a new landing entry. */
   function goHome(){
-    if(hState().v === "pack" && hState().fromLanding && !hState().sheet){
+    if((hState().v === "pack" || hState().v === "test") && hState().fromLanding && !hState().sheet){
       try { history.back(); return; } catch(e){}
     }
     if(T.timer.leave) T.timer.leave();
     saveY();
     var url = viewUrl(null);
     if(!url || !hPush(viewState(null), url)) hReplace(viewState(null), url);
-    T.renderLanding();
+    showLanding();
     jumpTo(0);
     enter("back");
   }
 
   function onPop(e){
     var st = (e && e.state) || {};
-    var id = urlPack();
-    if((id || null) !== (T.activeId || null)){
+    var key = named();
+    if(key !== shown()){
       if(T.timer.leave) T.timer.leave();
-      if(id) showPack(id); else T.renderLanding();
+      show(key);
       jumpTo(st.y || 0);
-      enter(id ? "in" : "back");
+      enter(key ? "in" : "back");
     }
     if(T.timer.onPop) T.timer.onPop(st);
   }
@@ -207,6 +243,21 @@
     });
   }
 
+  /* "Find your fault" and "See the test", and the pack link beside them in
+     the hero, which bindLanding (on #app) does not see. */
+  function bindHero(){
+    var hero = document.getElementById("hero");
+    if(!hero || hero._navBound) return;
+    hero._navBound = true;
+    document.addEventListener("click", function(ev){
+      if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var t = ev.target.closest && ev.target.closest("[data-test-open]");
+      if(t && T.assess){ ev.preventDefault(); openTest(); return; }
+      var a = ev.target.closest && ev.target.closest('#hero a[data-pack]');
+      if(a && isPack(a.getAttribute("data-pack"))){ ev.preventDefault(); openPack(a.getAttribute("data-pack")); }
+    });
+  }
+
   function boot(){
     if(!T.packs.length){
       document.getElementById("app").innerHTML =
@@ -215,11 +266,16 @@
     }
     bindTopbar();
     bindLanding();
+    bindHero();
     window.addEventListener("popstate", onPop);
 
     var st = hState();
     var id = urlPack();
-    if(id){
+    if(urlTest()){
+      /* A reload in the test: the view again, with no test under way. */
+      hReplace(st.v === "test" ? copy(st) : viewState(TEST, false), viewUrl(TEST) || undefined);
+      T.renderLanding();                 /* the test is shown once the timer is wired, below */
+    } else if(id){
       /* Shared link or reload: keep a state this entry already has. */
       var keep = (st.v === "pack" && st.pack === id) ? copy(st) : viewState(id, false);
       keep.sheet = false;
@@ -239,9 +295,11 @@
     }
 
     T.timer.init();
+    if(urlTest()) T.assess.show();
   }
 
   T.openPack = openPack;
+  T.openTest = openTest;
   T.goHome = goHome;
   /* A link code is read before boot: boot rewrites this entry's address. */
   T.boot = function(){

@@ -13,12 +13,13 @@ function fresh(stored = {}) {
   const window = { TORRELD: {}, localStorage: storage };
   const ctx = { window, Date, Math, JSON, Array, Object, TextEncoder, TextDecoder, Uint8Array, btoa, atob, isNaN, isFinite, parseFloat };
   vm.runInNewContext(read('progress.js'), ctx);
+  vm.runInNewContext(read('assess-core.js'), ctx);
   vm.runInNewContext(read('sync-blob.js'), ctx);
   return { T: window.TORRELD, storage, mem };
 }
 const B = fresh().T.syncBlob;
 const e = (id, at, pack = 'draw') => ({ id, pack, session: 0, at });
-const save = (log, par, savedAt = '2026-12-21T10:00:00.000Z') => ({ savedAt, log, par });
+const save = (log, par, savedAt = '2026-12-21T10:00:00.000Z', tests = []) => ({ savedAt, log, par, tests });
 const same = (a, b) => assert.equal(JSON.stringify(a), JSON.stringify(b));
 
 test('the log is the union on id, in time order', () => {
@@ -67,7 +68,7 @@ test('nothing to sync encodes to null; a later schema is refused, never written 
   const { T, storage } = fresh();
   assert.equal(T.syncBlob.encode(storage, {}), null);
   assert.equal(T.syncBlob.read(T.syncBlob.empty()).ok, true);
-  assert.equal(T.syncBlob.read({ schemaVersion: 2, payload: 'x' }).reason, 'newer');
+  assert.equal(T.syncBlob.read({ schemaVersion: 3, payload: 'x' }).reason, 'newer');
   assert.equal(T.syncBlob.read({ schemaVersion: 1, payload: '!!' }).reason, 'invalid');
 });
 
@@ -89,4 +90,37 @@ test('progress stamps every change and keeps a reset as an entry', () => {
   assert.equal(T.progress.getPar('draw::Y', 2.5), 2.5);
   T.progress.recordTooTight('draw::X', 1.5);
   assert.equal(JSON.parse(mem.get('torreld.progress.v1'))['draw::X'].par, 1.5);
+});
+
+const t = (id, at, par = 0.5) => ({ id, at, v: 1, short: true, results: { press: { par, over: false } } });
+
+test('tests join by id, oldest first, in either order', () => {
+  const a = save([], {}, undefined, [t('x', 5), t('y', 1)]), b = save([], {}, undefined, [t('y', 1), t('z', 3)]);
+  same(B.merge(a, b).tests.map((x) => x.id), ['y', 'z', 'x']);
+  same(B.merge(a, b), B.merge(b, a));
+});
+
+test('a schema 1 save still reads, with no tests', () => {
+  const payload = btoa(JSON.stringify({ savedAt: '2026-12-21T10:00:00.000Z', log: [e('a', 3)], par: {} }));
+  const r = B.read({ schemaVersion: 1, payload });
+  assert.equal(r.ok, true);
+  same(r.data.tests, []);
+  assert.equal(r.data.log.length, 1);
+});
+
+test('a save with a test is schema 2, and a schema 1 reader refuses it', () => {
+  const { T, storage } = fresh({ 'torreld.tests.v1': { done: [t('x', 5)] } });
+  const blob = T.syncBlob.encode(storage, {});
+  assert.equal(blob.schemaVersion, 2);
+  // The rule the released schema 1 page applies: a later schema is never read.
+  const v1Reads = (b) => b.schemaVersion <= 1;
+  assert.equal(v1Reads(blob), false);
+  const other = fresh();
+  other.T.syncBlob.apply(T.syncBlob.read(blob).data, other.storage);
+  same(JSON.parse(other.mem.get('torreld.tests.v1')).done.map((x) => x.id), ['x']);
+});
+
+test('a malformed test is dropped, a good one kept', () => {
+  const m = B.merge(save([], {}, undefined, [{ id: 'bad', at: 1 }, { at: 2, results: {} }, t('ok', 3)]), save([], {}));
+  same(m.tests.map((x) => x.id), ['ok']);
 });
