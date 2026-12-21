@@ -243,5 +243,10 @@
 
   T.openPack = openPack;
   T.goHome = goHome;
-  T.boot = boot;
+  /* A link code is read before boot: boot rewrites this entry's address. */
+  T.boot = function(){
+    var code = T.sync ? T.sync.takeCode() : null;
+    boot();
+    if(T.sync) T.sync.init(code);
+  };
 })();

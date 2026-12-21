@@ -39,6 +39,7 @@
     var s = T.storage && T.storage();
     if(!s) return;
     try { s.setItem(STORAGE_KEY, JSON.stringify({ done: done })); } catch(e){}
+    if(T.log && T.log.onChange) T.log.onChange();
   }
 
   /* Local midnight of the Monday of the week `ms` falls in. Date arithmetic
@@ -107,6 +108,7 @@
     sessionsDone: sessionsDone,
     total: total,
     weekTarget: WEEK_TARGET,
-    reload: load
+    reload: load,
+    onChange: null
   };
 })();

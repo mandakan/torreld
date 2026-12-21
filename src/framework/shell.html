@@ -138,6 +138,15 @@
 <!-- Scrim - dims page content when the timer sheet is expanded on mobile. -->
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
+<dialog class="sync" id="syncDlg" aria-labelledby="syncH">
+  <div class="sync-head">
+    <h2 id="syncH">Sync</h2>
+    <button type="button" class="sync-close" data-act="close" aria-label="Close sync">Close</button>
+  </div>
+  <div id="syncBody"></div>
+  <p class="sync-status" id="syncStatus" role="status" aria-live="polite"></p>
+</dialog>
+
 <script>
 "use strict";
 /* TORRELD framework + packs (inlined at build time). */

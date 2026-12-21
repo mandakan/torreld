@@ -181,3 +181,16 @@ See also: [BUILD.md](BUILD.md) · [DESIGN.md](DESIGN.md) · [CONTRIBUTING.md](CO
 `log.js` keeps one list under `torreld.log.v1`: an entry (`id`, `pack`, `session`, `at`) for every session run to its end with Run and End session. Arming a card by hand, or leaving a session early, adds nothing. The list only grows and each entry has its own id, so two devices' lists can be joined by a union on id if sync is added later.
 
 Everything shown is derived from the list: sessions done per pack (distinct sessions), this week's count (Monday to Sunday, local time), and the streak (weeks in a row with three or more sessions; a week still under way does not break it). A session counts when it was run, not by how many reps were clean: the page cannot see the sights. "Reset progression" in the timer resets par times only and leaves the log alone. With storage blocked the log lives in memory and is gone on reload.
+
+## Sync between devices
+
+Design and reasons: `docs/superpowers/specs/2026-12-21-sync-design.md`. The service is gelopard-sync; its client is vendored unchanged in `src/vendor/sync/` and inlined by `build.py` as `TORRELD.vendor.sync`, each file in its own function with `export` removed.
+
+- **`sync-blob.js`** is the only place that knows what a save holds: the session log and the par times. Joining two saves is the union of the log on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
+- **`sync.js`** makes the engine, schedules it and owns the sheet. Pull on open and when the page comes back to the front (not while a set runs); push three seconds after the log or a par time changes, and when the page is hidden.
+- **Sealed.** The save is encrypted on the device; the key travels in the link code (36 characters, shown as a QR code and a link) and never reaches the service.
+- **Linking joins.** The engine takes the other device's save as it is; `sync.js` reads this device's save first and merges it back in, so linking removes nothing.
+- **Unlink** forgets the link, the player id and the key on this device. Linking again starts a new record.
+- **Storage keys:** `torreld.player`, `torreld.sync`, `torreld.seal`, next to `torreld.log.v1` and `torreld.progress.v1`.
+- **Where:** `https://torreld.urdr.dev` talks to `sync.gelopard.com`; `localhost` talks to staging. Anywhere else, or with storage or Web Crypto missing, `TORRELD.sync.available()` is false and nothing is shown.
+- **Content-Security-Policy:** written by `build.py` with the hash of the one script block. A second `<script>` block, or an inline event handler, will not run.

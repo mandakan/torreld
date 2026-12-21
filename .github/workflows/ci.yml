@@ -48,7 +48,7 @@ jobs:
         run: python3 -m unittest discover -s tests -t .
 
       - name: Framework tests
-        run: node --test tests/log.test.mjs
+        run: node --test tests/log.test.mjs tests/sync-blob.test.mjs
 
       - name: Build dist/index.html
         run: make build
@@ -88,6 +88,9 @@ jobs:
 
       - name: Accessibility check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/a11y.mjs
+
+      - name: Sync check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/sync-check.mjs
 
   screenshots:
     runs-on: ubuntu-latest
