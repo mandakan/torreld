@@ -241,6 +241,36 @@ for (const name of engines) {
     }
     await ctx2.close();
 
+    // 2b. A tap on the dimmed page closes the sheet and reaches nothing under
+    //     it: not by the tap itself, and not by a click that follows it.
+    const ctxT = await browser.newContext({ viewport: { width: 384, height: 780 }, hasTouch: true });
+    const pT = await ctxT.newPage();
+    await pT.goto(packUrl);
+    await pT.locator('button[data-label]').first().click();
+    await pT.waitForTimeout(400);
+    const under = await pT.evaluate(() => {
+      const d = document.querySelector('details.read:not([open])');
+      d.setAttribute('data-under', '');
+      document.documentElement.style.scrollBehavior = 'auto';
+      scrollTo(0, scrollY + d.getBoundingClientRect().top - 200);
+      const r = d.querySelector('summary').getBoundingClientRect();
+      return { x: r.left + 60, y: r.top + r.height / 2 };
+    });
+    await pT.touchscreen.tap(under.x, under.y);
+    // The click a phone can send after the tap, straight at the row.
+    await pT.evaluate(() => document.querySelector('[data-under] summary').click());
+    await pT.waitForTimeout(100);
+    const tapped = await pT.evaluate(() => ({
+      sheet: document.getElementById('console').getAttribute('aria-expanded'),
+      under: document.querySelector('[data-under]').open,
+    }));
+    if (tapped.sheet !== 'false') fail(where, 'a tap on the dimmed page did not close the sheet');
+    if (tapped.under) fail(where, 'a tap on the dimmed page opened the row under it');
+    await pT.waitForTimeout(500);
+    await pT.evaluate(() => document.querySelector('[data-under] summary').click());
+    if (!(await pT.evaluate(() => document.querySelector('[data-under]').open))) fail(where, 'the row under the sheet does not open after the sheet has closed');
+    await ctxT.close();
+
     // 3. Drag the sheet (pointer events; a mouse drives them in both engines).
     const ctx3 = await browser.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });
     const p3 = await ctx3.newPage();
