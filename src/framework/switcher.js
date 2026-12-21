@@ -248,5 +248,6 @@
     var code = T.sync ? T.sync.takeCode() : null;
     boot();
     if(T.sync) T.sync.init(code);
+    if(T.tv) T.tv.init();
   };
 })();

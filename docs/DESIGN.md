@@ -57,6 +57,10 @@ See [ARCHITECTURE.md → Console UX](ARCHITECTURE.md#console-ux-mobile-sheet-des
 
 ---
 
+### TV
+
+TV mode (`docs/ARCHITECTURE.md`, "TV") is the desktop layout zoomed for the room, with a 4 px amber focus ring on every control: focus is the only pointer a remote has. A running timer covers the screen: readout at `min(46vh, 25vw)`, in the same colours as the dock's readout (amber, green on go, red past par, soft amber at rest). It appears with `reveal` and leaves with no transition.
+
 ## Motion
 
 Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.

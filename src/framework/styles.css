@@ -1518,6 +1518,32 @@ dialog.sync::backdrop{background:rgba(0,0,0,.6)}
 .btn-go:active,.bar-go:active,.sess-next:active,.set-toggle:active,
 .judge-btns button:active,.modeswitch button:active,.arm button:active{transform:scale(.97)}
 
+/* ===== TV ===== */
+/* On for a TV browser or after ?tv=1 (src/framework/tv.js). Focus is the
+   only pointer a remote has, so the ring is heavy; a running timer covers
+   the screen. */
+html.tv .skip{display:none}          /* arrows reach the content without it */
+html.tv :focus-visible{outline:4px solid var(--amber) !important;outline-offset:3px !important}
+.tv-big{
+  position:fixed; inset:0; z-index:200; zoom:calc(1 / var(--tv-zoom,1));
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2vh;
+  background:var(--void);
+  animation:reveal var(--dur-reveal) var(--ease-enter);
+}
+.tv-big[hidden]{display:none}
+.tv-name{font-family:var(--mono);font-size:4vh;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+.tv-read{
+  font-family:var(--mono); font-weight:700; font-size:min(46vh,25vw); line-height:1;
+  color:var(--amber); text-shadow:0 0 6vh var(--amber-glow);
+  font-variant-numeric:tabular-nums;
+}
+.tv-read.go{color:var(--go);text-shadow:0 0 6vh rgba(67,210,122,.45)}
+.tv-read.par{color:var(--hot);text-shadow:0 0 6vh var(--hot-glow)}
+.tv-read.rest{color:var(--amber-soft);text-shadow:none}
+.tv-status{font-family:var(--mono);font-size:5vh;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tv-status.live{color:var(--amber)}
+.tv-hint{font-family:var(--mono);font-size:2.6vh;color:var(--muted);margin-top:3vh}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   /* transition:none, not a near-zero duration: a tiny transition still
