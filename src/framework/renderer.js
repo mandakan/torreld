@@ -286,7 +286,13 @@
   /* A sheet that is closing steps back in history, and that step can cut a
      scroll short: start the scroll once it has landed. */
   function scrollWhenSettled(el, block){
-    function go(){ if(el.scrollIntoView && document.contains(el)) el.scrollIntoView({ block: block }); }
+    function go(){
+      /* A frame later: the card's steps have just opened, and the page has
+         to take that in before it is told where to go. */
+      requestAnimationFrame(function(){
+        if(el.scrollIntoView && document.contains(el)) el.scrollIntoView({ block: block });
+      });
+    }
     if(T.timer.afterSheet) T.timer.afterSheet(go); else go();
   }
   function armButton(label){
