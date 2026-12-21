@@ -125,7 +125,7 @@ for (const name of engines) {
     await page.waitForTimeout(200);
     const spoken = await page.locator('#timerLive').textContent();
     if (!/go|stand by/i.test(spoken || '')) fail(`${name} ${vp.name}`, `timer state not spoken (live region says "${spoken}")`);
-    await page.evaluate(() => document.getElementById('reset').click());
+    await page.evaluate(() => { const g = document.getElementById('go'); if (/stop/i.test(g.textContent)) g.click(); });
     await ctx.close();
   }
 
