@@ -1,6 +1,6 @@
 # The test: find your largest leak
 
-Status: proposed 2026-12-21, waiting for the owner's yes. Nothing here is built.
+Status: approved by the owner 2026-12-21.
 
 ## Why
 
