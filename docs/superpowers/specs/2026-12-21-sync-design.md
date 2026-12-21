@@ -1,6 +1,6 @@
 # Sync between devices: design
 
-Status: proposed 2026-12-21, waiting for the owner's yes. Nothing here is built.
+Status: approved by the owner in chat, 2026-12-21.
 
 ## Why
 
