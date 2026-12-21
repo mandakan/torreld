@@ -36,19 +36,26 @@
 
 <!--
   TIMER CONSOLE
-  Mobile: a compact bottom bar (always visible) that expands into a sheet
-  on tap. Desktop (>=860px): the bar is hidden and the panel is laid out
-  as a single horizontal row. State is driven by aria-expanded on .console.
+  Phone (<860px): a compact bottom bar that opens into a sheet: a header (the
+  grip, which names the drill), the readout block, the result prompt, the
+  Edit timer disclosure, and the action row pinned at the bottom. The grip and
+  the bar can be dragged as well as tapped. Desktop (>=860px): a dock laid out
+  as one grid, settings always shown. State is driven by aria-expanded on
+  .console.
 -->
 <aside class="console" id="console" aria-expanded="false" aria-label="Training timer">
   <button class="console-grip"
           id="consoleGrip"
           type="button"
           aria-controls="consolePanel"
-          aria-expanded="false"
-          aria-label="Expand timer">
+          aria-expanded="false">
     <span class="grip-bar" aria-hidden="true"></span>
     <svg class="grip-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    <span class="sr-only" id="gripAct">Expand timer</span>
+    <span class="grip-head">
+      <span class="grip-pill" id="sessText">Drill</span>
+      <span class="grip-label" id="armedLabelFull">- none -</span>
+    </span>
   </button>
 
   <!-- Spoken timer state. Outside the panel so it is heard while the panel is inert. -->
@@ -70,56 +77,59 @@
 
   <!-- Expanded panel - full controls. Always visible on desktop. -->
   <div class="console-panel" id="consolePanel" inert>
-    <!-- Adaptive-par prompt - shown only when a run finishes. -->
-    <div class="judge" id="judge" hidden>
-      <span class="judge-q" id="judgeQ">How did that set go?</span>
-      <div class="judge-btns">
-        <button class="judge-made" id="judgeMade" type="button">Made it</button>
-        <button class="judge-tight" id="judgeTight" type="button">Too tight</button>
-      </div>
-    </div>
     <div class="wrap">
-      <div class="c-left">
-        <div class="ctl">
-          <span class="ctl-label">Timer</span>
-          <div class="modeswitch" role="group" aria-label="Timer mode">
-            <button id="mPar" type="button" aria-pressed="true">Par</button>
-            <button id="mCyc" type="button" aria-pressed="false">Circuit</button>
+      <div class="c-scroll" id="consoleScroll">
+        <div class="c-center">
+          <div class="readout" id="readout" aria-live="off">1.50</div>
+          <div class="status" id="status"><span class="dot"></span>Ready</div>
+          <div class="par-meta" id="parMeta" hidden><span id="parMetaText"></span></div>
+        </div>
+        <!-- Adaptive-par prompt - shown only when a run finishes. -->
+        <div class="judge" id="judge" hidden>
+          <span class="judge-q" id="judgeQ">How did that set go?</span>
+          <div class="judge-btns">
+            <button class="judge-made" id="judgeMade" type="button">Made it</button>
+            <button class="judge-tight" id="judgeTight" type="button">Too tight</button>
           </div>
         </div>
-        <div class="ctl">
-          <span class="ctl-label">Sound</span>
-          <div class="modeswitch" role="group" aria-label="Beep profile">
-            <button id="sndMatch" type="button" aria-pressed="true">Match</button>
-            <button id="sndQuiet" type="button" aria-pressed="false">Quiet</button>
+        <button class="set-toggle" id="setToggle" type="button" aria-expanded="false" aria-controls="settings">Edit timer<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="settings" id="settings">
+          <div class="ctl ctl-mode">
+            <span class="ctl-label">Timer</span>
+            <div class="modeswitch" role="group" aria-label="Timer mode">
+              <button id="mPar" type="button" aria-pressed="true">Par</button>
+              <button id="mCyc" type="button" aria-pressed="false">Circuit</button>
+            </div>
+          </div>
+          <div class="ctl ctl-sound">
+            <span class="ctl-label">Sound</span>
+            <div class="modeswitch" role="group" aria-label="Beep profile">
+              <button id="sndMatch" type="button" aria-pressed="true">Match</button>
+              <button id="sndQuiet" type="button" aria-pressed="false">Quiet</button>
+            </div>
+          </div>
+          <div class="fields">
+            <div class="field"><label for="fPar">Par (s)</label><input id="fPar" type="number" inputmode="decimal" step="0.05" min="0.3" value="1.50"></div>
+            <div class="field"><label for="fDmin">Delay min</label><input id="fDmin" type="number" inputmode="decimal" step="0.5" min="0" value="1.5"></div>
+            <div class="field"><label for="fDmax">Delay max</label><input id="fDmax" type="number" inputmode="decimal" step="0.5" min="0" value="3.5"></div>
+            <div class="field"><label for="fReps">Reps</label><input id="fReps" type="number" inputmode="numeric" step="1" min="1" value="1" disabled></div>
+            <div class="field"><label for="fRest">Rest (s)</label><input id="fRest" type="number" inputmode="decimal" step="0.5" min="0" value="0" disabled></div>
+          </div>
+          <div class="set-resets">
+            <button class="par-reset" id="parReset" type="button" hidden>Reset par</button>
+            <button class="btn-ghost" id="reset" type="button">Reset</button>
+            <button class="prog-reset-all" id="progResetAll" type="button">Reset progression</button>
+            <span class="prog-confirm" id="progConfirm" hidden>
+              <button class="prog-yes" id="progYes" type="button">Reset all par times</button>
+              <button class="prog-no" id="progNo" type="button">Cancel</button>
+            </span>
           </div>
         </div>
-        <div class="armed-label">Drill: <b id="armedLabelFull">- none -</b></div>
+      </div>
+      <div class="actions">
+        <button class="btn-go" id="go" type="button">Start</button>
         <div class="sess" id="sess" hidden>
-          <span class="sess-text" id="sessText"></span>
           <button class="sess-next" id="sessNext" type="button">Next drill</button>
-        </div>
-        <div class="par-meta" id="parMeta" hidden>
-          <span id="parMetaText"></span>
-          <button class="par-reset" id="parReset" type="button" hidden>Reset</button>
-        </div>
-        <button class="prog-reset-all" id="progResetAll" type="button">Reset progression</button>
-      </div>
-      <div class="c-center">
-        <div class="readout" id="readout" aria-live="off">1.50</div>
-        <div class="status" id="status"><span class="dot"></span>Ready</div>
-      </div>
-      <div class="c-right">
-        <div class="fields">
-          <div class="field"><label for="fPar">Par (s)</label><input id="fPar" type="number" inputmode="decimal" step="0.05" min="0.3" value="1.50"></div>
-          <div class="field"><label for="fDmin">Delay min</label><input id="fDmin" type="number" inputmode="decimal" step="0.5" min="0" value="1.5"></div>
-          <div class="field"><label for="fDmax">Delay max</label><input id="fDmax" type="number" inputmode="decimal" step="0.5" min="0" value="3.5"></div>
-          <div class="field"><label for="fReps">Reps</label><input id="fReps" type="number" inputmode="numeric" step="1" min="1" value="1" disabled></div>
-          <div class="field"><label for="fRest">Rest (s)</label><input id="fRest" type="number" inputmode="decimal" step="0.5" min="0" value="0" disabled></div>
-        </div>
-        <div class="actions">
-          <button class="btn-go" id="go" type="button">Start</button>
-          <button class="btn-ghost" id="reset" type="button">Reset</button>
         </div>
       </div>
     </div>
