@@ -95,6 +95,9 @@ jobs:
       - name: TV check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/tv-check.mjs
 
+      - name: Test check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/assess-check.mjs
+
   screenshots:
     runs-on: ubuntu-latest
     needs: verify

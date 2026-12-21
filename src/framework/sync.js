@@ -64,10 +64,17 @@
   function taken(){
     if(T.progress.reload) T.progress.reload();
     if(T.log.reload) T.log.reload();
-    if(!T.activeId && T.renderLanding && !(dlg && dlg.open)) T.renderLanding();
+    if(T.assess) T.assess.reload();
+    if(onLanding() && !(dlg && dlg.open)) T.renderLanding();
   }
 
-  function idle(){ return !(T.timer && T.timer.busy && T.timer.busy()); }
+  /* The landing is on screen (the test view has no active pack either). */
+  function onLanding(){ return !T.activeId && !!T.renderLanding && !(T.assess && T.assess.isActive()); }
+
+  /* No set and no test under way: the stores may be swapped. */
+  function idle(){
+    return !(T.timer && T.timer.busy && T.timer.busy()) && !(T.assess && T.assess.running());
+  }
 
   function done(r){
     if(r && r.ok) lastSync = Date.now();
@@ -295,7 +302,7 @@
       if(e.key === "Enter" && e.target && e.target.id === "syncIn"){ e.preventDefault(); link(); }
     });
     dlg.addEventListener("close", function(){
-      if(!T.activeId && T.renderLanding) T.renderLanding();
+      if(onLanding()) T.renderLanding();
       var back = document.querySelector("[data-sync-open]") || returnTo;
       if(back && back.focus) try { back.focus(); } catch(e){}
     });
@@ -305,6 +312,7 @@
 
     T.progress.onChange = changed;
     T.log.onChange = changed;
+    if(T.assess) T.assess.onChange = changed;
     document.addEventListener("visibilitychange", function(){
       if(document.visibilityState === "hidden"){ clearTimeout(pushTimer); push({ keepalive: true }); }
       else pull();

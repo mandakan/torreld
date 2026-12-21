@@ -1518,6 +1518,108 @@ dialog.sync::backdrop{background:rgba(0,0,0,.6)}
 .btn-go:active,.bar-go:active,.sess-next:active,.set-toggle:active,
 .judge-btns button:active,.modeswitch button:active,.arm button:active{transform:scale(.97)}
 
+/* ===== The test (assess.js) ===== */
+/* Landing: the way in, or the last result. */
+.hero-test{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hero-test-hint{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.as-open{
+  display:inline-flex; align-items:center; min-height:48px; padding:0 22px;
+  background:var(--amber); color:#150f02; border-radius:var(--radius-sm);
+  font-family:var(--mono); font-size:13px; font-weight:700; letter-spacing:.16em;
+  text-transform:uppercase; text-decoration:none;
+  transition:transform var(--dur-press) var(--ease-enter);
+}
+.as-open:active,.as-again:active{transform:scale(.97)}
+.as-open:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.as-link{
+  display:inline-flex; align-items:center; min-height:var(--tap); padding:0 4px;
+  background:none; border:0; cursor:pointer;
+  color:var(--amber-soft); font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px;
+}
+.as-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:2px}
+.hero-leak{
+  margin-top:24px; padding:16px 18px; max-width:560px;
+  border:1px solid var(--line2); border-left:3px solid var(--amber);
+  border-radius:var(--radius-sm); background:var(--steel);
+}
+.hero-leak-h{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.hero-leak-v{font-size:clamp(20px,5.4vw,26px);font-weight:700;line-height:1.25;margin-top:4px}
+.hero-leak-acts{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.hero-leak-when{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* The view. */
+body.is-test .hero:empty{display:none}
+.assess{padding:28px 0 56px;border-bottom:0}
+.as-count{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.as-h{font-size:clamp(26px,7vw,40px);line-height:1.1;font-weight:800;margin:6px 0 14px}
+h2.as-h{font-size:22px;margin-top:28px}
+.as-h:focus{outline:none}
+.as-h3{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.as-steps{margin:0 0 14px;padding-left:22px;max-width:640px;font-size:15.5px;line-height:1.55}
+.as-steps li{margin-bottom:6px}
+.as-note{max-width:640px;font-size:13.5px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+.as-why{max-width:640px;font-size:16px;line-height:1.55;margin:0 0 18px}
+.as-opts{display:flex;flex-wrap:wrap;gap:16px 28px;margin:20px 0 14px}
+.as-opt{display:flex;flex-direction:column;gap:6px}
+.as-opt-l{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.as-acts{display:flex;margin:18px 0 0;max-width:420px}
+.as-acts .btn-go{flex:1 1 auto;min-height:56px;padding:14px}
+a.as-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.as-leave{margin-top:18px}
+
+/* A rep: the readout, the status, the judge. Its height does not change
+   between the start and the judging, so nothing moves under a thumb. */
+.as-rep{
+  margin-top:8px; padding:18px 16px; max-width:420px;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  border:1px solid var(--line2); border-radius:var(--radius); background:var(--steel);
+}
+.as-rep .readout{font-size:clamp(56px,22vw,96px)}
+.as-rung{font-family:var(--mono);font-size:13px;color:var(--muted);min-height:20px;margin:2px 0 8px;text-align:center}
+.as-rung b{color:var(--text);font-weight:600}
+.as-rep .as-acts,.as-judge{width:100%;margin:0;max-width:none}
+.as-judge[hidden],.as-acts[hidden]{display:none}
+.as-judge button{min-height:56px}
+.as-judge button[aria-disabled="true"]{opacity:.35;cursor:default}
+.as-found{font-size:20px;margin:4px 0 6px}
+.as-found b{font-family:var(--mono);font-size:1.6em;color:var(--amber);font-variant-numeric:tabular-nums}
+
+/* The result: a row a test. */
+.as-rows{list-style:none;margin:26px 0 16px;padding:0;max-width:640px;border-top:1px solid var(--line)}
+.as-row{
+  display:grid; grid-template-columns:1fr auto; gap:4px 12px; align-items:baseline;
+  padding:12px 0; border-bottom:1px solid var(--line);
+}
+.as-row-name{font-weight:700;font-size:16px}
+.as-row-par{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums;text-align:right}
+.as-row-cost{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.as-row-leak{font-family:var(--mono);font-size:12.5px;color:var(--muted);text-align:right}
+.as-row-leak.leak{color:var(--amber)}
+.as-bar{grid-column:1 / -1;position:relative;height:6px;border-radius:3px;background:var(--raise);margin:4px 0 2px}
+.as-bar-fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--go)}
+.as-bar-fill.leak{background:var(--amber)}
+.as-bar-target{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.as-delta{grid-column:1 / -1;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.as-delta.better{color:var(--go)}
+.as-delta.worse{color:var(--amber)}
+.as-hist ul{list-style:none;margin:0 0 16px;padding:0;font-size:14.5px;line-height:1.7}
+.as-hist-d{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-right:8px}
+.as-again{
+  min-height:48px; padding:0 20px; cursor:pointer;
+  background:transparent; color:var(--text);
+  border:1px solid var(--line2); border-radius:var(--radius-sm);
+  font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  transition:border-color var(--dur-quick) var(--ease-enter),transform var(--dur-press) var(--ease-enter);
+}
+.as-again:hover{border-color:var(--amber)}
+.as-again:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.as-side{margin-top:28px}
+@media(min-width:860px){
+  /* A wide screen: the rows and the earlier tests side by side. */
+  .as-result{display:grid;grid-template-columns:minmax(0,640px) minmax(220px,1fr);gap:56px;align-items:start}
+  .as-side{margin-top:44px}
+}
+
 /* ===== TV ===== */
 /* On for a TV browser or after ?tv=1 (src/framework/tv.js). Focus is the
    only pointer a remote has, so the ring is heavy; a running timer covers

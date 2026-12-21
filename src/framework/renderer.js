@@ -478,6 +478,7 @@
   function renderLanding(){
     T.activeId = null;
     document.body.classList.add("is-landing");
+    document.body.classList.remove("is-test");
     document.title = "TORRELD - Dry-fire training packs";
 
     document.getElementById("brand").innerHTML = "<b>TORR</b>ELD";
@@ -490,6 +491,7 @@
       '<p class="lede">New to this: begin with Start here, then take one ' +
       'fundamental a week. Know your fault: pick the program built for it.</p>' +
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
+      (T.assess ? T.assess.heroHtml() : "") +
       landingWeek() + (T.sync ? T.sync.buttonHtml() : "") + '</div>';
 
     var groups = KIND_GROUPS.map(function(g){
@@ -553,6 +555,7 @@
 
   T.render = render;
   T.renderLanding = renderLanding;
+  T.safetyHtml = renderSafety;
   T.updateCardNow = updateCardNow;
   T.refreshAllCardNow = refreshAllCardNow;
 })();

@@ -3,6 +3,7 @@
  * Public surface (attached to TORRELD on init):
  *   TORRELD.timer.init()              - wires DOM (called once at boot)
  *   TORRELD.timer.arm(spec)           - armed by a drill button click
+ *   TORRELD.timer.rep(opts)           - one par rep for the test view (assess.js)
  *
  * State machine: idle -> waiting -> running -> (rest ->) ... -> done
  * All pending timeouts/rAF are tracked and cleared together in clearTimers().
@@ -867,8 +868,33 @@
     syncConsoleH();
   }
 
+  /* One par rep for a view with its own display (the test): the random
+     delay, the start beep, the par beep. o: { par, dmin, dmax, onGo,
+     onTick(secondsLeft), onPar }. Returns a function that cancels it. Call
+     from a click, so the sound may start. */
+  function rep(o){
+    var t1 = 0, t2 = 0, frame = 0, end = 0;
+    audio();
+    function tick(){
+      if(o.onTick) o.onTick(Math.max(0, (end - performance.now()) / 1000));
+      frame = requestAnimationFrame(tick);
+    }
+    t1 = setTimeout(function(){
+      startBeep();
+      end = performance.now() + o.par * 1000;
+      if(o.onGo) o.onGo();
+      frame = requestAnimationFrame(tick);
+      t2 = setTimeout(function(){
+        cancelAnimationFrame(frame);
+        parBeep();
+        if(o.onPar) o.onPar();
+      }, o.par * 1000);
+    }, (o.dmin + Math.random() * (o.dmax - o.dmin)) * 1000);
+    return function(){ clearTimeout(t1); clearTimeout(t2); cancelAnimationFrame(frame); };
+  }
+
   T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded,
-              onPop: onPop, leave: leave,
+              onPop: onPop, leave: leave, rep: rep,
               /* A set is running: sync does not swap the stores under it. */
               busy: function(){ return state !== "idle" && state !== "done"; } };
 })();

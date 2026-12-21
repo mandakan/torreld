@@ -4,10 +4,15 @@
  * vendored sync engine as its `blob` (encode, read, merge, apply, empty).
  *
  * A blob is { schemaVersion, payload } where payload is base64 of
- *   { savedAt:ISO, log:[ {id, pack, session, at} ], par:{ key:{par?, streak?, at} } }
+ *   { savedAt:ISO, log:[ {id, pack, session, at} ], par:{ key:{par?, streak?, at} },
+ *     tests:[ {id, at, v, short, results} ] }
+ *
+ * Schema 2 added `tests`. It reads a schema 1 save (no tests); a page still
+ * on schema 1 refuses a schema 2 save and asks for a reload, so it cannot
+ * write over tests it does not know.
  *
  * Joining two saves loses nothing:
- *   - the session log is the union on id;
+ *   - the session log is the union on id, and so is the list of tests;
  *   - a par time is the entry that changed last (`at`); an entry with no
  *     `at` loses to one with; a reset is an entry with no par and wins the
  *     same way. A tie goes to the entry that sorts first as text, so the
@@ -16,9 +21,14 @@
 (function(){
   var T = window.TORRELD;
 
-  var SCHEMA_VERSION = 1;
+  var SCHEMA_VERSION = 2;
   var LOG_KEY = "torreld.log.v1";
   var PAR_KEY = "torreld.progress.v1";
+  var TESTS_KEY = "torreld.tests.v1";
+
+  function cleanTests(list){
+    return T.assessCore ? T.assessCore.cleanTests(list) : [];
+  }
 
   function isObj(v){ return v !== null && typeof v === "object" && !Array.isArray(v); }
 
@@ -75,13 +85,15 @@
     var logStore = readStore(storage, LOG_KEY);
     var log = cleanLog(logStore && logStore.done);
     var par = cleanPar(readStore(storage, PAR_KEY));
-    if(!log.length && !Object.keys(par).length) return null;
-    return pack({ savedAt: now(), log: log, par: par });
+    var testStore = readStore(storage, TESTS_KEY);
+    var tests = cleanTests(testStore && testStore.done);
+    if(!log.length && !Object.keys(par).length && !tests.length) return null;
+    return pack({ savedAt: now(), log: log, par: par, tests: tests });
   }
 
   function empty(opts){
     var now = (opts && opts.now) || function(){ return new Date().toISOString(); };
-    return pack({ savedAt: now(), log: [], par: {} });
+    return pack({ savedAt: now(), log: [], par: {}, tests: [] });
   }
 
   /* { ok:true, data } or { ok:false, reason }. "newer" is a save from a
@@ -94,7 +106,8 @@
     var data;
     try { data = JSON.parse(fromBase64(blob.payload)); } catch(e){ return fail("invalid"); }
     if(!isObj(data) || typeof data.savedAt !== "string" || isNaN(Date.parse(data.savedAt))) return fail("invalid");
-    return { ok: true, data: { savedAt: data.savedAt, log: cleanLog(data.log), par: cleanPar(data.par) } };
+    return { ok: true, data: { savedAt: data.savedAt, log: cleanLog(data.log), par: cleanPar(data.par),
+                              tests: cleanTests(data.tests) } };
   }
 
   function later(a, b){
@@ -112,7 +125,8 @@
     return {
       savedAt: Date.parse(a.savedAt) >= Date.parse(b.savedAt) ? a.savedAt : b.savedAt,
       log: cleanLog((a.log || []).concat(b.log || [])),
-      par: cleanPar(par)
+      par: cleanPar(par),
+      tests: cleanTests((a.tests || []).concat(b.tests || []))
     };
   }
 
@@ -120,6 +134,7 @@
     try {
       storage.setItem(LOG_KEY, JSON.stringify({ done: cleanLog(data.log) }));
       storage.setItem(PAR_KEY, JSON.stringify(cleanPar(data.par)));
+      storage.setItem(TESTS_KEY, JSON.stringify({ done: cleanTests(data.tests) }));
     } catch(e){ /* blocked storage: this tab keeps what it has */ }
   }
 

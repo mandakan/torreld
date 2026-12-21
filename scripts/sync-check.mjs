@@ -203,6 +203,18 @@ try {
     await A.page.waitForFunction(() => (JSON.parse(localStorage.getItem('torreld.log.v1') || '{"done":[]}').done || []).length === 3, null, { timeout: 8000 })
       .catch(() => fail(`${name} A`, 'a session recorded on B did not reach A'));
 
+    // A finished test on B reaches A, and A's landing shows it.
+    await B.page.evaluate(() => {
+      localStorage.setItem('torreld.tests.v1', JSON.stringify({ done: [{ id: 't1', at: Date.now(), v: 1, short: true,
+        results: { press: { par: 0.5, over: false }, ready: { par: 1.1, over: false }, transition: { par: 1.3, over: false } } }] }));
+      window.TORRELD.assess.reload();
+      window.TORRELD.assess.onChange();
+    });
+    await B.page.waitForTimeout(3600);
+    await A.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await A.page.waitForFunction(() => !!window.TORRELD.assess.latest() && !!document.querySelector('.hero-leak'), null, { timeout: 8000 })
+      .catch(() => fail(`${name} A`, 'a test finished on B did not reach A'));
+
     // Erase from A: the record is gone, the local log stays.
     await A.page.locator('[data-sync-open]').click();
     await A.page.locator('[data-act="erase"]').click();
