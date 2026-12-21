@@ -285,6 +285,10 @@ Full build/deploy detail in [`docs/BUILD.md`](../../../docs/BUILD.md). Branching
 
 ---
 
+## Copy check - before the pull request
+
+Read CLAUDE.md "Copy: a hard rule" and go through every string of the pack against it: one plain sentence per thing the shooter needs, nothing said twice, no reassurance, no selling. Then run `node scripts/copy-lint.mjs`; it must pass with the pack **not** in its `NOT_YET_TRIMMED` list. A field over its word budget is cut, not excused. Never cut or soften a safety step to fit.
+
 ## Common mistakes
 
 - **Treating the symptom as the root.** "My reloads are slow" → drilling hand speed. The lens (#8) supports the eye-and-index framing.

@@ -260,7 +260,7 @@ registerPack({
         {
           tier: "Coaching reference",
           items: [
-            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coaching article", body: "A Shooting Sports USA article on transitions as the most used skill after the press. The main source for this pack: the eyes leaving at full speed for a very small spot, leaving the target as soon as the shot is gone, the gun overshooting when it brakes too late, pressing early by predicting the arrival, hits on the near edge from looking at the whole target, picturing the sights already on the spot, and the head, eyes, arms, gun progression he credits to Hwansik Kim. Most of the reading blocks come from it.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] },
+            { src: "Rob Epifania - understanding the fundamentals of transitions", grade: "Coaching article", body: "A Shooting Sports USA article on transitions as the most used skill after the press. The main source for this pack: the eyes leaving at full speed for a small spot, leaving the target as soon as the shot is gone, the gun overshooting when it brakes too late, pressing early by predicting the arrival, hits on the near edge from looking at the whole target, picturing the sights already on the spot, and the head, eyes, arms, gun progression he credits to Hwansik Kim. Most of the reading blocks come from it.", links: [{ label: "ssusa.org", url: "https://www.ssusa.org/content/understanding-the-fundamentals-of-transitions" }] },
             { src: "Travis Pike - target transitions A to B",    grade: "Coaching article", body: "An Inside Safariland article passing on Rick Hogg's habit of locking the eyes on a small part of the next target before the gun moves, with a dry-fire setup of two notes on a wall. It also uses the timer and the target to find a weak direction, which grounds the read in Three across.", links: [{ label: "inside.safariland.com", url: "https://inside.safariland.com/blog/target-transitions-a-to-b/" }] }
           ]
         },
@@ -276,6 +276,6 @@ registerPack({
         }
       ]
     },
-    footer: "TORRELD &middot; data-driven training template &middot; drop a new pack file in <code>src/packs/</code> to build a new program &middot; par times are starting values &middot; standalone HTML, works offline."
+    footer: "TORRELD &middot; par times are starting values &middot; works offline."
   }
 });

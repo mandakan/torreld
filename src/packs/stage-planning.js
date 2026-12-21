@@ -149,7 +149,7 @@ registerPack({
           title: "PETTLEP rehearsal",
           why: "Mental rehearsal at real stage pace runs the motor program without rounds. The meta-analytic effect is small-to-moderate but additive - and once the squad moves on from the bay, imagery is the only way to keep putting reps on the integrated plan. Per-position scope keeps the imagery vivid; chain them in real time later.",
           steps: [
-            "Stand as you'd enter the position - gun mounted or holstered as it actually starts, eyes on the entry cue.",
+            "Stand as you'd enter the position - gun mounted or holstered as it starts, eyes on the entry cue.",
             "On the beep, run the position in real time, eyes closed: <em>see</em> the dot land on each target in order, <em>hear</em> the splits, <em>feel</em> the foot move on exit.",
             "End on the exit-cue moment. If you skipped a target, lost the order, or slipped into slow-motion, the rep doesn't count - PETTLEP imagery is real-time, full-sensory, gun-in-hand.",
             "Rotate position and stage across the circuit."
@@ -308,6 +308,6 @@ registerPack({
         }
       ]
     },
-    footer: "TORRELD &middot; data-driven training template &middot; drop a new pack file in <code>src/packs/</code> to build a new protocol &middot; par times are starting values, log your own &middot; standalone HTML, works offline."
+    footer: "TORRELD &middot; par times are starting values &middot; works offline."
   }
 });

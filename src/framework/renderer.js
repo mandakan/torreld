@@ -484,9 +484,8 @@
     document.getElementById("hero").innerHTML =
       '<div class="wrap"><p class="eyebrow">Dry-fire training</p>' +
       '<h1>Pick a<br><span class="dim">program.</span></h1>' +
-      '<p class="lede">Par-time dry-fire packs. New to this, or no diagnosis yet: ' +
-      'begin with Start here, then take one fundamental a week. If you know your ' +
-      'fault, pick the program built around it.</p>' +
+      '<p class="lede">New to this: begin with Start here, then take one ' +
+      'fundamental a week. Know your fault: pick the program built for it.</p>' +
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
       landingWeek() + '</div>';
 
