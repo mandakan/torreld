@@ -1,6 +1,6 @@
 # Fundamentals retake: design
 
-Status: proposed, waiting for the owner's approval. Nothing here is built yet.
+Status: approved by the owner 2026-12-21. Round 1 (WCAG) shipped in #34.
 
 ## Intent
 
