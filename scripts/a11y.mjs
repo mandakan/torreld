@@ -131,6 +131,14 @@ for (const name of engines) {
       if (done.live !== done.line) fail(where, `the result is not spoken (live region says "${done.live}")`);
       // Scanned from the top of the page: where the result sits, a link in
       // the plan can lie half under a fixed bar and read as too small.
+      // The page first goes to the result, a frame or two after the tap.
+      await page.evaluate(() => new Promise((res) => {
+        let last = -1, same = 0;
+        (function tick() {
+          same = scrollY === last ? same + 1 : 0; last = scrollY;
+          if (same >= 10) res(); else requestAnimationFrame(tick);
+        })();
+      }));
       await page.evaluate(() => window.scrollTo(0, 0));
       await axe(page, `${where} done`);
       break;
@@ -377,13 +385,7 @@ for (const name of engines) {
         if ((await sheet()) !== 'false') fail(where, 'Next drill left the sheet over the drill');
         if (!a || a.title === firstTitle) fail(where, 'Next drill did not arm the next drill');
         else if (a.top < -2 || a.top > 80) fail(where, `after Next drill the drill starts ${a.top}px from the top bar`);
-        if (animates && seen.length < 4) {
-          // WebKit's Linux build (CI) places this one scroll at once, though it
-          // animates others; macOS WebKit and Chromium animate it. The drill
-          // ends in the right place everywhere, which is checked above.
-          if (name === 'webkit' && process.platform === 'linux') console.log(`  note: webkit on Linux placed the Next drill scroll at once (${seen.join(', ')})`);
-          else fail(where, `Next drill put the drill in place with a jump (${seen.join(', ')})`);
-        }
+        if (animates && seen.length < 4) fail(where, `Next drill put the drill in place with a jump (${seen.join(', ')})`);
 
         // End session, last in this walk, is checked below.
         // Opening and closing the sheet, by any route, moves nothing.
