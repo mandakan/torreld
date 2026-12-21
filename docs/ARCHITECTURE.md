@@ -176,6 +176,18 @@ The currently armed drill is also marked with `.card.armed` in the renderer's cl
 
 See also: [BUILD.md](BUILD.md) · [DESIGN.md](DESIGN.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [`../CLAUDE.md`](../CLAUDE.md)
 
+## TV: a remote's arrows, and a big timer
+
+`src/framework/tv.js`. On when the browser's user agent says TV (Tizen, webOS, Android TV and the like) or after a visit with `?tv=1`, which is kept in `torreld.tv`; `?tv=0` turns it off, also on a TV. Off everywhere else, so a desktop keeps its scrolling arrow keys.
+
+- **Size.** The page is zoomed as if the screen were 1280 px wide (1.5 on a 1080p set), so the desktop layout is read from across a room.
+- **Arrows.** Focus moves to the nearest control in that direction, a control in line beating a nearer one to the side. With none within about a screen, Up and Down scroll, so the text between controls can be read. A control inside a closed row is skipped.
+- **Zones.** The top bar and the timer dock are fixed over the page, so each is a zone and arrows stay inside one. Up from the top of the page enters the bar, Down from the end of the page enters the dock at Start, and leaving either returns to where the page was left. Arming a drill or running a session puts the focus on Start.
+- **Back.** The remote's Back (Tizen 10009, webOS 461, `GoBack`, `BrowserBack`) stops a running timer, else closes an open dialog, else goes back in history. Escape stops a running timer too.
+- **Big timer.** While a set runs, `.tv-big` covers the screen with the drill's name, the readout and the status. It mirrors `#readout` and `#status` through a MutationObserver and holds no state; it is hidden from assistive tech because the timer's live region already speaks. OK or Back stops.
+
+`scripts/tv-check.mjs` drives all of it with keys only at 1920x1080 in Chromium and WebKit, and walks the focus graph to fail any control arrows cannot reach. It has not been run on a TV.
+
 ## Progress: sessions, the week and the streak
 
 `log.js` keeps one list under `torreld.log.v1`: an entry (`id`, `pack`, `session`, `at`) for every session run to its end with Run and End session. Arming a card by hand, or leaving a session early, adds nothing. The list only grows and each entry has its own id, so two devices' lists can be joined by a union on id if sync is added later.
