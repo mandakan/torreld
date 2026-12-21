@@ -255,9 +255,29 @@
     if(hState().sheet) return;
     try { history.pushState(withSheet(true), "", window.location.href); } catch(e){}
   }
+  var backPending = false, backTimer = 0, afterBack = [];
+  function sheetStepDone(){
+    clearTimeout(backTimer);
+    backPending = false;
+    var run = afterBack; afterBack = [];
+    run.forEach(function(fn){ fn(); });
+  }
+  /* Run fn once the sheet's own history step has landed; at once if none is
+     on its way. */
+  function afterSheet(fn){
+    if(backPending) afterBack.push(fn); else fn();
+  }
   function leaveSheetEntry(){
     if(!hState().sheet) return;
-    try { history.back(); } catch(e){
+    try {
+      history.back();
+      /* The step lands later. Until it has, a scroll started now can be cut
+         short by it: afterSheet() holds such work. The timer is only for a
+         step that never reports back. */
+      backPending = true;
+      clearTimeout(backTimer);
+      backTimer = setTimeout(sheetStepDone, 600);
+    } catch(e){
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e2){}
     }
   }
@@ -356,6 +376,7 @@
      entry says so. Forward into an old sheet entry does not reopen it. */
   /* True when the step opened or closed the sheet. */
   function onPop(st){
+    if(backPending) sheetStepDone();
     if(!isSheet()) return false;
     var want = !!(st && st.sheet);
     if(!want && isOpen()){ setExpanded(false, { fromPop: true }); return true; }
@@ -907,7 +928,7 @@
   }
 
   T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded,
-              onPop: onPop, leave: leave, rep: rep,
+              onPop: onPop, leave: leave, rep: rep, afterSheet: afterSheet,
               /* A set is running: sync does not swap the stores under it. */
               busy: function(){ return state !== "idle" && state !== "done"; } };
 })();

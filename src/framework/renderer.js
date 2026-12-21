@@ -274,12 +274,20 @@
      from view (Run on a session card, Next drill in the sheet). */
   function showCard(card, focus){
     if(!card) return;
-    if(card.scrollIntoView) card.scrollIntoView({ block: "start" });
-    if(!focus) return;
-    var h = card.querySelector("h3");
-    if(!h) return;
-    h.setAttribute("tabindex", "-1");
-    try { h.focus({ preventScroll: true }); } catch(e){ h.focus(); }
+    if(focus){
+      var h = card.querySelector("h3");
+      if(h){
+        h.setAttribute("tabindex", "-1");
+        try { h.focus({ preventScroll: true }); } catch(e){ h.focus(); }
+      }
+    }
+    scrollWhenSettled(card, "start");
+  }
+  /* A sheet that is closing steps back in history, and that step can cut a
+     scroll short: start the scroll once it has landed. */
+  function scrollWhenSettled(el, block){
+    function go(){ if(el.scrollIntoView && document.contains(el)) el.scrollIntoView({ block: block }); }
+    if(T.timer.afterSheet) T.timer.afterSheet(go); else go();
   }
   function armButton(label){
     var found = null;
@@ -335,7 +343,7 @@
     if(T.timer.sessionEnded) T.timer.sessionEnded(el.textContent);
     /* The result is under the plan, far from the last drill: bring it into
        view with the sessions above it, and put the focus on it. */
-    if(el.scrollIntoView) el.scrollIntoView({ block: "center" });
+    scrollWhenSettled(el, "center");
     el.setAttribute("tabindex", "-1");
     try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
   }
