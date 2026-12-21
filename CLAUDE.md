@@ -45,6 +45,20 @@ These guardrails are non-negotiable. If a change requires breaking one, update t
 
 ---
 
+## Copy: a hard rule
+
+Every word a shooter reads: pack text, the landing page, the timer, buttons, messages. Models write most of it, and they over-explain. Borrowed from the Gelopard playbook's copy rule; it overrides any urge to clarify.
+
+- **Say what the reader needs to act.** What to do, what to look at, what counts. One plain sentence for each, no more.
+- **Nothing else.** No reassurance, no thanks, no please, no selling. A sentence that restates the heading, the label or the sentence before it goes.
+- **Say it once.** What one field says, another does not: the evidence body states the finding, and its `map` label already says where the pack uses it.
+- **A button is a verb.**
+- **Reasons have their own fields.** A drill's `why` is one or two sentences. Steps instruct; they do not argue.
+- **Cut, then read it as the shooter.** Delete what the text survives without, then check they still know what to do. Cutting an instruction is as wrong as padding it. **A safety step is never cut or softened.**
+- **Every claim is true and sourced as before.** A copy pass changes wording, never what a source is said to have found.
+
+`node scripts/copy-lint.mjs` runs in CI and before deploy: banned padding words and characters fail in every pack, and each field has a word budget (a ceiling, not a target). Packs written before the rule are listed in the script as not yet trimmed; trim a pack, take it off the list, and never add one. The lint cannot tell whether a sentence is needed, so read the pack against the rule before opening a pull request.
+
 ## Writing style (pack copy and these docs)
 
 Plain ASCII, no LLM slop. Applies to all rendered pack copy and to the docs in this repo.

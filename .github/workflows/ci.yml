@@ -59,6 +59,9 @@ jobs:
       - name: Syntax-check inline JS
         run: node scripts/check-js.mjs
 
+      - name: Copy check
+        run: node scripts/copy-lint.mjs
+
   # WCAG 2.2 AA: axe on the landing and every pack (sheet closed and open) in Chromium
   # and WebKit, plus reflow at 320 px, text spacing, sheet focus and the spoken timer state.
   a11y:

@@ -138,7 +138,7 @@ registerPack({
               {
                 sign: "Rep after rep the hands break off the mark just before the beep - the foot leaves the mark early.",
                 cause: "You're reacting to the expected buzzer, not the buzzer.",
-                fix: "Hold on the mark with the eyes on the first target until the beep actually fires - let the sound start the draw, nothing sooner."
+                fix: "Hold on the mark with the eyes on the first target until the beep fires - let the sound start the draw, nothing sooner."
               },
               {
                 sign: "The firing grip shifts during the overhand rack and gets fixed on the way up, every rep.",
@@ -241,6 +241,6 @@ registerPack({
         }
       ]
     },
-    footer: "TORRELD &middot; data-driven training template &middot; drop a new pack file in <code>src/packs/</code> to build a new protocol &middot; par times are starting values, log your own &middot; standalone HTML, works offline."
+    footer: "TORRELD &middot; par times are starting values &middot; works offline."
   }
 });

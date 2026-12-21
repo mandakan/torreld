@@ -209,7 +209,7 @@ registerPack({
                 ref: "Charlie Delta Academy"
               },
               {
-                sign: "The thumb lands the same place every time, but it's flat, featureless panel - nothing to actually find.",
+                sign: "The thumb lands the same place every time, but it's flat, featureless panel - nothing to find.",
                 cause: "The chosen reference has no tactile edge, so you're pattern-matching a position rather than confirming an anchor.",
                 fix: "Pick a reference you can feel blind - a texture edge, the slide-stop base, a thumb-rest shelf - and cue 'find the edge' every time you build the grip.",
                 ref: "Charlie Delta Academy"
@@ -260,7 +260,7 @@ registerPack({
       intro: "Most shooting advice is practitioner consensus. Where the program leans on motor-learning research, here is the mapping - and the honest limits.",
       items: [
         { map: "Move-and-regrip &middot; random delay", h: "Variable practice transfers better", body: "Varying the rep - random start delay, changing positions - tends to lower practice-day performance but improve retention and transfer to the unpredictable match, versus blocked repetition (the contextual-interference effect)." },
-        { map: "Dry vs live split",                     h: "You train what's present",          body: "Motor skill is largely task- and effector-specific. Dry fire trains the draw, grip, index and presentation that are actually present; recoil and follow-up aren't present without a shot, so they need live fire. Precision pistol is a different task and transfers little." },
+        { map: "Dry vs live split",                     h: "You train what's present",          body: "Motor skill is largely task- and effector-specific. Dry fire trains the draw, grip, index and presentation that are present; recoil and follow-up aren't present without a shot, so they need live fire. Precision pistol is a different task and transfers little." },
         { map: "Eyes-closed index &middot; visualisation", h: "Mental rehearsal counts",         body: "Mental practice produces a small-to-moderate measurable gain in meta-analysis (SMD around 0.4). Rehearsing the index and the plan in your head is real practice, not a warm-up ritual." },
         { map: "Target-focused presentation &middot; vision-first", h: "Vision leads the hand",  body: "In aiming tasks, elite performers show a longer pre-action fixation on the target (the 'quiet eye'), and cueing on the movement <em>effect</em> - target, dot, gun trajectory - produces faster learning and better performance than cueing on body parts (external focus of attention). Lock the eye on the aim point first, then send the gun." },
         { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "Feedback on the result drives motor learning. A par time turns a vague rep into a measured one, and a log turns a hunch about progress into data." },
@@ -302,6 +302,6 @@ registerPack({
         }
       ]
     },
-    footer: "TORRELD &middot; data-driven training template &middot; drop a new pack file in <code>src/packs/</code> to build a new protocol &middot; par times are starting values, log your own &middot; standalone HTML, works offline."
+    footer: "TORRELD &middot; par times are starting values &middot; works offline."
   }
 });

@@ -116,7 +116,7 @@ registerPack({
               {
                 sign: "The hand lands low and has to slide up the grip once the gun is out.",
                 cause: "The hand reaches the gun from below and closes before it is all the way up under the slide.",
-                fix: "Reach for the very top of the grip and let the fingers close only once the hand is as high as it goes. Check that there is no slide-up in ten reps."
+                fix: "Reach for the top of the grip and let the fingers close only once the hand is as high as it goes. Check that there is no slide-up in ten reps."
               }
             ]
           },
@@ -254,6 +254,6 @@ registerPack({
         }
       ]
     },
-    footer: "TORRELD &middot; data-driven training template &middot; drop a new pack file in <code>src/packs/</code> to build a new program &middot; par times are starting values &middot; standalone HTML, works offline."
+    footer: "TORRELD &middot; par times are starting values &middot; works offline."
   }
 });

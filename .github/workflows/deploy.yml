@@ -51,6 +51,9 @@ jobs:
       - name: Syntax-check inline JS
         run: node scripts/check-js.mjs
 
+      - name: Copy check
+        run: node scripts/copy-lint.mjs
+
       - name: Deploy with Wrangler
         uses: cloudflare/wrangler-action@v3
         with:
