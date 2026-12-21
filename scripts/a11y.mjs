@@ -322,6 +322,24 @@ for (const name of engines) {
                    title: c.querySelector('h3').textContent, focus: document.activeElement === c.querySelector('h3'),
                    label: document.getElementById('armedLabel').textContent };
         });
+        // Watch from before the action: start it in the page, act, then read.
+        const during = async (ms, act) => {
+          await pF.evaluate((t) => { window.__seen = new Promise((res) => {
+            const seen = [Math.round(scrollY)], end = performance.now() + t;
+            (function tick() {
+              const y = Math.round(scrollY);
+              if (y !== seen[seen.length - 1]) seen.push(y);
+              if (performance.now() < end) requestAnimationFrame(tick); else res(seen);
+            })();
+          }); }, ms);
+          await act();
+          return pF.evaluate(() => window.__seen);
+        };
+        // Some headless builds place a smooth scroll at once. Ask this one
+        // first; where it does not animate, "it travels" cannot be read.
+        const animates = (await during(900, () => pF.evaluate(() => window.scrollTo({ top: 600, behavior: 'smooth' })))).length >= 4;
+        if (!animates) console.log(`  note: ${name} does not animate a smooth scroll here; travel is not checked`);
+        await pF.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         const still = async (what, act) => {
           const y0 = await pF.evaluate(() => Math.round(scrollY));
           await act();
@@ -333,9 +351,9 @@ for (const name of engines) {
         // drill, the drill is open to read and named in the bar.
         await pF.locator('.day-run').first().scrollIntoViewIfNeeded();
         await pF.waitForTimeout(600);
-        let seen = await Promise.all([watch(1500), pF.locator('.day-run').first().tap()]).then((r) => r[0]);
+        let seen = await during(1800, () => pF.locator('.day-run').first().tap());
         if ((await sheet()) !== 'false') fail(where, 'Run opened the sheet over the drill');
-        if (seen.length < 4) fail(where, `Run put the drill in place with a jump (${seen.join(', ')})`);
+        if (animates && seen.length < 4) fail(where, `Run put the drill in place with a jump (${seen.join(', ')})`);
         let a = await armed();
         if (!a) fail(where, 'Run armed no drill');
         else {
@@ -354,12 +372,12 @@ for (const name of engines) {
         await pF.locator('#go').tap();
 
         // Next drill: the sheet closes and the page travels to the next drill.
-        seen = await Promise.all([watch(1500), pF.locator('#sessNext').tap()]).then((r) => r[0]);
+        seen = await during(1800, () => pF.locator('#sessNext').tap());
         a = await armed();
         if ((await sheet()) !== 'false') fail(where, 'Next drill left the sheet over the drill');
         if (!a || a.title === firstTitle) fail(where, 'Next drill did not arm the next drill');
         else if (a.top < -2 || a.top > 80) fail(where, `after Next drill the drill starts ${a.top}px from the top bar`);
-        if (seen.length < 4) fail(where, `Next drill put the drill in place with a jump (${seen.join(', ')})`);
+        if (animates && seen.length < 4) fail(where, `Next drill put the drill in place with a jump (${seen.join(', ')})`);
 
         // End session, last in this walk, is checked below.
         // Opening and closing the sheet, by any route, moves nothing.

@@ -255,15 +255,9 @@
     if(hState().sheet) return;
     try { history.pushState(withSheet(true), "", window.location.href); } catch(e){}
   }
-  var ownBack = false;     /* the next popstate is this file stepping off the sheet's entry */
   function leaveSheetEntry(){
     if(!hState().sheet) return;
-    try {
-      ownBack = true;
-      history.back();
-      setTimeout(function(){ ownBack = false; }, 1000);     /* never left set if no popstate comes */
-    } catch(e){
-      ownBack = false;
+    try { history.back(); } catch(e){
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e2){}
     }
   }
@@ -360,9 +354,8 @@
 
   /* Called by switcher.js on popstate: the sheet is open exactly when the
      entry says so. Forward into an old sheet entry does not reopen it. */
-  /* True when the step was about the sheet: the page must not move. */
+  /* True when the step opened or closed the sheet. */
   function onPop(st){
-    if(ownBack){ ownBack = false; return true; }
     if(!isSheet()) return false;
     var want = !!(st && st.sheet);
     if(!want && isOpen()){ setExpanded(false, { fromPop: true }); return true; }

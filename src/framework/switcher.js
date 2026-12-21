@@ -193,16 +193,24 @@
       jumpTo(st.y || 0);
       enter(key ? "in" : "back");
       if(T.timer.onPop) T.timer.onPop(st);
+      lastHash = window.location.hash || "";
       return;
     }
-    /* The same view. A step that opens or closes the sheet leaves the page
-       where it is. Any other is a link inside the page: put the reader back
-       where they left from, or at the place the address names. */
-    if(T.timer.onPop && T.timer.onPop(st)) return;
-    if(typeof st.y === "number" && !window.location.hash) jumpTo(st.y);
+    /* The same view. A step that opens or closes the sheet keeps the address
+       and leaves the page where it is. A step between places in the page
+       changes the hash: put the reader back where they left from, or at the
+       place the address now names. */
+    if(T.timer.onPop) T.timer.onPop(st);
+    var hash = window.location.hash || "";
+    if(hash === lastHash) return;
+    lastHash = hash;
+    if(typeof st.y === "number" && !hash) jumpTo(st.y);
     else toHash();
   }
 
+  /* The hash of the entry on screen, to tell a step inside the page from one
+     that only opens or closes the timer sheet. */
+  var lastHash = "";
   function toHash(){
     var id = (window.location.hash || "").slice(1), el = null;
     try { el = id ? document.getElementById(decodeURIComponent(id)) : null; } catch(e){}
@@ -297,6 +305,8 @@
     /* Scroll on Back and Forward is this file's: the browser's own
        restoring moved the page when a step only closed the timer sheet. */
     try { history.scrollRestoration = "manual"; } catch(e){}
+    lastHash = window.location.hash || "";
+    window.addEventListener("hashchange", function(){ lastHash = window.location.hash || ""; });
     /* Each entry keeps its place as the reader scrolls, for a reload and for
        Back (a state written while the page unloads is not kept everywhere). */
     var yTimer = 0;

@@ -36,7 +36,7 @@ There is no in-topbar pack switcher. Pack selection is a **landing view** (`rend
 
 ### Scroll is ours
 
-`history.scrollRestoration` is `manual`. The browser's own restoring moved the page whenever a history step only closed the timer sheet (the entry under the sheet remembered where Run was pressed). Each entry's `y` is saved as the reader scrolls; `onPop` restores it on a change of view and on Back from a link inside the page, goes to the place a hash names on Forward, and leaves the page alone when the step was about the sheet (`timer.onPop` says so, also for the step the timer takes itself when the sheet closes). A reload returns to the saved place. `scripts/a11y.mjs` check 2c watches the scroll position through a whole session and fails any movement nobody asked for, and any asked-for movement that jumps.
+`history.scrollRestoration` is `manual`. The browser's own restoring moved the page whenever a history step only closed the timer sheet (the entry under the sheet remembered where Run was pressed). Each entry's `y` is saved as the reader scrolls; `onPop` restores it on a change of view and on Back from a link inside the page, goes to the place a hash names on Forward, and leaves the page alone when the hash did not change, which is every step that only opens or closes the sheet. A reload returns to the saved place. `scripts/a11y.mjs` check 2c watches the scroll position through a whole session and fails any movement nobody asked for, and any asked-for movement that jumps.
 
 ### Pack page: train first
 
