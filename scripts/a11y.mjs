@@ -92,7 +92,15 @@ for (const name of engines) {
       if (!(await run.count())) continue;
       const where = `${name} ${vp.name} ${id} session`;
       await run.click();
-      await page.waitForTimeout(100);
+      // The page scrolls to the armed card. Scan once it has stopped: a scan
+      // in mid-scroll reads whatever happens to be passing under the bars.
+      await page.evaluate(() => new Promise((res) => {
+        let last = -1, same = 0;
+        (function tick() {
+          same = scrollY === last ? same + 1 : 0; last = scrollY;
+          if (same >= 10) res(); else requestAnimationFrame(tick);
+        })();
+      }));
       await axe(page, where);
       for (let i = 0; i < 6 && !(await page.locator('#sess').isHidden()); i++) {
         await page.locator('#sessNext').focus();
