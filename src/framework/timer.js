@@ -434,6 +434,27 @@
     updateParMeta();
   }
 
+  /* ----- Session strip (driven by the renderer's session runner) -----
+     info: { text, short, next, onNext } or null to clear. */
+  var sessOnNext = null;
+  function setSession(info){
+    var sess = $("sess"), pill = $("barPill");
+    if(!sess) return;
+    if(!info){
+      sessOnNext = null;
+      var hadFocus = sess.contains(document.activeElement);
+      sess.hidden = true;
+      if(pill) pill.textContent = "Drill";
+      if(hadFocus) focusQuiet(goBtn);
+      return;
+    }
+    $("sessText").innerHTML = info.text;
+    $("sessNext").textContent = info.next;
+    sessOnNext = info.onNext;
+    sess.hidden = false;
+    if(pill) pill.textContent = "Drill " + info.short;
+  }
+
   /* ----- Arming a drill (called from renderer) ----- */
   function arm(spec){
     setMode(spec.mode);
@@ -456,6 +477,7 @@
     setExpanded(true);
     hideJudge();
     updateParMeta();
+    if(liveEl) liveEl.textContent = "Armed: " + spec.label;
   }
 
   /* ----- Init ----- */
@@ -518,6 +540,9 @@
     if(judgeTight)   judgeTight.addEventListener("click", onTooTight);
     if(parReset)     parReset.addEventListener("click", onParReset);
     if(progResetAll) progResetAll.addEventListener("click", onResetAll);
+    if($("sessNext")) $("sessNext").addEventListener("click", function(){
+      if(sessOnNext) sessOnNext();
+    });
     fPar.addEventListener("change", onParEdit);
 
     /* Live update of the Ready readout when Par is edited */
@@ -555,5 +580,5 @@
     showReady();
   }
 
-  T.timer = { init: init, arm: arm };
+  T.timer = { init: init, arm: arm, setSession: setSession };
 })();

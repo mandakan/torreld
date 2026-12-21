@@ -18,7 +18,7 @@ All colors are CSS custom properties in `:root`. **Derive new colors from tokens
 
 - **amber** - default / standby / armed state. Calm-alert; the page's accent throughout.
 - **green (`--go`)** - live run countdown. Only used while the timer is in the `running` state.
-- **red (`--hot`)** - par fired, and the honest-limits caveat border. Reserved for the moment of impact.
+- **red (`--hot`)** - par fired, the honest-limits caveat border, and the left edge of the safety routine. Reserved for the moment of impact and for the two things a shooter must not skip.
 - **amber-soft** - rest state in circuit mode.
 
 These four states map 1:1 to readout color classes (`.go`, `.par`, `.rest`, default). Don't dilute the meanings.
@@ -65,7 +65,8 @@ These are non-regression standards. A change that breaks one of these should not
 - **Keyboard access**
   - Real `<button>` elements everywhere - never `<div onclick>`.
   - Visible `:focus-visible` outlines on every interactive element.
-  - `aria-pressed` on toggles (mode switch, pack switcher chips).
+  - `aria-pressed` on toggles (the timer's mode and sound switches).
+  - The section tabs are plain links; the one for the section on screen carries `aria-current`.
   - Skip-link at the top of the page so keyboard users can jump past the header.
   - ESC dismisses the mobile timer sheet.
   - When the sheet is collapsed, the panel gets `inert` so focus and screen readers skip the hidden controls.

@@ -77,6 +77,29 @@ for (const name of engines) {
       }
     }
 
+    // Run a session from the first pack that has one: scan with the session
+    // strip showing, step to the end by keyboard, and check focus survives.
+    for (const id of packs) {
+      await page.goto(`${base}?pack=${id}`);
+      const run = page.locator('.day-run').first();
+      if (!(await run.count())) continue;
+      const where = `${name} ${vp.name} ${id} session`;
+      await run.click();
+      await page.waitForTimeout(100);
+      await axe(page, where);
+      for (let i = 0; i < 6 && !(await page.locator('#sess').isHidden()); i++) {
+        await page.locator('#sessNext').focus();
+        await page.keyboard.press('Enter');
+      }
+      const end = await page.evaluate(() => ({
+        hidden: document.getElementById('sess').hidden,
+        focus: document.activeElement.id || document.activeElement.tagName,
+      }));
+      if (!end.hidden) fail(where, 'the session never ended');
+      if (end.focus === 'BODY') fail(where, 'focus is lost when the session ends');
+      break;
+    }
+
     // Spoken timer state: start a run and read the live region.
     await page.goto(`${base}?pack=${packs[0]}`);
     await page.locator('button[data-label]').first().click();

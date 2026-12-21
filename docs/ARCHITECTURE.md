@@ -15,13 +15,22 @@ How TORRELD assembles, boots, and renders. Read [`../CLAUDE.md`](../CLAUDE.md) f
 
 The timer **console markup is static HTML** in the shell (`#console`), not rendered from pack data - it's shared UI, not content. On the landing view it is hidden via `body.is-landing`.
 
-Page section order (pack view): top bar (brand-home → section nav) → hero → diagnosis → program → drills → evidence → references → footer → colophon (source + support links) → fixed timer console. On the landing view, `#hero` is a masthead and `#app` is the pack-card grid; the section nav and console are empty/hidden.
+Page section order (pack view): top bar (brand-home and the section tabs) → hero → program → drills → diagnosis → evidence → references → footer → colophon (source + support links) → fixed timer console. On the landing view, `#hero` is a masthead and `#app` is the pack-card grid; the section nav and console are empty/hidden.
 
 ### Landing picker and pack navigation
 
-There is no in-topbar pack switcher. Pack selection is a **landing view** (`renderer.renderLanding`): a masthead plus one card per registered pack. Cards are grouped by `kind` in fixed order - Protocols, Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing, and a missing or unknown `kind` falls back to protocol. Every card is an `<a href="?pack=<id>">` that `switcher.js` intercepts for in-page navigation while leaving modified-clicks (open-in-new-tab) to the browser. Inside a pack the **brandmark is the return control** - an `<a class="brand-home">` with a back-chevron and `aria-label="All programs"`; clicking it calls `showLanding()`, which strips `?pack` from the URL and renders the picker.
+There is no in-topbar pack switcher. Pack selection is a **landing view** (`renderer.renderLanding`): a masthead plus one card per registered pack. Cards are grouped by `kind` in fixed order - Fundamentals, Fault programs (`protocol`), Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing. Within a group, packs sort by their optional `order` (lower first), then by registration order. The landing also shows the shared dry-fire safety routine below the groups.
 
 `switcher.js` mirrors the last-entered pack to feature-detected `localStorage` under `torreld.lastPack.v1`, via the shared `TORRELD.storage()` probe that `progress.js` exposes (one storage-detection path for both features). When storage is blocked (the no-storage preview sandbox) the mirror is skipped and every bare visit shows the landing - a clean degradation. Deep links, bookmarks, and the per-pack share stubs all use `?pack=<id>`, which always enters the pack directly.
+
+### Pack page: train first
+
+The pack view leads with what you do and ends with why:
+
+- **Section tabs.** `renderer.js` owns four tabs (Plan, Drills, Why, Sources) shown in the top bar at every width. Evidence sits under Why. An `IntersectionObserver` marks the tab of the section on screen with `aria-current`.
+- **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" and a Next drill button in the console (and "Drill 1/2" in the compact bar). Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
+- **Drill cards open short.** Steps sit in a collapsed "How to run it" block, like "Reading the result". Arming a card opens its steps. `beforeprint` opens every block.
+- **Safety routine.** `renderSafety()` is framework copy, shown above the drill cards in every pack (unless the pack sets `noGun: true`) and on the landing.
 
 ---
 
@@ -62,7 +71,9 @@ Top-level pack fields registered with `registerPack()`:
 ```
 id:            string   // stable; used in ?pack=<id> URLs and as the stem for OG/stub paths
 name:          string   // short label shown on the landing card and brand-home wordmark
-kind?:         string   // "protocol" | "overlay" | "supplement"; landing group (default protocol)
+kind?:         string   // "fundamental" | "protocol" | "overlay" | "supplement"; landing group (default protocol)
+order?:        number   // sort position within its landing group, lower first (default 50)
+noGun?:        boolean  // true for a pack trained without a gun; hides the safety routine
 symptom?:      string   // one "run this if" sentence on the landing card; the user's fault, not the pack
 documentTitle: string   // applied to <title> when this pack is active
 share?:        {        // used at build time (OG/stubs) and at runtime (landing cards)
@@ -77,7 +88,7 @@ The `data` object:
 
 ```
 brand:       { pre, post }                       // "TORR" + "ELD" in the masthead
-nav:         [ { id, label } ]                   // anchors; id must match a section id
+nav?:        [ { id, label } ]                   // ignored; the framework owns the section tabs (renderer NAV)
 hero:        { eyebrow, title:[line1,line2], lede, readout:{num,label} }
 diagnosis:   { lane, title, intro,
                chain:[ { root?, tag, title, body } ],   // rendered with arrows between nodes

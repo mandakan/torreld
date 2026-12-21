@@ -29,10 +29,57 @@
         '<span class="brand-word"><b>' + P.brand.pre + '</b>' + P.brand.post + '</span>' +
       '</a>';
 
-    var navHTML = P.nav.map(function(n){
+    var navHTML = NAV.map(function(n){
       return '<a href="#' + n.id + '">' + n.label + '</a>';
     }).join("");
     document.getElementById("topnav").innerHTML = navHTML;
+  }
+
+  /* Section tabs. The framework owns them (a pack's own `nav` is ignored) so
+     every pack reads the same way on a phone: the plan and the drills first,
+     the reasoning and the sources after. */
+  var NAV = [
+    { id: "program",    label: "Plan" },
+    { id: "drills",     label: "Drills" },
+    { id: "diagnosis",  label: "Why" },
+    { id: "references", label: "Sources" }
+  ];
+  /* Which tab a section belongs to (evidence sits under Why). */
+  var TAB_OF = { program: "program", drills: "drills", diagnosis: "diagnosis",
+                 evidence: "diagnosis", references: "references" };
+  var navObserver = null;
+  function watchSections(){
+    if(navObserver){ navObserver.disconnect(); navObserver = null; }
+    if(!("IntersectionObserver" in window)) return;
+    var links = document.querySelectorAll("#topnav a");
+    function mark(tab){
+      Array.prototype.forEach.call(links, function(a){
+        if(a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) mark(TAB_OF[e.target.id]);
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Object.keys(TAB_OF).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) navObserver.observe(el);
+    });
+  }
+
+  /* The dry-fire safety routine. Framework copy, the same in every pack that
+     uses a gun, so it is never one pack author's job to remember it. */
+  function renderSafety(){
+    return '<div class="safety" role="group" aria-labelledby="safety-h">' +
+      '<h3 id="safety-h">Before every session</h3>' +
+      '<ol>' +
+        '<li>Unload the gun. Look into the chamber and feel it with a finger.</li>' +
+        '<li>Take all live ammunition out of the room. Use empty magazines or dummy rounds.</li>' +
+        '<li>Pick one direction that would stop a bullet. Aim nowhere else.</li>' +
+        '<li>When you stop, say "session over" and put the gun away before you touch live ammunition.</li>' +
+      '</ol></div>';
   }
 
   function renderHero(P){
@@ -62,13 +109,27 @@
       '</div></section>';
   }
 
-  function renderProgram(pr){
-    var days = pr.sessions.map(function(s){
-      var items = s.items.map(function(it){ return '<li>' + it + '</li>'; }).join("");
-      return '<div class="day' + (s.primary ? " primary" : "") + '">' +
+  /* Session items name drills by title. Where a title matches a drill card
+     the item links to it and the session can be run: Run queues the
+     session's drills on the timer (see runSession). */
+  function renderProgram(pr, dr){
+    var labelOf = {};
+    dr.items.forEach(function(c){ labelOf[c.title] = c.label; });
+    var days = pr.sessions.map(function(s, i){
+      var runnable = 0;
+      var items = s.items.map(function(it){
+        if(!labelOf[it]) return '<li>' + it + '</li>';
+        runnable++;
+        return '<li><a href="#drill-' + slug(labelOf[it]) + '">' + it + '</a></li>';
+      }).join("");
+      var run = runnable
+        ? '<button type="button" class="day-run" data-session="' + i + '"' +
+          ' aria-label="Run ' + s.n + ': ' + s.focus + '">Run</button>'
+        : "";
+      return '<div class="day' + (s.primary ? " primary" : "") + '" data-session="' + i + '">' +
         '<div class="n">' + s.n + '</div>' +
         '<div class="focus">' + s.focus + '</div>' +
-        '<ul>' + items + '</ul></div>';
+        '<ul>' + items + '</ul>' + run + '</div>';
     }).join("");
     return '<section id="program">' + head(pr.lane, pr.title) +
       '<div class="week">' + days + '</div>' +
@@ -108,7 +169,7 @@
       '<div class="read-body">' + rows + '</div></details>';
   }
 
-  function renderDrills(dr){
+  function renderDrills(dr, noGun){
     var cards = dr.items.map(function(c){
       var chips = c.chips.map(function(ch){
         return '<span class="chip' + (ch.cls ? " " + ch.cls : "") + '">' + ch.label + '</span>';
@@ -138,13 +199,15 @@
         '<div class="card-top">' + chips + '</div>' +
         '<h3>' + c.title + '</h3>' +
         '<p class="why">' + c.why + '</p>' +
-        '<ol>' + steps + '</ol>' +
+        '<details class="read how"><summary>How to run it</summary>' +
+          '<div class="read-body"><ol>' + steps + '</ol></div></details>' +
         renderRead(c.read) +
         '<div class="spec">' + spec + '</div>' +
         '<div class="arm">' + btn + '</div></div>';
     }).join("");
     return '<section id="drills">' + head(dr.lane, dr.title) +
       '<p class="intro">' + dr.intro + '</p>' +
+      (noGun ? "" : renderSafety()) +
       '<div class="drills">' + cards + '</div></section>';
   }
 
@@ -177,35 +240,109 @@
       tiers + '<p class="footer">' + footer + '</p></section>';
   }
 
-  function wireDrills(){
-    var cards = document.querySelectorAll(".card");
+  /* Arm the timer from a drill card's button. The armed card is marked and
+     its steps open, so the drill the timer is set up for is readable at a
+     glance when the sheet closes. */
+  function armCard(b){
+    var card = b.closest(".card");
+    Array.prototype.forEach.call(document.querySelectorAll(".card"), function(c){
+      c.classList.remove("armed");
+    });
+    if(card){
+      card.classList.add("armed");
+      var how = card.querySelector("details.how");
+      if(how) how.open = true;
+    }
+    var d = b.dataset;
+    T.timer.arm({
+      mode: d.mode,
+      par: d.par,
+      dmin: d.dmin,
+      dmax: d.dmax,
+      reps: d.reps,
+      rest: d.rest,
+      floor: d.floor,
+      label: d.label
+    });
+    return card;
+  }
+  function armButton(label){
+    var found = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".arm button"), function(b){
+      if(!found && b.dataset.label === label) found = b;
+    });
+    return found;
+  }
+
+  /* ----- Running a session -----
+     Run on a session card queues that session's drills. The timer shows
+     which drill of how many, and its Next button arms the following one.
+     Arming any card by hand ends the session. */
+  var session = null;   /* { index, name, labels, at } */
+  function paintSession(){
+    Array.prototype.forEach.call(document.querySelectorAll(".day"), function(d){
+      var on = !!session && d.getAttribute("data-session") === String(session.index);
+      d.classList.toggle("running", on);
+    });
+    if(!session){ T.timer.setSession(null); return; }
+    var last = session.at === session.labels.length - 1;
+    T.timer.setSession({
+      text: session.name + " &middot; drill " + (session.at + 1) + " of " + session.labels.length,
+      short: (session.at + 1) + "/" + session.labels.length,
+      next: last ? "End session" : "Next drill",
+      onNext: function(){
+        if(last){ endSession(); return; }
+        session.at++;
+        armSessionDrill();
+      }
+    });
+  }
+  function armSessionDrill(){
+    var b = armButton(session.labels[session.at]);
+    if(!b){ endSession(); return; }
+    var card = armCard(b);
+    if(card && card.scrollIntoView) card.scrollIntoView({ block: "start" });
+    paintSession();
+  }
+  function endSession(){
+    session = null;
+    paintSession();
+  }
+  function runSession(index, pr, dr){
+    var labelOf = {};
+    dr.items.forEach(function(c){ labelOf[c.title] = c.label; });
+    var s = pr.sessions[index];
+    var labels = s.items.map(function(it){ return labelOf[it]; })
+                        .filter(function(l){ return !!l; });
+    if(!labels.length) return;
+    session = { index: index, name: s.n, labels: labels, at: 0 };
+    armSessionDrill();
+  }
+
+  function wireDrills(P){
     Array.prototype.forEach.call(
       document.querySelectorAll(".arm button"),
       function(b){
-        var card = b.closest(".card");
         b.addEventListener("click", function(){
-          /* Mark the armed card so users can see which drill the timer is
-             set up for when scrolling through the program. */
-          Array.prototype.forEach.call(cards, function(c){
-            c.classList.remove("armed");
-          });
-          if(card) card.classList.add("armed");
-
-          var d = b.dataset;
-          T.timer.arm({
-            mode: d.mode,
-            par: d.par,
-            dmin: d.dmin,
-            dmax: d.dmax,
-            reps: d.reps,
-            rest: d.rest,
-            floor: d.floor,
-            label: d.label
-          });
+          if(session) endSession();
+          armCard(b);
+        });
+      }
+    );
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".day-run"),
+      function(b){
+        b.addEventListener("click", function(){
+          runSession(parseInt(b.getAttribute("data-session"), 10), P.program, P.drills);
         });
       }
     );
   }
+
+  /* Printing shows the whole program: open every collapsed block first. */
+  window.addEventListener("beforeprint", function(){
+    Array.prototype.forEach.call(document.querySelectorAll("details"), function(d){ d.open = true; });
+  });
 
   function nowKey(packId, label){ return packId + "::" + label; }
   function r2(x){ return Math.round(x * 100) / 100; }
@@ -248,10 +385,17 @@
      and supports open-in-new-tab; switcher.js intercepts the click for
      in-page navigation. Content is author-trusted, same as render(). */
   var KIND_GROUPS = [
-    { kind: "protocol",   head: "Protocols",   hint: "standalone programs - pick one and run it" },
-    { kind: "overlay",    head: "Overlays",    hint: "short blocks that ride on your base program" },
-    { kind: "supplement", head: "Supplements", hint: "no gun needed - runs alongside a protocol" }
+    { kind: "fundamental", label: "Fundamental",   head: "Fundamentals",   hint: "the base skills - start here" },
+    { kind: "protocol",    label: "Fault program", head: "Fault programs", hint: "built around one diagnosed fault" },
+    { kind: "overlay",     label: "Overlay",       head: "Overlays",       hint: "short blocks that ride on your base program" },
+    { kind: "supplement",  label: "Supplement",    head: "Supplements",    hint: "no gun needed - runs alongside a program" }
   ];
+
+  /* Within a group: by the pack's optional `order` (lower first), then by
+     registration order. Array.prototype.sort is stable. */
+  function byOrder(a, b){
+    return (a.order != null ? a.order : 50) - (b.order != null ? b.order : 50);
+  }
 
   function packKind(p){
     var known = KIND_GROUPS.some(function(g){ return g.kind === p.kind; });
@@ -270,18 +414,18 @@
     document.getElementById("hero").innerHTML =
       '<div class="wrap"><p class="eyebrow">Dry-fire training</p>' +
       '<h1>Pick a<br><span class="dim">program.</span></h1>' +
-      '<p class="lede">Par-time-driven dry-fire packs. Pick the protocol that matches ' +
-      'your fault and run it; overlays and supplements ride alongside. Each pack is a ' +
-      'full case - diagnosis, plan, drills, evidence.</p>' +
+      '<p class="lede">Par-time dry-fire packs. New to this, or no diagnosis yet: ' +
+      'begin with Start here, then take one fundamental a week. If you know your ' +
+      'fault, pick the program built around it.</p>' +
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div></div>';
 
     var groups = KIND_GROUPS.map(function(g){
-      var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; });
+      var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; }).sort(byOrder);
       if(!packs.length) return "";
       var cards = packs.map(function(p){
         var s = p.share || {};
         return '<a class="pcard" href="?pack=' + p.id + '" data-pack="' + p.id + '">' +
-          '<span class="pcard-eyebrow">' + g.kind + '</span>' +
+          '<span class="pcard-eyebrow">' + g.label + '</span>' +
           '<span class="pcard-name">' + p.name +
             '<span class="pcard-arrow" aria-hidden="true">&rarr;</span></span>' +
           (s.tagline ? '<span class="pcard-tagline">' + s.tagline + '</span>' : "") +
@@ -296,7 +440,9 @@
     }).join("");
 
     document.getElementById("app").innerHTML =
-      '<section class="landing">' + groups + '</section>';
+      '<section class="landing">' + groups + renderSafety() + '</section>';
+    if(navObserver){ navObserver.disconnect(); navObserver = null; }
+    session = null;
   }
 
   function render(packId){
@@ -314,14 +460,19 @@
     renderHero(P);
 
     var app = document.getElementById("app");
+    /* Train first, read second: the plan and the drills lead, the case for
+       them follows. */
     app.innerHTML =
+      renderProgram(P.program, P.drills) +
+      renderDrills(P.drills, !!pack.noGun) +
       renderDiagnosis(P.diagnosis) +
-      renderProgram(P.program) +
-      renderDrills(P.drills) +
       renderEvidence(P.evidence) +
       renderReferences(P.references, P.footer);
 
-    wireDrills();
+    session = null;
+    if(T.timer.setSession) T.timer.setSession(null);
+    wireDrills(P);
+    watchSections();
     refreshAllCardNow();
   }
 
