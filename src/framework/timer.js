@@ -455,6 +455,13 @@
     if(pill) pill.textContent = "Drill " + info.short;
   }
 
+  /* A session has ended: on a phone the sheet closes so the plan and its
+     marks are in view again, and the result is spoken. */
+  function sessionEnded(text){
+    if(isSheet()) setExpanded(false);
+    if(liveEl) liveEl.textContent = text;
+  }
+
   /* ----- Arming a drill (called from renderer) ----- */
   function arm(spec){
     setMode(spec.mode);
@@ -580,5 +587,5 @@
     showReady();
   }
 
-  T.timer = { init: init, arm: arm, setSession: setSession };
+  T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded };
 })();

@@ -1339,3 +1339,30 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 
 .now{ margin-left:6px; color:var(--go); font:600 11px var(--mono); }
 .now[hidden]{ display:none; }
+
+/* ===== Progress: sessions run, this week, week streak ===== */
+.day.done{border-color:var(--go)}
+.day .day-state{color:var(--go)}
+.weekprog{
+  margin-top:18px;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--text);
+  line-height:1.7;
+}
+.weekprog[hidden]{display:none}
+.weekprog a{color:var(--amber)}
+.weekprog b{color:var(--go);font-weight:600}
+.hero-week{
+  margin-top:14px;
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.hero-week b{color:var(--go);font-weight:600}
+.pcard-prog{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--go);
+}

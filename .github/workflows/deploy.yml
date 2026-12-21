@@ -39,6 +39,9 @@ jobs:
       - name: Run build tests
         run: python3 -m unittest discover -s tests -t .
 
+      - name: Framework tests
+        run: node --test tests/log.test.mjs
+
       - name: Build dist/index.html
         run: make build
 

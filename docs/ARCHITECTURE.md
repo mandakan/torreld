@@ -10,7 +10,7 @@ How TORRELD assembles, boots, and renders. Read [`../CLAUDE.md`](../CLAUDE.md) f
 
 1. **Pack registry bootstrap** - `window.TORRELD = { packs: [], activeId: null }` and the `registerPack(p)` helper.
 2. **Packs** (`src/packs/*.js`) - each file calls `registerPack({ id, name, documentTitle, kind?, symptom?, share?, data })`. The `share` block holds `{ title, tagline, description }`. The build uses it to generate per-pack OG images and share stubs; at runtime the landing picker reads `share.tagline` and `share.description` for each pack card. `data` is the PROGRAM object (see "Data model" below). `kind` ("protocol" | "overlay" | "supplement", default protocol) groups the pack on the landing picker; `symptom` is the one-sentence "run this if" line on its landing card.
-3. **Framework** (`src/framework/progress.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.setActivePack`, `TORRELD.showLanding`, and `TORRELD.boot`.
+3. **Framework** (`src/framework/progress.js`, `log.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.log`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.setActivePack`, `TORRELD.showLanding`, and `TORRELD.boot`.
 4. **Boot** - `TORRELD.boot()` picks the initial view three ways: a valid `?pack=<id>` in the URL enters that pack; otherwise a remembered pack (`torreld.lastPack.v1`, read through `TORRELD.storage()`) resumes it; otherwise the **landing picker** renders. It then wires the timer.
 
 The timer **console markup is static HTML** in the shell (`#console`), not rendered from pack data - it's shared UI, not content. On the landing view it is hidden via `body.is-landing`.
@@ -43,7 +43,7 @@ The pack view leads with what you do and ends with why:
 | `<!-- INJECT:HEAD -->`      | favicon `data:` URI + site-wide meta and OG tags |
 | `<!-- INJECT:STYLES -->`    | `src/framework/styles.css` |
 | `<!-- INJECT:PACKS -->`     | concatenation of every `src/packs/*.js`, sorted by filename |
-| `<!-- INJECT:FRAMEWORK -->` | `progress.js + timer.js + renderer.js + switcher.js` (in that order) |
+| `<!-- INJECT:FRAMEWORK -->` | `progress.js + log.js + timer.js + renderer.js + switcher.js` (in that order) |
 
 The output (`dist/index.html`) is byte-self-contained. Same sources → same artifact.
 
@@ -161,3 +161,9 @@ The currently armed drill is also marked with `.card.armed` in the renderer's cl
 ---
 
 See also: [BUILD.md](BUILD.md) · [DESIGN.md](DESIGN.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [`../CLAUDE.md`](../CLAUDE.md)
+
+## Progress: sessions, the week and the streak
+
+`log.js` keeps one list under `torreld.log.v1`: an entry (`id`, `pack`, `session`, `at`) for every session run to its end with Run and End session. Arming a card by hand, or leaving a session early, adds nothing. The list only grows and each entry has its own id, so two devices' lists can be joined by a union on id if sync is added later.
+
+Everything shown is derived from the list: sessions done per pack (distinct sessions), this week's count (Monday to Sunday, local time), and the streak (weeks in a row with three or more sessions; a week still under way does not break it). A session counts when it was run, not by how many reps were clean: the page cannot see the sights. "Reset progression" in the timer resets par times only and leaves the log alone. With storage blocked the log lives in memory and is gone on reload.
