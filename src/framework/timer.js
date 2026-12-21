@@ -11,7 +11,8 @@
  * Mobile UX: the console is a compact bar by default. The grip (the sheet's
  * header), the compact bar's label area, the scrim, and the ESC key all
  * toggle the expanded sheet, and the grip and the bar can be dragged. Arming
- * a drill auto-expands the sheet. On a phone each opening of the sheet is a
+ * a drill leaves the sheet closed, so the drill can be read; Start in the bar
+ * opens it. On a phone each opening of the sheet is a
  * history entry, so the system Back closes it (see the history notes in
  * switcher.js).
  *
@@ -254,9 +255,29 @@
     if(hState().sheet) return;
     try { history.pushState(withSheet(true), "", window.location.href); } catch(e){}
   }
+  var backPending = false, backTimer = 0, afterBack = [];
+  function sheetStepDone(){
+    clearTimeout(backTimer);
+    backPending = false;
+    var run = afterBack; afterBack = [];
+    run.forEach(function(fn){ fn(); });
+  }
+  /* Run fn once the sheet's own history step has landed; at once if none is
+     on its way. */
+  function afterSheet(fn){
+    if(backPending) afterBack.push(fn); else fn();
+  }
   function leaveSheetEntry(){
     if(!hState().sheet) return;
-    try { history.back(); } catch(e){
+    try {
+      history.back();
+      /* The step lands later. Until it has, a scroll started now can be cut
+         short by it: afterSheet() holds such work. The timer is only for a
+         step that never reports back. */
+      backPending = true;
+      clearTimeout(backTimer);
+      backTimer = setTimeout(sheetStepDone, 600);
+    } catch(e){
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e2){}
     }
   }
@@ -353,13 +374,17 @@
 
   /* Called by switcher.js on popstate: the sheet is open exactly when the
      entry says so. Forward into an old sheet entry does not reopen it. */
+  /* True when the step opened or closed the sheet. */
   function onPop(st){
-    if(!isSheet()) return;
+    if(backPending) sheetStepDone();
+    if(!isSheet()) return false;
     var want = !!(st && st.sheet);
-    if(!want && isOpen()) setExpanded(false, { fromPop: true });
-    else if(want && !isOpen()){
+    if(!want && isOpen()){ setExpanded(false, { fromPop: true }); return true; }
+    if(want && !isOpen()){
       try { history.replaceState(withSheet(false), "", window.location.href); } catch(e){}
+      return true;
     }
+    return false;
   }
 
   /* Leaving the pack: the timer stops, the session ends, the sheet closes
@@ -739,7 +764,12 @@
     consoleEl.classList.remove("flash");
     void consoleEl.offsetWidth;
     consoleEl.classList.add("flash");
-    setExpanded(true);
+    /* On a phone the armed drill shows in the bar and the page stays in
+       view, so the drill can be read; the sheet opens when the set starts.
+       Armed from inside the sheet (Next drill), the sheet closes for the
+       same reason. The desktop dock covers nothing and opens. */
+    if(isSheet()){ if(isOpen()) setExpanded(false, { silent: true }); }
+    else setExpanded(true);
     hideJudge();
     updateParMeta();
     if(liveEl) liveEl.textContent = "Armed: " + spec.label;
@@ -803,7 +833,11 @@
     if(goMini){
       goMini.addEventListener("click", function(e){
         e.stopPropagation();        /* prevent bubbling to bar-info toggle */
+        var starting = (state === "idle" || state === "done");
         startOrStop();
+        /* Started from the bar: the sheet opens, so the readout can be seen
+           from where the shooter stands and the result prompt has a place. */
+        if(starting && isSheet() && !isOpen()) setExpanded(true);
       });
     }
     if(judgeMade)    judgeMade.addEventListener("click", onMadeIt);
@@ -894,7 +928,7 @@
   }
 
   T.timer = { init: init, arm: arm, setSession: setSession, sessionEnded: sessionEnded,
-              onPop: onPop, leave: leave, rep: rep,
+              onPop: onPop, leave: leave, rep: rep, afterSheet: afterSheet,
               /* A set is running: sync does not swap the stores under it. */
               busy: function(){ return state !== "idle" && state !== "done"; } };
 })();

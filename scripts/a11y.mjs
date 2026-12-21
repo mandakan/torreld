@@ -28,6 +28,8 @@ const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 800 },
 ];
 const findings = [];
+let packIds = [];
+const page0Packs = async () => packIds;
 const fail = (where, what) => { findings.push(`${where}: ${what}`); };
 
 async function axe(page, where) {
@@ -48,6 +50,7 @@ for (const name of engines) {
     page.on('pageerror', (e) => fail(`${name} ${vp.name}`, `page error: ${e.message}`));
     await page.goto(base);
     const packs = await page.evaluate(() => window.TORRELD.packs.map((p) => p.id));
+    packIds = packs;
     await axe(page, `${name} ${vp.name} landing`);
 
     for (const id of packs) {
@@ -102,7 +105,12 @@ for (const name of engines) {
         })();
       }));
       await axe(page, where);
-      for (let i = 0; i < 6 && !(await page.locator('#sess').isHidden()); i++) {
+      const ended = () => page.evaluate(() => document.getElementById('sess').hidden);
+      for (let i = 0; i < 6 && !(await ended()); i++) {
+        // On a phone Next drill is in the sheet, which arming leaves closed.
+        if (vp.name === 'phone' && (await page.locator('#consoleBarInfo').getAttribute('aria-expanded')) !== 'true') {
+          await page.locator('#consoleBarInfo').click();
+        }
         await page.locator('#sessNext').focus();
         await page.keyboard.press('Enter');
       }
@@ -121,6 +129,17 @@ for (const name of engines) {
       if (!/done/.test(done.mark)) fail(where, 'the finished session is not marked done');
       if (!/1 of \d+ sessions done/.test(done.line)) fail(where, `progress line reads "${done.line}"`);
       if (done.live !== done.line) fail(where, `the result is not spoken (live region says "${done.live}")`);
+      // Scanned from the top of the page: where the result sits, a link in
+      // the plan can lie half under a fixed bar and read as too small.
+      // The page first goes to the result, a frame or two after the tap.
+      await page.evaluate(() => new Promise((res) => {
+        let last = -1, same = 0;
+        (function tick() {
+          same = scrollY === last ? same + 1 : 0; last = scrollY;
+          if (same >= 10) res(); else requestAnimationFrame(tick);
+        })();
+      }));
+      await page.evaluate(() => window.scrollTo(0, 0));
       await axe(page, `${where} done`);
       break;
     }
@@ -166,6 +185,8 @@ for (const name of engines) {
     }
     await page.goto(packUrl);
     await page.locator('button[data-label]').first().click();
+    if ((await open()) !== 'false') fail(where, 'arming a drill on a phone opened the sheet over it');
+    await page.locator('#consoleBarInfo').click();
     await fits('drill armed', ['readout', 'status', 'go']);
     await page.locator('#setToggle').click();
     await fits('Edit timer open', ['go']);
@@ -173,6 +194,7 @@ for (const name of engines) {
     await page.goto(packUrl);
     if (await page.locator('.day-run').count()) {
       await page.locator('.day-run').first().click();
+      await page.locator('#consoleBarInfo').click();
       await fits('session running', ['readout', 'status', 'go', 'sessNext']);
     }
 
@@ -201,16 +223,19 @@ for (const name of engines) {
     const arm = page.locator('button[data-label]').first();
     await arm.focus();
     await page.keyboard.press('Enter');
-    if ((await open()) !== 'true') fail(where, 'arming a drill did not open the sheet');
+    if ((await page.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-label'))) === null) fail(where, 'arming a drill by keyboard moved the focus off its button');
+    await page.locator('#consoleBarInfo').focus();
+    await page.keyboard.press('Enter');
+    if ((await open()) !== 'true') fail(where, 'the bar did not open the sheet');
     await page.goBack();
     await page.waitForTimeout(100);
     st = await page.evaluate(() => ({
       open: document.getElementById('console').getAttribute('aria-expanded'),
       pack: window.TORRELD.activeId,
-      focus: document.activeElement && document.activeElement.getAttribute('data-label'),
+      focus: document.activeElement && document.activeElement.id,
     }));
     if (st.open !== 'false' || !st.pack) fail(where, `Back with the sheet open did not just close it (${JSON.stringify(st)})`);
-    if (!st.focus) fail(where, 'Back closing the sheet did not return focus to the Arm button');
+    if (st.focus !== 'consoleBarInfo') fail(where, `Back closing the sheet did not return focus to the bar that opened it (${st.focus})`);
     // Leaving a pack stops a running timer: by Up, and by Back.
     for (const how of ['up', 'back']) {
       if (how === 'back') { await page.goForward(); if (!(await page.evaluate(() => window.TORRELD.activeId))) await card.evaluate((el) => el.click()); }
@@ -247,6 +272,8 @@ for (const name of engines) {
     const pT = await ctxT.newPage();
     await pT.goto(packUrl);
     await pT.locator('button[data-label]').first().click();
+    await pT.waitForTimeout(900);
+    await pT.locator('#consoleBarInfo').tap();
     await pT.waitForTimeout(400);
     const under = await pT.evaluate(() => {
       const d = document.querySelector('details.read:not([open])');
@@ -270,6 +297,165 @@ for (const name of engines) {
     await pT.evaluate(() => document.querySelector('[data-under] summary').click());
     if (!(await pT.evaluate(() => document.querySelector('[data-under]').open))) fail(where, 'the row under the sheet does not open after the sheet has closed');
     await ctxT.close();
+
+    // 2c. The page moves only when the shooter asked it to, and then it
+    //     travels: with motion on, on a touch phone.
+    {
+      const ctxF = await browser.newContext({ viewport: { width: 360, height: 740 }, hasTouch: true });
+      const pF = await ctxF.newPage();
+      pF.on('pageerror', (e) => fail(where, `page error: ${e.message}`));
+      const flowPack = await (async () => {
+        for (const id of await page0Packs()) {
+          await pF.goto(`${base}?pack=${id}`);
+          if (await pF.locator('.day-run').count()) return id;
+        }
+        return null;
+      })();
+      if (flowPack) {
+        // Every scroll position seen over `ms`, repeats dropped.
+        const watch = (ms) => pF.evaluate((t) => new Promise((res) => {
+          const seen = [Math.round(scrollY)], end = performance.now() + t;
+          (function tick() {
+            const y = Math.round(scrollY);
+            if (y !== seen[seen.length - 1]) seen.push(y);
+            if (performance.now() < end) requestAnimationFrame(tick); else res(seen);
+          })();
+        }), ms);
+        const sheet = () => pF.evaluate(() => document.getElementById('console').getAttribute('aria-expanded'));
+        const armed = () => pF.evaluate(() => {
+          const c = document.querySelector('.card.armed');
+          if (!c) return null;
+          const bar = document.querySelector('.topbar').getBoundingClientRect().bottom;
+          return { top: Math.round(c.getBoundingClientRect().top - bar), how: !!(c.querySelector('details.how') || {}).open,
+                   title: c.querySelector('h3').textContent, focus: document.activeElement === c.querySelector('h3'),
+                   label: document.getElementById('armedLabel').textContent };
+        });
+        // Watch from before the action: start it in the page, act, then read.
+        const during = async (ms, act) => {
+          await pF.evaluate((t) => { window.__seen = new Promise((res) => {
+            const seen = [Math.round(scrollY)], end = performance.now() + t;
+            (function tick() {
+              const y = Math.round(scrollY);
+              if (y !== seen[seen.length - 1]) seen.push(y);
+              if (performance.now() < end) requestAnimationFrame(tick); else res(seen);
+            })();
+          }); }, ms);
+          await act();
+          return pF.evaluate(() => window.__seen);
+        };
+        // Some headless builds place a smooth scroll at once. Ask this one
+        // first; where it does not animate, "it travels" cannot be read.
+        const animates = (await during(900, () => pF.evaluate(() => window.scrollTo({ top: 600, behavior: 'smooth' })))).length >= 4;
+        if (!animates) console.log(`  note: ${name} does not animate a smooth scroll here; travel is not checked`);
+        await pF.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        const still = async (what, act) => {
+          const y0 = await pF.evaluate(() => Math.round(scrollY));
+          await act();
+          const seen = await watch(900);
+          if (seen.some((y) => Math.abs(y - y0) > 2)) fail(where, `${what} moved the page (${y0} to ${seen[seen.length - 1]})`);
+        };
+
+        // Run on a session: the sheet stays shut, the page travels to the
+        // drill, the drill is open to read and named in the bar.
+        await pF.locator('.day-run').first().scrollIntoViewIfNeeded();
+        await pF.waitForTimeout(600);
+        let seen = await during(1800, () => pF.locator('.day-run').first().tap());
+        if ((await sheet()) !== 'false') fail(where, 'Run opened the sheet over the drill');
+        if (animates && seen.length < 4) fail(where, `Run put the drill in place with a jump (${seen.join(', ')})`);
+        let a = await armed();
+        if (!a) fail(where, 'Run armed no drill');
+        else {
+          if (a.top < -2 || a.top > 80) fail(where, `after Run the drill starts ${a.top}px from the top bar`);
+          if (!a.how) fail(where, 'after Run the drill\'s steps are not open');
+          if (!a.focus) fail(where, 'after Run the focus is not on the drill\'s title');
+          if (a.label.toLowerCase() !== a.title.toLowerCase() && !a.label) fail(where, 'the bar does not name the armed drill');
+        }
+        const firstTitle = a && a.title;
+
+        // Start in the bar opens the sheet and moves nothing.
+        await pF.evaluate(() => { document.getElementById('fDmin').value = 5; document.getElementById('fDmax').value = 5; });
+        await still('Start in the bar', () => pF.locator('#goMini').tap());
+        if ((await sheet()) !== 'true') fail(where, 'Start in the bar did not open the sheet');
+        if (!/stand by|go/i.test(await pF.locator('#status').textContent())) fail(where, 'Start in the bar did not start the set');
+        await pF.locator('#go').tap();
+
+        // Next drill: the sheet closes and the page travels to the next drill.
+        seen = await during(1800, () => pF.locator('#sessNext').tap());
+        a = await armed();
+        if ((await sheet()) !== 'false') fail(where, 'Next drill left the sheet over the drill');
+        if (!a || a.title === firstTitle) fail(where, 'Next drill did not arm the next drill');
+        else if (a.top < -2 || a.top > 80) fail(where, `after Next drill the drill starts ${a.top}px from the top bar`);
+        if (animates && seen.length < 4) {
+          // WebKit's Linux build (CI) sometimes places this one scroll at once,
+          // though it animates others; macOS WebKit and Chromium animate it
+          // every time. Why is not known. Where the drill ends is checked
+          // above in every engine. The owner accepted this note 2026-12-21.
+          if (name === 'webkit' && process.platform === 'linux') console.log(`  note: webkit on Linux placed the Next drill scroll at once (${seen.join(', ')})`);
+          else fail(where, `Next drill put the drill in place with a jump (${seen.join(', ')})`);
+        }
+
+        // End session, last in this walk, is checked below.
+        // Opening and closing the sheet, by any route, moves nothing.
+        const openIt = async () => { await pF.locator('#consoleBarInfo').tap(); await pF.waitForTimeout(450); };
+        await still('opening the sheet', () => pF.locator('#consoleBarInfo').tap());
+        await still('closing the sheet by its grip', () => pF.locator('#consoleGrip').tap());
+        await openIt();
+        await still('closing the sheet by Back', () => pF.goBack());
+        await openIt();
+        await still('closing the sheet by the dimmed page', () => pF.touchscreen.tap(180, 40));
+        await openIt();
+        await still('closing the sheet by Escape', () => pF.keyboard.press('Escape'));
+        if ((await sheet()) !== 'false') fail(where, 'the sheet is still open after Escape');
+
+        // A link inside the page, then Back: where the reader was.
+        const link = pF.locator('.day a[href^="#drill-"]').first();
+        if (await link.count()) {
+          await link.scrollIntoViewIfNeeded();
+          await pF.waitForTimeout(600);
+          const y0 = await pF.evaluate(() => Math.round(scrollY));
+          await link.tap();
+          await pF.waitForTimeout(900);
+          const y1 = await pF.evaluate(() => Math.round(scrollY));
+          if (Math.abs(y1 - y0) < 50) fail(where, 'a drill link in a session did not go to the drill');
+          await pF.goBack();
+          await pF.waitForTimeout(300);
+          const y2 = await pF.evaluate(() => Math.round(scrollY));
+          if (Math.abs(y2 - y0) > 2) fail(where, `Back from a link inside the page put it at ${y2}, not ${y0}`);
+          await pF.goForward();
+          await pF.waitForTimeout(300);
+          const y3 = await pF.evaluate(() => Math.round(scrollY));
+          if (Math.abs(y3 - y1) > 2) fail(where, `Forward to a link inside the page put it at ${y3}, not ${y1}`);
+          await pF.goBack();
+          await pF.waitForTimeout(300);
+        }
+
+        // End the session: the sheet closes and the page travels to the
+        // result under the plan, which takes the focus.
+        for (let i = 0; i < 6 && !(await pF.evaluate(() => document.getElementById('sess').hidden)); i++) {
+          if ((await sheet()) !== 'true') await openIt();
+          await pF.locator('#sessNext').tap();
+          await pF.waitForTimeout(1300);
+        }
+        const fin = await pF.evaluate(() => {
+          const el = document.getElementById('weekProg'), r = el.getBoundingClientRect();
+          const bar = document.getElementById('console').getBoundingClientRect().top;
+          return { top: Math.round(r.top), bottom: Math.round(r.bottom), bar: Math.round(bar), focus: document.activeElement === el, text: el.textContent };
+        });
+        if (!/done/.test(fin.text)) fail(where, 'the session did not end as done');
+        if (fin.top < 60 || fin.bottom > fin.bar) fail(where, `the session's result is off screen (${fin.top} to ${fin.bottom}, bar at ${fin.bar})`);
+        if (!fin.focus) fail(where, 'the focus is not on the session\'s result');
+        if ((await sheet()) !== 'false') fail(where, 'the sheet is still open after the session ended');
+
+        // A reload keeps the place.
+        await pF.waitForTimeout(600);
+        const yr = await pF.evaluate(() => Math.round(scrollY));
+        await pF.reload();
+        await pF.waitForTimeout(300);
+        const yr2 = await pF.evaluate(() => Math.round(scrollY));
+        if (Math.abs(yr2 - yr) > 2) fail(where, `a reload put the page at ${yr2}, not ${yr}`);
+      }
+      await ctxF.close();
+    }
 
     // 3. Drag the sheet (pointer events; a mouse drives them in both engines).
     const ctx3 = await browser.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });

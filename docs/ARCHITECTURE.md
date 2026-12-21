@@ -34,13 +34,17 @@ There is no in-topbar pack switcher. Pack selection is a **landing view** (`rend
 - **popstate** renders the view the URL names (landing or pack) at that entry's scroll and lets the timer match the sheet to the entry. Leaving a pack, by Up, Back or a pack link, stops the timer and ends a running session without recording it (`TORRELD.timer.leave`).
 - **Arrivals:** a shared `?pack=` link only adds state to its entry, so Back leaves to where the link was followed from. A bare URL that resumes the last pack has the landing entry below it.
 
+### Scroll is ours
+
+`history.scrollRestoration` is `manual`. The browser's own restoring moved the page whenever a history step only closed the timer sheet (the entry under the sheet remembered where Run was pressed). Each entry's `y` is saved as the reader scrolls; `onPop` restores it on a change of view and on Back from a link inside the page, goes to the place a hash names on Forward, and leaves the page alone when the hash did not change, which is every step that only opens or closes the sheet. A reload returns to the saved place. `scripts/a11y.mjs` check 2c watches the scroll position through a whole session and fails any movement nobody asked for, and any asked-for movement that jumps.
+
 ### Pack page: train first
 
 The pack view leads with what you do and ends with why:
 
 - **Section tabs.** `renderer.js` owns four tabs (Plan, Drills, Why, Sources) shown in the top bar at every width. Evidence sits under Why. An `IntersectionObserver` marks the tab of the section on screen with `aria-current`.
 - **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" in the sheet's header, a Next drill button beside Start (and "Drill 1/2" in the compact bar). Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
-- **Drill cards open short.** Steps sit in a collapsed "How to run it" block, like "Reading the result". Arming a card opens its steps. `beforeprint` opens every block.
+- **Drill cards open short.** Steps sit in a collapsed "How to run it" block, like "Reading the result". Arming a card opens its steps and scrolls the card to the top of the page's window. On a phone the timer sheet stays shut, so the drill can be read; Start in the bar opens it with the set running, and Next drill closes it and moves to the next card. End session closes it and brings the result under the plan into view. `beforeprint` opens every block.
 - **Safety routine.** `renderSafety()` is framework copy, shown above the drill cards in every pack (unless the pack sets `noGun: true`) and on the landing.
 
 ---

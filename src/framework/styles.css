@@ -1679,6 +1679,8 @@ html.tv :focus-visible{outline:4px solid var(--amber) !important;outline-offset:
   line-height:1.7;
 }
 .weekprog[hidden]{display:none}
+.weekprog:focus{outline:none}
+.card h3:focus{outline:none}
 .weekprog a{color:var(--amber)}
 .weekprog b{color:var(--go);font-weight:600}
 .hero-week{

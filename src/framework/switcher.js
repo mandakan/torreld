@@ -19,7 +19,10 @@
  *     in-page anchors keep the browser default (Back returns to the place).
  *   - On a phone the open timer sheet is an entry of its own (timer.js).
  *   - popstate renders the view the URL names, restoring that entry's scroll,
- *     and lets the timer open or close the sheet to match.
+ *     and lets the timer open or close the sheet to match. Scroll restoring
+ *     is manual: a step that only closes the sheet does not move the page,
+ *     and Back from a link inside the page returns to where it was followed.
+ *     A reload returns to where the page was (saved as the reader scrolls).
  * Every history call is guarded; without history the page still works, it
  * only loses Back between views.
  *
@@ -189,8 +192,33 @@
       show(key);
       jumpTo(st.y || 0);
       enter(key ? "in" : "back");
+      if(T.timer.onPop) T.timer.onPop(st);
+      lastHash = window.location.hash || "";
+      return;
     }
+    /* The same view. A step that opens or closes the sheet keeps the address
+       and leaves the page where it is. A step between places in the page
+       changes the hash: put the reader back where they left from, or at the
+       place the address now names. */
     if(T.timer.onPop) T.timer.onPop(st);
+    var hash = window.location.hash || "";
+    if(hash === lastHash) return;
+    lastHash = hash;
+    if(typeof st.y === "number" && !hash) jumpTo(st.y);
+    else toHash();
+  }
+
+  /* The hash of the entry on screen, to tell a step inside the page from one
+     that only opens or closes the timer sheet. */
+  var lastHash = "";
+  function toHash(){
+    var id = (window.location.hash || "").slice(1), el = null;
+    try { el = id ? document.getElementById(decodeURIComponent(id)) : null; } catch(e){}
+    if(!el) return;
+    var html = document.documentElement, was = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    el.scrollIntoView({ block: "start" });
+    html.style.scrollBehavior = was;
   }
 
   /* Section tabs: scroll to the section and replace the hash. Keyboard
@@ -241,6 +269,12 @@
       ev.preventDefault();
       openPack(id);
     });
+    /* A link to a place in the page ("Source:", a drill in a session): note
+       where the reader is, so Back returns there. The browser follows it. */
+    app.addEventListener("click", function(ev){
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if(a) saveY();
+    });
   }
 
   /* "Find your fault" and "See the test", and the pack link beside them in
@@ -268,6 +302,18 @@
     bindLanding();
     bindHero();
     window.addEventListener("popstate", onPop);
+    /* Scroll on Back and Forward is this file's: the browser's own
+       restoring moved the page when a step only closed the timer sheet. */
+    try { history.scrollRestoration = "manual"; } catch(e){}
+    lastHash = window.location.hash || "";
+    window.addEventListener("hashchange", function(){ lastHash = window.location.hash || ""; });
+    /* Each entry keeps its place as the reader scrolls, for a reload and for
+       Back (a state written while the page unloads is not kept everywhere). */
+    var yTimer = 0;
+    window.addEventListener("scroll", function(){
+      clearTimeout(yTimer);
+      yTimer = setTimeout(saveY, 400);
+    }, { passive: true });
 
     var st = hState();
     var id = urlPack();
@@ -296,6 +342,8 @@
 
     T.timer.init();
     if(urlTest()) T.assess.show();
+    /* A reload: back to where the page was, unless the address names a place. */
+    if(typeof st.y === "number" && st.y > 0 && st.v === hState().v && !window.location.hash) jumpTo(st.y);
   }
 
   T.openPack = openPack;
