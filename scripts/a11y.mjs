@@ -361,7 +361,12 @@ for (const name of engines) {
         await pF.waitForTimeout(600);
         let seen = await during(1800, () => pF.locator('.day-run').first().tap());
         if ((await sheet()) !== 'false') fail(where, 'Run opened the sheet over the drill');
-        if (animates && seen.length < 4) fail(where, `Run put the drill in place with a jump (${seen.join(', ')})`);
+        if (animates && seen.length < 4) {
+          // The same WebKit on Linux behaviour as at Next drill below. The
+          // owner accepted this note for Run too 2026-12-22.
+          if (name === 'webkit' && process.platform === 'linux') console.log(`  note: webkit on Linux placed the Run scroll at once (${seen.join(', ')})`);
+          else fail(where, `Run put the drill in place with a jump (${seen.join(', ')})`);
+        }
         let a = await armed();
         if (!a) fail(where, 'Run armed no drill');
         else {
