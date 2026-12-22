@@ -27,6 +27,7 @@ registerPack({
   name: "Non-standard starts",
   documentTitle: "TORRELD - Non-standard starts dry-fire",
   kind: "overlay",
+  matchOnly: true,
   symptom: "Unloaded starts, table pick-ups, or an occupied support hand wrecks your first shots.",
   share: {
     title: "Non-standard starts dry-fire",

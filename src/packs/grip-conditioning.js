@@ -20,7 +20,7 @@ registerPack({
   documentTitle: "TORRELD - Off-range grip conditioning",
   kind: "supplement",
   noGun: true,
-  symptom: "Grip is right on the first array and gone by the last. No gun needed.",
+  symptom: "Grip is right on the first array and gone by the last.",
   share: {
     title: "Off-range grip conditioning",
     tagline: "Grip work with no gun to hand",

@@ -25,9 +25,9 @@ SRC = ROOT / "src"
 DIST = ROOT / "dist"
 SHELL = SRC / "framework" / "shell.html"
 STYLES = SRC / "framework" / "styles.css"
-FRAMEWORK_ORDER = ["progress.js", "log.js", "assess-core.js",
+FRAMEWORK_ORDER = ["progress.js", "log.js", "assess-core.js", "guess-core.js",
                    "sync-blob.js", "timer.js", "renderer.js", "assess.js",
-                   "switcher.js", "sync.js", "tv.js"]
+                   "guess.js", "switcher.js", "sync.js", "tv.js"]
 VENDOR_SYNC = ["sync-client.js", "sync-engine.js", "sync-player-id.js",
                "sync-link.js", "sync-seal.js"]
 SYNC_HOSTS = "https://sync.gelopard.com https://sync-staging.gelopard.com"

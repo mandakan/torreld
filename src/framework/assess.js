@@ -107,12 +107,19 @@
       ", and a stage has " + p.times + (p.times === 1 ? "." : " of them.");
   }
 
-  /* ----- The landing: a button, or the last result ----- */
+  /* ----- The landing: the two ways in, the last guess, or the last result ----- */
   function heroHtml(){
     var t = latest();
     if(!t){
-      return '<p class="hero-test"><a class="as-open" href="?test=1" data-test-open>Find your fault</a>' +
-        '<span class="hero-test-hint">A dry-fire test, 5 or 15 minutes.</span></p>';
+      var guess = T.guess ? T.guess.heroHtml() : "";
+      if(guess) return guess;
+      return '<div class="hero-find" role="group" aria-labelledby="hero-find-h">' +
+        '<p class="hero-leak-h" id="hero-find-h">Find your fault</p>' +
+        '<p class="hero-test"><a class="as-open" href="?test=1" data-test-open>Test it</a>' +
+          '<span class="hero-test-hint">Dry fire, 5 or 15 minutes.</span></p>' +
+        (T.guess ? '<p class="hero-test"><a class="as-open alt" href="?guess=1" data-guess-open>Guess it</a>' +
+          '<span class="hero-test-hint">Questions, 1 minute, no gun.</span></p>' : "") +
+      '</div>';
     }
     var p = A.pick(t.results);
     return '<div class="hero-leak" role="group" aria-labelledby="hero-leak-h">' +
@@ -120,7 +127,8 @@
       '<p class="hero-leak-v">' + pickLine(p, t.results) + '</p>' +
       '<p class="hero-leak-acts">' +
         '<a class="as-open" href="?pack=' + p.pack + '" data-pack="' + p.pack + '">Open ' + packName(p.pack) + '</a>' +
-        '<a class="as-link" href="?test=1" data-test-open>See the test</a></p>' +
+        '<a class="as-link" href="?test=1" data-test-open>See the test</a>' +
+        (T.guess ? T.guess.linkHtml() : "") + '</p>' +
       '<p class="hero-leak-when">Tested ' + day(t.at) + '. Test again from ' + day(A.retestAt(t.at)) + '.</p>' +
     '</div>';
   }

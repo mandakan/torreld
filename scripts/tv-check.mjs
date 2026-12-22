@@ -4,7 +4,8 @@
 //   - With ?tv=1 at 1920x1080: arrows and Enter alone open a program, arm a
 //     drill and start it; the running timer covers the screen in large type;
 //     Enter stops it; Back returns to the programs.
-//   - Every control on the landing and in a program can be reached by arrows.
+//   - Every control on the landing, in a program and in the guess can be
+//     reached by arrows.
 //   - The TV views pass axe.
 //
 //   node scripts/tv-check.mjs [--engine chromium|webkit|both]
@@ -182,6 +183,21 @@ for (const name of engines) {
   // Back with nothing running goes back to the programs.
   await back(page);
   await page.waitForFunction(() => !/[?&]pack=/.test(location.search), null, { timeout: 4000 }).catch(() => fail(name, 'Back did not return to the programs'));
+
+  // The guess: arrows reach every control on the questions and on the answer.
+  await page.goto(URL_ + '?guess=1');
+  await page.waitForSelector('[data-gact="done"]');
+  const lostAsk = await unreachable(page);
+  if (lostAsk.length) fail(`${name} guess, questions`, `not reachable by arrows: ${lostAsk.join(', ')}`);
+  await axe(page, `${name} tv guess, questions`);
+  await page.click('[data-gans="draw:2"]');
+  await page.click('[data-gans="reloads:1"]');
+  await page.click('[data-gact="done"]');
+  await page.waitForSelector('.gs-picks');
+  const lostAns = await unreachable(page);
+  if (lostAns.length) fail(`${name} guess, answer`, `not reachable by arrows: ${lostAns.join(', ')}`);
+  await axe(page, `${name} tv guess, answer`);
+  await page.evaluate(() => localStorage.removeItem('torreld.guess.v1'));
 
   // Remembered without the flag; ?tv=0 turns it off.
   await page.goto(URL_);

@@ -4,6 +4,7 @@
  *   - Landing picker (no active pack): the home view. See renderer.renderLanding.
  *   - Pack view (?pack=<id> active).
  *   - The test (?test=1), drawn by assess.js. Leaving it drops a test under way.
+ *   - The guess (?guess=1), drawn by guess.js. Leaving the questions stores nothing.
  *
  * Boot decision:
  *   1. ?pack=<valid id> in the URL  -> that pack (deep links, share stubs).
@@ -11,7 +12,7 @@
  *                                      on top of it, so Back reaches the list.
  *   3. otherwise                    -> landing picker.
  *
- * History (each entry's state: {v:"landing"|"pack"|"test", pack, fromLanding, sheet, y}):
+ * History (each entry's state: {v:"landing"|"pack"|"test"|"guess", pack, fromLanding, sheet, y}):
  *   - Opening a pack from the landing or a "Next:" link pushes an entry.
  *   - The brand link is Up: back to the landing entry below when there is
  *     one, otherwise a new landing entry. It never replaces.
@@ -66,17 +67,29 @@
     try { return !!T.assess && new URL(window.location.href).searchParams.get("test") === "1"; }
     catch(e){ return false; }
   }
-  /* What is on screen, and what the address names: "@test", a pack id or null. */
-  var TEST = "@test";
-  function shown(){ return (T.assess && T.assess.isActive()) ? TEST : (T.activeId || null); }
-  function named(){ return urlTest() ? TEST : urlPack(); }
+  function urlGuess(){
+    try { return !!T.guess && !urlTest() && new URL(window.location.href).searchParams.get("guess") === "1"; }
+    catch(e){ return false; }
+  }
+  /* What is on screen, and what the address names: "@test", "@guess", a pack
+     id or null. */
+  var TEST = "@test", GUESS = "@guess";
+  function shown(){
+    if(T.assess && T.assess.isActive()) return TEST;
+    if(T.guess && T.guess.isActive()) return GUESS;
+    return T.activeId || null;
+  }
+  function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlPack(); }
 
-  /* The URL for a view: ?pack=<id>, ?test=1 or neither, other params kept, no hash. */
+  /* The URL for a view: ?pack=<id>, ?test=1, ?guess=1 or none, other params
+     kept, no hash. */
   function viewUrl(id){
     try {
       var u = new URL(window.location.href);
       u.searchParams.delete("test");
+      u.searchParams.delete("guess");
       if(id === TEST){ u.searchParams.delete("pack"); u.searchParams.set("test", "1"); }
+      else if(id === GUESS){ u.searchParams.delete("pack"); u.searchParams.set("guess", "1"); }
       else if(id) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
       u.hash = "";
@@ -99,7 +112,9 @@
     return o;
   }
   function viewState(id, fromLanding){
-    if(id === TEST) return { v: "test", pack: null, fromLanding: !!fromLanding, sheet: false, y: 0 };
+    if(id === TEST || id === GUESS){
+      return { v: id === TEST ? "test" : "guess", pack: null, fromLanding: !!fromLanding, sheet: false, y: 0 };
+    }
     return { v: id ? "pack" : "landing", pack: id || null, fromLanding: !!fromLanding, sheet: false, y: 0 };
   }
   /* Keep this entry's scroll so Back can put the reader where they were. */
@@ -129,17 +144,26 @@
     });
   }
 
-  function showPack(id){
+  /* The test and the guess share the page with nothing else. */
+  function leaveViews(){
     if(T.assess) T.assess.leave();
+    if(T.guess) T.guess.leave();
+  }
+  function showPack(id){
+    leaveViews();
     writeLast(id);
     T.render(id);
   }
   function showLanding(){
-    if(T.assess) T.assess.leave();
+    leaveViews();
     T.renderLanding();
   }
+  function showView(key){
+    leaveViews();
+    if(key === TEST) T.assess.show(); else T.guess.show();
+  }
   function show(key){
-    if(key === TEST) T.assess.show();
+    if(key === TEST || key === GUESS) showView(key);
     else if(key) showPack(key);
     else showLanding();
   }
@@ -157,22 +181,25 @@
     enter("in");
   }
 
-  /* The test, from the landing or from a pack: push a new entry. */
-  function openTest(){
-    if(!T.assess) return;
+  /* The test or the guess, from the landing, a pack or each other: push a
+     new entry. */
+  function openView(key){
+    if(!(key === TEST ? T.assess : T.guess)) return;
     var fromLanding = !shown();
     if(T.timer.leave) T.timer.leave();
     saveY();
-    var url = viewUrl(TEST);
-    if(!url || !hPush(viewState(TEST, fromLanding), url)) hReplace(viewState(TEST, false), url);
-    T.assess.show();
+    var url = viewUrl(key);
+    if(!url || !hPush(viewState(key, fromLanding), url)) hReplace(viewState(key, false), url);
+    showView(key);
     jumpTo(0);
     enter("in");
   }
+  function openTest(){ openView(TEST); }
+  function openGuess(){ openView(GUESS); }
 
   /* Up: back to the landing entry under this view, or a new landing entry. */
   function goHome(){
-    if((hState().v === "pack" || hState().v === "test") && hState().fromLanding && !hState().sheet){
+    if((hState().v === "pack" || hState().v === "test" || hState().v === "guess") && hState().fromLanding && !hState().sheet){
       try { history.back(); return; } catch(e){}
     }
     if(T.timer.leave) T.timer.leave();
@@ -277,8 +304,8 @@
     });
   }
 
-  /* "Find your fault" and "See the test", and the pack link beside them in
-     the hero, which bindLanding (on #app) does not see. */
+  /* The links to the test and to the guess, wherever they are, and the pack
+     link beside them in the hero, which bindLanding (on #app) does not see. */
   function bindHero(){
     var hero = document.getElementById("hero");
     if(!hero || hero._navBound) return;
@@ -287,6 +314,8 @@
       if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       var t = ev.target.closest && ev.target.closest("[data-test-open]");
       if(t && T.assess){ ev.preventDefault(); openTest(); return; }
+      var g = ev.target.closest && ev.target.closest("[data-guess-open]");
+      if(g && T.guess){ ev.preventDefault(); openGuess(); return; }
       var a = ev.target.closest && ev.target.closest('#hero a[data-pack]');
       if(a && isPack(a.getAttribute("data-pack"))){ ev.preventDefault(); openPack(a.getAttribute("data-pack")); }
     });
@@ -321,6 +350,9 @@
       /* A reload in the test: the view again, with no test under way. */
       hReplace(st.v === "test" ? copy(st) : viewState(TEST, false), viewUrl(TEST) || undefined);
       T.renderLanding();                 /* the test is shown once the timer is wired, below */
+    } else if(urlGuess()){
+      hReplace(st.v === "guess" ? copy(st) : viewState(GUESS, false), viewUrl(GUESS) || undefined);
+      T.renderLanding();
     } else if(id){
       /* Shared link or reload: keep a state this entry already has. */
       var keep = (st.v === "pack" && st.pack === id) ? copy(st) : viewState(id, false);
@@ -341,13 +373,15 @@
     }
 
     T.timer.init();
-    if(urlTest()) T.assess.show();
+    if(urlTest()) showView(TEST);
+    else if(urlGuess()) showView(GUESS);
     /* A reload: back to where the page was, unless the address names a place. */
     if(typeof st.y === "number" && st.y > 0 && st.v === hState().v && !window.location.hash) jumpTo(st.y);
   }
 
   T.openPack = openPack;
   T.openTest = openTest;
+  T.openGuess = openGuess;
   T.goHome = goHome;
   /* A link code is read before boot: boot rewrites this entry's address. */
   T.boot = function(){
