@@ -205,6 +205,17 @@ Design and reasons: `docs/superpowers/specs/2026-12-22-guess-design.md`.
 
 `scripts/guess-check.mjs` runs the flow by taps at 360 x 640 in Chromium and WebKit.
 
+## Stage math: what a choice on a stage is worth
+
+For the walk-through at a match: is a make-up shot, or a target that may be left, worth its time on this stage.
+
+- `src/framework/calc-core.js` is the rule and the points, pure. A choice that gains `g` points raises the hit factor while it costs less than `g / hitFactor` seconds (`worthUnder`), and a shot that does not always hit gains its points times its chance. `paper` scores one paper target (best two hits, a miss for each hit short), so the gain of a make-up is computed, not typed in. The points are those of the IPSC Handgun Competition Rules, January 2026 edition, and are written here and nowhere else. `tests/calc-core.test.mjs` covers it, and checks across a spread of stages that the hit factor rises under the limit and falls over it.
+- `src/framework/calc.js` is the view, with its own address (`?calc=1`) and history entry, owned by `switcher.js` and drawn like the test. The shooter enters the points and time they expect, the power factor and the chance of the hit. The page shows the hit factor, the time each choice may cost (C to A, D to A, a miss, a bonus target, a target that must be shot), a verdict on one choice of their own, and how it is counted. Fields are text with a decimal keypad and take a comma. Nothing is stored: what was entered lives in memory until a reload.
+- The landing hero has the way in, "Stage math", in a group of its own, "At a match".
+- Not counted: a no-shoot beside the target, and a make-up that lands in a worse zone than an A (the chance covers it as no gain).
+
+`scripts/calc-check.mjs` checks the numbers, Back and a reload by taps at 360 x 640 in Chromium and WebKit; `scripts/tv-check.mjs` checks arrows reach every field.
+
 ## TV: a remote's arrows, and a big timer
 
 `src/framework/tv.js`. On when the browser's user agent says TV (Tizen, webOS, Android TV and the like) or after a visit with `?tv=1`, which is kept in `torreld.tv`; `?tv=0` turns it off, also on a TV. Off everywhere else, so a desktop keeps its scrolling arrow keys.

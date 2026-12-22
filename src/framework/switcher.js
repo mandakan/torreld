@@ -4,6 +4,7 @@
  *   - Landing picker (no active pack): the home view. See renderer.renderLanding.
  *   - Pack view (?pack=<id> active).
  *   - The test (?test=1), drawn by assess.js. Leaving it drops a test under way.
+ *   - Stage math (?calc=1), drawn by calc.js.
  *   - The guess (?guess=1), drawn by guess.js. Leaving the questions stores nothing.
  *
  * Boot decision:
@@ -71,25 +72,34 @@
     try { return !!T.guess && !urlTest() && new URL(window.location.href).searchParams.get("guess") === "1"; }
     catch(e){ return false; }
   }
-  /* What is on screen, and what the address names: "@test", "@guess", a pack
-     id or null. */
-  var TEST = "@test", GUESS = "@guess";
+  function urlCalc(){
+    try { return !!T.calc && !urlTest() && !urlGuess() && new URL(window.location.href).searchParams.get("calc") === "1"; }
+    catch(e){ return false; }
+  }
+  /* What is on screen, and what the address names: "@test", "@guess",
+     "@calc", a pack id or null. */
+  var TEST = "@test", GUESS = "@guess", CALC = "@calc";
+  var VIEWS = {};
+  VIEWS[TEST] = { v: "test", param: "test", mod: function(){ return T.assess; } };
+  VIEWS[GUESS] = { v: "guess", param: "guess", mod: function(){ return T.guess; } };
+  VIEWS[CALC] = { v: "calc", param: "calc", mod: function(){ return T.calc; } };
   function shown(){
     if(T.assess && T.assess.isActive()) return TEST;
     if(T.guess && T.guess.isActive()) return GUESS;
+    if(T.calc && T.calc.isActive()) return CALC;
     return T.activeId || null;
   }
-  function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlPack(); }
+  function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlCalc() ? CALC : urlPack(); }
 
-  /* The URL for a view: ?pack=<id>, ?test=1, ?guess=1 or none, other params
-     kept, no hash. */
+  /* The URL for a view: ?pack=<id>, ?test=1, ?guess=1, ?calc=1 or none,
+     other params kept, no hash. */
   function viewUrl(id){
     try {
       var u = new URL(window.location.href);
       u.searchParams.delete("test");
       u.searchParams.delete("guess");
-      if(id === TEST){ u.searchParams.delete("pack"); u.searchParams.set("test", "1"); }
-      else if(id === GUESS){ u.searchParams.delete("pack"); u.searchParams.set("guess", "1"); }
+      u.searchParams.delete("calc");
+      if(VIEWS[id]){ u.searchParams.delete("pack"); u.searchParams.set(VIEWS[id].param, "1"); }
       else if(id) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
       u.hash = "";
@@ -112,8 +122,8 @@
     return o;
   }
   function viewState(id, fromLanding){
-    if(id === TEST || id === GUESS){
-      return { v: id === TEST ? "test" : "guess", pack: null, fromLanding: !!fromLanding, sheet: false, y: 0 };
+    if(VIEWS[id]){
+      return { v: VIEWS[id].v, pack: null, fromLanding: !!fromLanding, sheet: false, y: 0 };
     }
     return { v: id ? "pack" : "landing", pack: id || null, fromLanding: !!fromLanding, sheet: false, y: 0 };
   }
@@ -144,10 +154,11 @@
     });
   }
 
-  /* The test and the guess share the page with nothing else. */
+  /* The test, the guess and stage math share the page with nothing else. */
   function leaveViews(){
     if(T.assess) T.assess.leave();
     if(T.guess) T.guess.leave();
+    if(T.calc) T.calc.leave();
   }
   function showPack(id){
     leaveViews();
@@ -160,10 +171,10 @@
   }
   function showView(key){
     leaveViews();
-    if(key === TEST) T.assess.show(); else T.guess.show();
+    VIEWS[key].mod().show();
   }
   function show(key){
-    if(key === TEST || key === GUESS) showView(key);
+    if(VIEWS[key]) showView(key);
     else if(key) showPack(key);
     else showLanding();
   }
@@ -184,7 +195,7 @@
   /* The test or the guess, from the landing, a pack or each other: push a
      new entry. */
   function openView(key){
-    if(!(key === TEST ? T.assess : T.guess)) return;
+    if(!VIEWS[key].mod()) return;
     var fromLanding = !shown();
     if(T.timer.leave) T.timer.leave();
     saveY();
@@ -196,10 +207,11 @@
   }
   function openTest(){ openView(TEST); }
   function openGuess(){ openView(GUESS); }
+  function openCalc(){ openView(CALC); }
 
   /* Up: back to the landing entry under this view, or a new landing entry. */
   function goHome(){
-    if((hState().v === "pack" || hState().v === "test" || hState().v === "guess") && hState().fromLanding && !hState().sheet){
+    if(hState().v && hState().v !== "landing" && hState().fromLanding && !hState().sheet){
       try { history.back(); return; } catch(e){}
     }
     if(T.timer.leave) T.timer.leave();
@@ -316,6 +328,8 @@
       if(t && T.assess){ ev.preventDefault(); openTest(); return; }
       var g = ev.target.closest && ev.target.closest("[data-guess-open]");
       if(g && T.guess){ ev.preventDefault(); openGuess(); return; }
+      var c = ev.target.closest && ev.target.closest("[data-calc-open]");
+      if(c && T.calc){ ev.preventDefault(); openCalc(); return; }
       var a = ev.target.closest && ev.target.closest('#hero a[data-pack]');
       if(a && isPack(a.getAttribute("data-pack"))){ ev.preventDefault(); openPack(a.getAttribute("data-pack")); }
     });
@@ -353,6 +367,9 @@
     } else if(urlGuess()){
       hReplace(st.v === "guess" ? copy(st) : viewState(GUESS, false), viewUrl(GUESS) || undefined);
       T.renderLanding();
+    } else if(urlCalc()){
+      hReplace(st.v === "calc" ? copy(st) : viewState(CALC, false), viewUrl(CALC) || undefined);
+      T.renderLanding();
     } else if(id){
       /* Shared link or reload: keep a state this entry already has. */
       var keep = (st.v === "pack" && st.pack === id) ? copy(st) : viewState(id, false);
@@ -375,6 +392,7 @@
     T.timer.init();
     if(urlTest()) showView(TEST);
     else if(urlGuess()) showView(GUESS);
+    else if(urlCalc()) showView(CALC);
     /* A reload: back to where the page was, unless the address names a place. */
     if(typeof st.y === "number" && st.y > 0 && st.v === hState().v && !window.location.hash) jumpTo(st.y);
   }
@@ -382,6 +400,7 @@
   T.openPack = openPack;
   T.openTest = openTest;
   T.openGuess = openGuess;
+  T.openCalc = openCalc;
   T.goHome = goHome;
   /* A link code is read before boot: boot rewrites this entry's address. */
   T.boot = function(){

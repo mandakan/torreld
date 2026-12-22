@@ -48,7 +48,7 @@ jobs:
         run: python3 -m unittest discover -s tests -t .
 
       - name: Framework tests
-        run: node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs
+        run: node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs tests/calc-core.test.mjs
 
       - name: Build dist/index.html
         run: make build
@@ -100,6 +100,9 @@ jobs:
 
       - name: Guess check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/guess-check.mjs
+
+      - name: Stage math check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/calc-check.mjs
 
   screenshots:
     runs-on: ubuntu-latest
