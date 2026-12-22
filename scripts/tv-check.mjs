@@ -200,11 +200,13 @@ for (const name of engines) {
   await page.evaluate(() => localStorage.removeItem('torreld.guess.v1'));
 
   // Stage math: every field and switch.
-  await page.goto(URL_ + '?calc=1');
-  await page.waitForSelector('#calcHf');
-  const lostCalc = await unreachable(page);
-  if (lostCalc.length) fail(`${name} stage math`, `not reachable by arrows: ${lostCalc.join(', ')}`);
-  await axe(page, `${name} tv stage math`);
+  for (const [view, sel] of [['calc', '#stChart svg'], ['numbers', '#calcHf']]) {
+    await page.goto(`${URL_}?${view}=1`);
+    await page.waitForSelector(sel);
+    const lostCalc = await unreachable(page);
+    if (lostCalc.length) fail(`${name} stage math, ${view}`, `not reachable by arrows: ${lostCalc.join(', ')}`);
+    await axe(page, `${name} tv stage math, ${view}`);
+  }
 
   // Remembered without the flag; ?tv=0 turns it off.
   await page.goto(URL_);

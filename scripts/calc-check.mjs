@@ -1,6 +1,8 @@
 // Stage math, in a real browser, by taps on a 360 x 640 phone.
 //
-//   - In from the landing, with an address of its own (?calc=1); Back leaves.
+//   - In from the landing to the reading (?calc=1): the slider, the places
+//     and the power factor move the limits. On to the calculator
+//     (?numbers=1); Back goes the same way out.
 //   - The numbers: the hit factor, a row a choice, the power factor, the
 //     chance, a decimal comma, and the verdict on one choice.
 //   - What was entered is still there after Back and in again; a reload
@@ -55,9 +57,33 @@ for (const name of engines) {
   // In from the landing.
   await look(page, `${name} landing`);
   await tap(page, '[data-calc-open]');
-  await page.waitForSelector('#calcHf');
+  await page.waitForSelector('#stChart svg');
   if (!/[?&]calc=1/.test(page.url())) fail(name, 'stage math has no address of its own');
   await look(page, `${name} stage math`);
+
+  // The reading: limits for a miss, a D and a C.
+  const limits = () => page.locator('#stLimits td').allTextContents().then((l) => l.join(' '));
+  await expect(name, 'the limits, minor at 0.3 s', await limits(), '50.0 13.3 6.7');
+  await tap(page, '[data-st-pf="major"]');
+  await expect(name, 'the limits, major at 0.3 s', await limits(), '50.0 10.0 3.3');
+  await tap(page, '[data-st-place="position"]');
+  await expect(name, 'the limits, major at 3 s', await limits(), '5.0 1.0 0.3');
+  await expect(name, 'the slider', await page.inputValue('#stCost'), '3');
+  await look(page, `${name} back to the position`);
+  await page.focus('#stCost');
+  await page.keyboard.press('ArrowLeft');
+  await expect(name, 'the time after an arrow key', await text(page, '#stCostV'), '2.9 s');
+  if (await page.locator('[data-st-place][aria-pressed="true"]').count()) fail(name, 'a place is still chosen at 2.9 s');
+  await tap(page, '[data-st-pf="minor"]');
+  await tap(page, '[data-st-place="target"]');
+  await expect(name, 'the limits, minor at 0.8 s', await limits(), '18.8 5.0 2.5');
+  await look(page, `${name} back to the target`);
+
+  // On to the calculator.
+  await tap(page, '[data-numbers-open]');
+  await page.waitForSelector('#calcHf');
+  if (!/[?&]numbers=1/.test(page.url()) || /[?&]calc=/.test(page.url())) fail(name, `the calculator's address is ${page.url()}`);
+  await look(page, `${name} calculator`);
 
   // 100 points in 20 s, minor.
   await expect(name, 'the hit factor', await text(page, '#calcHf'), '5.00');
@@ -97,16 +123,19 @@ for (const name of engines) {
 
   // Back leaves; in again, what was entered is still there.
   await page.goBack();
-  await page.waitForSelector('[data-calc-open]');
-  if (/[?&]calc=1/.test(page.url())) fail(name, 'Back did not leave stage math');
-  if (await page.$('#calcHf')) fail(name, 'stage math is still on screen after Back');
+  await page.waitForSelector('#stChart svg');
+  if (await page.$('#calcHf')) fail(name, 'the calculator is still on screen after Back');
+  await page.goBack();
+  await page.waitForSelector('.pcard');
+  if (/[?&](calc|numbers)=1/.test(page.url())) fail(name, 'Back did not leave stage math');
   await tap(page, '[data-calc-open]');
+  await tap(page, '[data-numbers-open]');
   await page.waitForSelector('#calcHf');
   await expect(name, 'the hit factor after Back and in again', await text(page, '#calcHf'), '8.00');
 
   // The brand link goes up; the test still opens beside it.
   await tap(page, '.brand-home');
-  await page.waitForSelector('[data-calc-open]');
+  await page.waitForSelector('.pcard');
   await tap(page, '[data-test-open]');
   await page.waitForSelector('[data-act="begin"]');
   if (await page.$('#calcHf')) fail(name, 'stage math is on screen in the test');
@@ -115,17 +144,24 @@ for (const name of engines) {
 
   // A reload keeps the view.
   await tap(page, '[data-calc-open]');
+  await page.waitForSelector('#stChart svg');
+  await page.reload();
+  await page.waitForSelector('#stChart svg').catch(() => fail(name, 'a reload did not keep stage math'));
+  await tap(page, '[data-numbers-open]');
   await page.waitForSelector('#calcHf');
   await page.reload();
-  await page.waitForSelector('#calcHf').catch(() => fail(name, 'a reload did not keep stage math'));
+  await page.waitForSelector('#calcHf').catch(() => fail(name, 'a reload did not keep the calculator'));
 
-  // A wide screen: how it counts beside the calculator.
+  // A wide screen: one choice beside the stage.
   await page.setViewportSize({ width: 1280, height: 800 });
   const side = await page.evaluate(() => {
     const a = document.querySelector('.calc-main').getBoundingClientRect(), b = document.querySelector('.calc-side').getBoundingClientRect();
     return b.left >= a.right;
   });
-  if (!side) fail(name, 'on a wide screen the reading is not beside the calculator');
+  if (!side) fail(name, 'on a wide screen one choice is not beside the stage');
+  await look(page, `${name} calculator, wide`);
+  await page.goBack();
+  await page.waitForSelector('#stChart svg');
   await look(page, `${name} stage math, wide`);
 
   for (const e of errors) fail(name, `page error: ${e}`);

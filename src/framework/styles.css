@@ -1650,7 +1650,7 @@ h2.gs-first{margin-top:0}
 .gs-note{margin-top:18px}
 .gs-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
 
-/* ===== Stage math (calc.js) ===== */
+/* ===== Stage math (stage.js, and its calculator calc.js) ===== */
 /* It borrows the test's headings, notes and rows (.as-*). */
 body.is-calc .hero:empty{display:none}
 .hero-calc .calc-open{min-width:132px;justify-content:center}
@@ -1695,15 +1695,65 @@ body.is-calc .hero:empty{display:none}
 .calc-verdict.leave b{color:var(--amber)}
 .calc-side{margin-top:20px}
 .calc-p{max-width:640px;font-size:15.5px;line-height:1.55;margin:0 0 12px}
-.calc-h3{margin-top:22px}
 .calc-list{margin:0 0 14px;padding-left:20px;max-width:640px;font-size:15px;line-height:1.55}
 .calc-list li{margin-bottom:6px}
 @media(min-width:860px){
-  /* A wide screen: the calculator, and how it counts beside it. */
+  /* A wide screen: the stage, and one choice beside it. */
   .calc-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(280px,1fr);gap:64px;align-items:start}
   .calc-side{margin-top:0}
   .calc-side h2.as-h{margin-top:0}
 }
+
+.st-first{margin-top:6px !important}
+.st-rules{list-style:none;margin:0;padding:0;max-width:640px;border-top:1px solid var(--line)}
+.st-rule{display:grid;grid-template-columns:92px 1fr;gap:2px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.st-rule-w{font-weight:700;font-size:16px}
+.st-rule-a{font-weight:800;font-size:18px}
+.st-rule.yes .st-rule-a{color:var(--go)}
+.st-rule.no .st-rule-a{color:var(--amber)}
+.st-rule-d{grid-column:2;font-size:14px;line-height:1.5;color:var(--muted)}
+.st-pair{display:grid;grid-template-columns:1fr;gap:0 40px;max-width:640px;align-items:start}
+@media(min-width:560px){.st-pair{grid-template-columns:1fr 1fr}}
+.st-table{width:100%;max-width:640px;border-collapse:collapse;margin:8px 0 20px;font-size:15px}
+.st-table caption{text-align:left;font-weight:700;font-size:15px;padding-bottom:6px}
+.st-table th,.st-table td{padding:8px 0 8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.st-table th:first-child{text-align:left;padding-left:0}
+.st-table thead th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);vertical-align:bottom}
+.st-table tbody th{font-weight:600}
+.st-table td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.st-cost{flex:1 1 280px;max-width:420px;min-width:0}
+.st-slide{display:flex;align-items:center;gap:14px}
+.st-slide input{flex:1;min-width:0;height:var(--tap);margin:0;accent-color:var(--amber)}
+.st-slide input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.st-slide output{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.st-places{display:flex;flex-wrap:wrap;gap:8px}
+.st-places button{
+  min-height:var(--tap); padding:0 12px; cursor:pointer;
+  background:transparent; color:var(--muted); font-size:14px;
+  border:1px solid var(--line2); border-radius:var(--radius-sm);
+}
+.st-places button[aria-pressed="true"]{border-color:var(--amber);color:var(--text)}
+.st-places button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.st-fig{margin:18px 0 12px;max-width:560px}
+.st-fig figcaption{font-weight:700;font-size:15px;margin-bottom:6px}
+.st-key{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px;padding:0;font-size:13px;color:var(--muted)}
+.st-key li{display:flex;align-items:center;gap:7px}
+.st-key span{width:20px;border-top:3px solid var(--go)}
+.st-key .k-not{border-top:2px dashed var(--muted2)}
+.st-key .k-cost{border-top-color:var(--amber)}
+.st-src{margin-top:28px}
+.chart{width:100%;height:auto}
+.chart text{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+.chart .ch-label,.chart .ch-val,.chart .ch-zone{fill:var(--text);font-size:12px;font-weight:600}
+.chart .ch-zone{font-size:14px}
+.ch-grid{stroke:var(--line);stroke-width:1}
+.ch-axis{stroke:var(--line2);stroke-width:1}
+.ch-pays{stroke:var(--go);stroke-width:2.5}
+.ch-not{stroke:var(--muted2);stroke-width:1.5;stroke-dasharray:4 4}
+.ch-cost{stroke:var(--amber);stroke-width:2.5;stroke-linecap:round}
+.ch-area{fill:var(--go);opacity:.14}
+.ch-edge{fill:none;stroke:var(--go);stroke-width:2.5}
+.ch-dot{fill:var(--text);stroke:var(--void);stroke-width:2}
 
 /* ===== TV ===== */
 /* On for a TV browser or after ?tv=1 (src/framework/tv.js). Focus is the
