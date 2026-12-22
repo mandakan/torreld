@@ -11,6 +11,15 @@ the code is MIT (see [LICENSE](LICENSE)).
 Each pack also carries its own **References** section in the app, with per-source
 notes and links. This file is the consolidated list.
 
+## Rules
+
+- **IPSC Handgun Competition Rules, January 2026 edition** - the points Stage
+  math counts with: zone values (Appendix B2), best two hits (9.5.1), the hit
+  factor (9.2.1.1), a miss (9.4.4), a procedural (10.1.2), a target not shot
+  at (10.2.7) and disappearing targets (9.9.2). Read in the copy IPSC Slovenia
+  publishes. The break-even rule and the page's wording are TORRELD's own.
+  https://www.ipsc.org/
+
 ## Practitioners
 
 - **Practical Shooting Training Group** - Ben Stoeger, Hwansik Kim, Joel Park.

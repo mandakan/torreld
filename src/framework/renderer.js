@@ -522,6 +522,7 @@
       'fundamental a week. Know your fault: pick the program built for it.</p>' +
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
       (T.assess ? T.assess.heroHtml() : "") +
+      (T.calc ? T.calc.heroHtml() : "") +
       landingWeek() + (T.sync ? T.sync.buttonHtml() : "") + '</div>';
 
     var groups = KIND_GROUPS.map(function(g){

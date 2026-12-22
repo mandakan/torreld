@@ -4,7 +4,7 @@
 //   - With ?tv=1 at 1920x1080: arrows and Enter alone open a program, arm a
 //     drill and start it; the running timer covers the screen in large type;
 //     Enter stops it; Back returns to the programs.
-//   - Every control on the landing, in a program and in the guess can be
+//   - Every control on the landing, in a program, in stage math and in the guess can be
 //     reached by arrows.
 //   - The TV views pass axe.
 //
@@ -198,6 +198,13 @@ for (const name of engines) {
   if (lostAns.length) fail(`${name} guess, answer`, `not reachable by arrows: ${lostAns.join(', ')}`);
   await axe(page, `${name} tv guess, answer`);
   await page.evaluate(() => localStorage.removeItem('torreld.guess.v1'));
+
+  // Stage math: every field and switch.
+  await page.goto(URL_ + '?calc=1');
+  await page.waitForSelector('#calcHf');
+  const lostCalc = await unreachable(page);
+  if (lostCalc.length) fail(`${name} stage math`, `not reachable by arrows: ${lostCalc.join(', ')}`);
+  await axe(page, `${name} tv stage math`);
 
   // Remembered without the flag; ?tv=0 turns it off.
   await page.goto(URL_);
