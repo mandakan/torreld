@@ -22,9 +22,11 @@ notes and links. This file is the consolidated list.
   https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-1/ ,
   https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-2/ ,
   https://www.hkimshooting.com/blog-1
-- **Steve Anderson** - *Refinement and Repetition* (the par-time dry-fire format
-  this framework mirrors; several drills, including "Reload + 1", are re-expressed
-  from its named drills) and the *That Shooting Show* podcast.
+- **Steve Anderson** - *Refinement and Repetition*, a book of par-time dry-fire
+  drills (a start beep, a par beep, a par lowered over time: the format this
+  framework uses; its first drills put a reload between two strings of shots),
+  and the *That Shooting Show* podcast. TORRELD's drills, weeks and progressions
+  are its own; none is taken from the book.
   https://www.andersonshooting.com
 - **Modern Samurai Project** - Scott Jedlinski. Red-dot presentation: the draw
   delivers the dot to the eye; the support hand does nearly all the work of

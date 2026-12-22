@@ -82,6 +82,12 @@ The repo is dual-licensed: **code MIT** ([LICENSE](LICENSE)), **pack content CC 
 - **Credit the origin.** Every borrowed technique gets its practitioner/source in the pack's `references` tiers **and** in [CREDITS.md](CREDITS.md). Facts (stage briefings, match details) are free to state but still get a source line. Book/program/match names are used to credit only - no logos, no implied endorsement (nominative use).
 - **Cite, don't reproduce.** Link a source; don't quote its body text. Feeling the need for a verbatim quote is the signal to paraphrase instead.
 - **Keep CREDITS.md in sync in the same PR.** When a pack adds a source, update [CREDITS.md](CREDITS.md); the in-app References list and CREDITS.md must agree.
+- **Build programs ourselves.** One drill is a method and free to use. A source's selection of drills, their order and its ladder of levels are its own work. No pack takes its drill list, its week or its progression from one book, course or article. When three or more drills in a pack trace to one source, lay the pack beside that source and change what follows it.
+- **Name drills ourselves.** A drill gets a plain name for what the shooter does. A name a source coined is used to credit ("the wall drill, George Harris"), never as the name of a pack, a program or a feature.
+- **Say only what was read.** A sentence about what a book, course or video contains is written from the work itself or from its public description. Never from memory, and never "this page mirrors" a source.
+- **Nothing from behind a paywall or a course's terms.** Paid material is credited for the method it made known. Its drill sheets, standards tables, targets and course order stay out.
+- **Our own figures and targets.** Any mark, target or diagram is drawn here, never traced from a source's printable.
+- **Check the words.** `node scripts/source-overlap.mjs` compares pack text with every page the references link to. Run it before a pull request that adds or rewrites a pack and read what it lists; ten shared words in a row fail. It cannot read a book or a blocked page, so it clears nothing by itself.
 
 CC BY-SA covers TORRELD's own expression - it does not relicense anyone else's work. When monetized (donations), the bar for clean, original content is higher, not lower.
 

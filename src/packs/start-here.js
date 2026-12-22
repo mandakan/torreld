@@ -262,7 +262,7 @@ registerPack({
           tier: "Elite practitioners",
           items: [
             { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park train the draw, the transition and the reload as separate par-time drills before joining them, as this week does. Much is paywalled; the free class videos are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this page mirrors: short drills, a start beep, a par beep, and a par you lower over time.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] },
+            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills. The start beep, the par beep and a par you lower over time are the format used here.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] },
             { src: "Modern Samurai Project",            grade: "Red-dot specialist", body: "Scott Jedlinski on presenting a pistol with a dot: the gun comes to the line between eye and target, so the dot is in the window on arrival. Grounds the dot reading in Ready-up.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] }
           ]
         },

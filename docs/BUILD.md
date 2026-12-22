@@ -39,6 +39,7 @@ node scripts/sync-check.mjs         # sync in a browser against a stand-in servi
 node scripts/assess-check.mjs       # the test by taps on a phone screen, in both engines (needs playwright, axe-core)
 node scripts/tv-check.mjs           # TV mode with keys only, in both engines (needs playwright, axe-core)
 node scripts/copy-lint.mjs          # copy check: banned padding, word budgets per field
+node scripts/source-overlap.mjs     # by hand, needs network: pack text against the pages it cites
 ```
 
 **Functional check** - open `dist/index.html` in a browser:
