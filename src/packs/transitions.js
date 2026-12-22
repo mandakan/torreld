@@ -254,7 +254,7 @@ registerPack({
           tier: "Elite practitioners",
           items: [
             { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Ben Stoeger, Hwansik Kim and Joel Park. Rob Epifania credits Kim with a drill that moves head and eyes, then arms, then the gun; Eyes only and Eyes then gun take its first and last steps.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this framework mirrors.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
+            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills. The start beep, the par beep and a par you lower over time are the format used here.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
           ]
         },
         {

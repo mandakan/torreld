@@ -55,6 +55,10 @@ The pack content ships under **CC BY-SA 4.0** on a public, donation-supported re
 - **No third-party media.** Packs are text + CSS only. Never embed a source's image, diagram, or table. Keep it that way.
 - **Credit every source twice.** It goes in the pack's `references` tiers (Phase 2) **and** in [`CREDITS.md`](../../../CREDITS.md). Facts (stage briefings, match details) are free to state but still get a source line. Names of books/programs/matches are used to credit only - no logos, no implied endorsement.
 - **Cite, don't reproduce.** Link the source; don't quote its body. Wanting a verbatim quote is the signal to paraphrase.
+- **Build the program yourself.** One drill is free to use; a source's selection, order and ladder of levels are not. Never take a pack's drill list, week or progression from one book, course or article. Three or more drills from one source: lay the pack beside it and change what follows it.
+- **Name drills yourself**, for what the shooter does. A source's coined name appears only where it is credited.
+- **Say only what you read.** Describe a book, course or video from the work or its public description, never from memory. Nothing comes from behind a paywall or a course's terms beyond the method it made known.
+- **Run `node scripts/source-overlap.mjs <pack-id>`** before the pull request and read every run it lists. It cannot read books or blocked pages.
 
 If you can't write a pack without leaning on a source's exact words, stop - that's a content problem, not a formatting one. See [`CLAUDE.md` Licensing and attribution](../../../CLAUDE.md).
 
@@ -98,7 +102,7 @@ People who win at the highest level and teach. Authority is results, not credent
 
 - **PSTG (Practical Shooting Training Group)** - Stoeger, Hwansik Kim, Joel Park. Default starting point for IPSC/USPSA-adjacent material.
 - **Modern Samurai Project** - Scott Jedlinski. Default for red-dot pistol.
-- **Steve Anderson** - *Refinement and Repetition* is the par-time dry-fire format this whole framework mirrors.
+- **Steve Anderson** - *Refinement and Repetition* is a book of par-time dry-fire drills, the format this framework uses. Credit it for the format; describe its contents only from the book or its public description.
 - **Hwansik Kim** - analytical mechanics, often on YouTube.
 
 Cite the **homepage** of the practitioner's site, not deep links to individual courses or videos that may rotate. If you cite a specific YouTube video, verify the URL resolves *now* - don't trust memory.

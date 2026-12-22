@@ -251,7 +251,7 @@ registerPack({
           tier: "Elite practitioners",
           items: [
             { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Stoeger's Easy Exit drill teaches leaving during the last shot, starting with a weight shift toward the next position, which disturbs the sights less than lifting a foot. Exit on the click is the dry version.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Stoeger - Easy Exit drill", url: "https://www.benstoeger.com/livefire-drill-easy-exit" }] },
-            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is the par-time dry-fire format this page mirrors.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
+            { src: "Steve Anderson",                    grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills. The start beep, the par beep and a par you lower over time are the format used here.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com" }] }
           ]
         },
         {
