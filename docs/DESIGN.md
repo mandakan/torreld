@@ -57,6 +57,10 @@ See [ARCHITECTURE.md → Console UX](ARCHITECTURE.md#console-ux-mobile-sheet-des
 
 ---
 
+### The guess
+
+The guess (`docs/ARCHITECTURE.md`, "The guess") reuses the test's parts. A statement is a line of text with the segmented control under it, Rarely first and pressed, so the list reads down the left edge and a thumb marks only what happens. The answer is a numbered list: the program's name as a link, and under it how often and the statement in muted text. On the landing the two ways in sit one above the other, Test it filled and Guess it outlined, each with a line on what it costs.
+
 ### The test
 
 The test view (`docs/ARCHITECTURE.md`, "The test") is laid out for the phone and reuses the timer's parts: the readout and its colours, the status lamp, the green Clean and the outlined Not clean. The rep block keeps one height from Start to judging, with the judge buttons shown dimmed while a rep runs, so nothing moves under a thumb. A result row is the test's name and clean par, the element's cost against its target, and a bar whose middle is the target: green up to it, amber past it. At 860 px and up the earlier tests sit beside the rows.

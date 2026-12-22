@@ -89,7 +89,9 @@ name:          string   // short label shown on the landing card and brand-home 
 kind?:         string   // "fundamental" | "protocol" | "overlay" | "supplement"; landing group (default protocol)
 order?:        number   // sort position within its landing group, lower first (default 50)
 noGun?:        boolean  // true for a pack trained without a gun; hides the safety routine
-symptom?:      string   // one "run this if" sentence on the landing card; the user's fault, not the pack
+symptom?:      string   // one "run this if" sentence on the landing card; the user's fault, not the pack.
+                        // Also the pack's statement in the guess, answered rarely, sometimes or often
+matchOnly?:    boolean  // the symptom shows only in a match: not asked of a shooter who shoots none
 documentTitle: string   // applied to <title> when this pack is active
 share?:        {        // used at build time (OG/stubs) and at runtime (landing cards)
   title:       string,  // pack headline for the OG card (plain ASCII, one line)
@@ -187,10 +189,21 @@ Design and reasons: `docs/superpowers/specs/2026-12-21-fault-test-design.md`.
 - `src/framework/assess-core.js` is the rules, pure: the five tests (first par, step, floor), the ladder (`ladder`, `rep`: four clean of five pass a rung, two not clean fail it, a failed first rung walks up to three rungs slower, "over" when none holds), and the reading (`rows`, `pick`, `change`). The table of targets and how often each element comes up in a stage is here and nowhere else. `tests/assess-core.test.mjs` covers it.
 - `src/framework/assess.js` is the view and the stored list (`torreld.tests.v1`, a list that only grows). The view has its own address (`?test=1`) and history entry, owned by `switcher.js`; it is drawn into `#hero` and `#app` with the timer console hidden, like the landing. Its steps: set-up, a test's card with the rep display, the par found, the result. A run lives in memory only, so Back, the brand link or a reload drop a test under way and nothing partial is stored.
 - A rep is `TORRELD.timer.rep({par, dmin, dmax, onGo, onTick, onPar})`: the timer's beeps and random delay, drawn by the test's own readout. The drill timer and its sheet are not used, and a test changes no drill's par.
-- The landing hero shows "Find your fault", or the last result with a link to the program it names.
-- Sync: the blob's schema is 2 and carries `tests`, joined by the union on id (see "Sync between devices").
+- The landing hero shows "Find your fault" with the two ways in (Test it, Guess it), the last guess when no test has been run, or the last test result with a link to the program it names. A test result goes before a guess.
+- Sync: the blob carries `tests`, joined by the union on id (see "Sync between devices").
 
 `scripts/assess-check.mjs` runs two short tests by taps at 360 x 640 in Chromium and WebKit.
+
+## The guess: questions in place of the test
+
+Design and reasons: `docs/superpowers/specs/2026-12-22-guess-design.md`.
+
+- `src/framework/guess-core.js` is the rules, pure. `statements(packs, matches)` are the packs' own `symptom` lines, the more basic skill first; a pack marked `matchOnly` is left out for a shooter who shoots no matches, and Start here is never a statement. `ranked(packs, entry)` is up to three programs: often before sometimes, a tie to the more basic skill, Start here first for a shooter new to dry fire. `tests/guess-core.test.mjs` covers it and fails when a pack other than Start here has no `symptom`.
+- `src/framework/guess.js` is the view and the stored answers (`torreld.guess.v1`, the latest only). The view has its own address (`?guess=1`) and history entry, owned by `switcher.js`, and is drawn like the test's. Leaving the questions before "See the guess" stores nothing.
+- Nothing is measured and the page says so on the answer and on the landing.
+- Sync: the blob's schema is 3 and carries `guess`; the one answered last is kept.
+
+`scripts/guess-check.mjs` runs the flow by taps at 360 x 640 in Chromium and WebKit.
 
 ## TV: a remote's arrows, and a big timer
 
@@ -214,7 +227,7 @@ Everything shown is derived from the list: sessions done per pack (distinct sess
 
 Design and reasons: `docs/superpowers/specs/2026-12-21-sync-design.md`. The service is gelopard-sync; its client is vendored unchanged in `src/vendor/sync/` and inlined by `build.py` as `TORRELD.vendor.sync`, each file in its own function with `export` removed.
 
-- **`sync-blob.js`** is the only place that knows what a save holds: the session log, the par times and the finished tests (schema 2; it reads schema 1, and a page still on schema 1 refuses a schema 2 save and asks for a reload). Joining two saves is the union of the log on id, the union of the tests on id and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
+- **`sync-blob.js`** is the only place that knows what a save holds: the session log, the par times, the finished tests and the latest guess (schema 3; it reads schemas 1 and 2, and a page on an older schema refuses a later save and asks for a reload). Joining two saves is the union of the log on id, the union of the tests on id, the guess answered last and, per drill, the par entry that changed last (`at`). A reset is an entry with no par, so it is not undone by another device.
 - **`sync.js`** makes the engine, schedules it and owns the sheet. Pull on open and when the page comes back to the front (not while a set runs); push three seconds after the log or a par time changes, and when the page is hidden.
 - **Sealed.** The save is encrypted on the device; the key travels in the link code (36 characters, shown as a QR code and a link) and never reaches the service.
 - **Linking joins.** The engine takes the other device's save as it is; `sync.js` reads this device's save first and merges it back in, so linking removes nothing.

@@ -9,6 +9,7 @@ registerPack({
   documentTitle: "TORRELD - One hand dry-fire",
   kind: "fundamental",
   order: 60,
+  matchOnly: true,
   symptom: "A stage says firing hand only or support hand only, and your sights fall apart.",
   share: {
     title: "One hand",

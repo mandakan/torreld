@@ -65,11 +65,15 @@
     if(T.progress.reload) T.progress.reload();
     if(T.log.reload) T.log.reload();
     if(T.assess) T.assess.reload();
+    if(T.guess) T.guess.reload();
     if(onLanding() && !(dlg && dlg.open)) T.renderLanding();
   }
 
-  /* The landing is on screen (the test view has no active pack either). */
-  function onLanding(){ return !T.activeId && !!T.renderLanding && !(T.assess && T.assess.isActive()); }
+  /* The landing is on screen (the test and the guess have no active pack either). */
+  function onLanding(){
+    return !T.activeId && !!T.renderLanding && !(T.assess && T.assess.isActive()) &&
+      !(T.guess && T.guess.isActive());
+  }
 
   /* No set and no test under way: the stores may be swapped. */
   function idle(){
@@ -313,6 +317,7 @@
     T.progress.onChange = changed;
     T.log.onChange = changed;
     if(T.assess) T.assess.onChange = changed;
+    if(T.guess) T.guess.onChange = changed;
     document.addEventListener("visibilitychange", function(){
       if(document.visibilityState === "hidden"){ clearTimeout(pushTimer); push({ keepalive: true }); }
       else pull();

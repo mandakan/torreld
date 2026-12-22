@@ -9,6 +9,7 @@ registerPack({
   documentTitle: "TORRELD - Movement dry-fire: exits and entries",
   kind: "fundamental",
   order: 50,
+  matchOnly: true,
   symptom: "You stop at a position and only then start to aim.",
   share: {
     title: "Movement",

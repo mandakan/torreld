@@ -19,6 +19,7 @@ registerPack({
   name: "Stage planning",
   documentTitle: "TORRELD - Stage planning dry-fire",
   kind: "protocol",
+  matchOnly: true,
   symptom: "Your plan evaporates at the buzzer, or you rebuild it mid-stage.",
   share: {
     title: "Stage-planning dry-fire",
