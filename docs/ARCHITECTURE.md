@@ -64,14 +64,19 @@ The output (`dist/index.html`) is byte-self-contained. Same sources → same art
 
 Pack load order matters for the default-pack fallback (`packs[0]`). Default sort is alphabetical by filename. Prefix with `00-`, `10-`, etc. if you need explicit ordering.
 
-### OG images and share stubs
+### Addresses and share images
 
-After writing `dist/index.html` the build also emits static assets for social sharing:
+On the site a program lives at `/p/<id>/` and a drill at `/p/<id>/<drill>/`. A copy of the file anywhere else (`file://`, a preview) knows only `?pack=<id>`; `T.share.served` in `share.js` tells the two apart. `?pack=<id>` still opens on the site and is rewritten.
 
-1. `extract_pack_meta(text, stem)` reads each pack's `name`, `documentTitle`, and optional `share` block by first-match regex.
-2. For each pack (and a site-level default), `render_og_svg` fills `{{TITLE}}` and `{{TAGLINE}}` tokens in `src/framework/og-template.svg` and writes `dist/og/<id>.svg`. If `rsvg-convert` is present, it rasterizes that to `dist/og/<id>.png` (1200x630).
-3. `render_stub` writes `dist/p/<id>/index.html` - a static page with canonical, og, and twitter meta pointing at the absolute PNG URL, plus an inline `location.replace()` that redirects browsers to `/?pack=<id>` (preserving the hash) and a `<noscript>` meta-refresh fallback.
-4. The same flame SVG used for the favicon (a `linearGradient` masked by the T shape) is embedded in the OG template as the card's accent element.
+1. `extract_pack_meta` reads each pack's `name`, `documentTitle`, `symptom` and optional `share` block by first-match regex, and `extract_drills` finds every drill by its `timer` and `label`. `scripts/share-check.mjs` compares what they found with what the packs register.
+2. `dist/p/<id>/index.html` is the app with that program's head. It is not a redirect, so a reload keeps its history entry and place, and an address copied from the bar has the right preview.
+3. `dist/p/<id>/<drill>/index.html` (`render_stub`) holds the drill's preview and goes on to `/p/<id>/#drill-<drill>`. A server never sees the part after `#`, which is why a drill needs an address of its own. The card it lands on links to the safety steps above it.
+4. `og_default`, `og_pack` and `og_drill` draw the body of `src/framework/og-template.svg`: a drill shows its par as the timer does, a program its `symptom`. `rsvg-convert` turns each into a 1200x630 PNG when present.
+5. `src/share-links.txt` lists every address that has been live. `check_links` stops the build when one would break.
+
+The Share button (`share.js`) opens the phone's own share sheet, and copies the link on a computer. TV mode hides it.
+
+The same flame SVG used for the favicon (a `linearGradient` masked by the T shape) is embedded in the OG template as the card's accent element.
 
 PNGs are live-site-only assets. They are referenced by absolute URL and are not fetched at runtime or for `file://` use. See [BUILD.md](BUILD.md) for the rasterizer install command and the test runner.
 

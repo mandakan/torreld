@@ -609,6 +609,32 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
 .arm button:active{background:rgba(255,176,46,.18)}
 .arm button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
+/* Share sits beside the drill's own action and stays the quieter of the two. */
+.card-acts{display:flex;gap:10px;margin-top:16px}
+.card-acts .arm{flex:1;margin-top:0}
+.hero-share{margin-top:16px}
+.share{
+  min-width:112px;
+  min-height:var(--tap);
+  padding:0 14px;
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line2);
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  transition:border-color var(--dur-quick) var(--ease-enter),transform var(--dur-press) var(--ease-enter);
+}
+.share:hover{border-color:var(--amber)}
+.share:active{transform:scale(.97)}
+.share:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+html.tv .share,html.tv .hero-share{display:none}   /* a TV has nowhere to send it */
+.card-safety{margin:0 0 12px;font-size:14px}
+.card-safety a{color:var(--amber);display:inline-flex;align-items:center;min-height:var(--tap);border-bottom:0;text-decoration:underline;text-underline-offset:4px}
+
 /* Show which card is currently armed in the timer. Border plus a faint inset
    ring only - no outer glow; the live readout is the one element that glows. */
 .card.armed{

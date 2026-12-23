@@ -2,7 +2,7 @@
 # Verify the built dist/ tree before it ships:
 #   - no unresolved <!-- INJECT:* --> tokens in index.html
 #   - favicon and default OG card present
-#   - every per-pack stub has its OG png and an absolute og:image URL
+#   - every program page and drill address has its OG png and an absolute og:image URL
 #
 # Pack IDs are discovered from dist/p/* so a newly added pack is checked automatically -
 # no hardcoded list to drift (that gap is exactly how hfo-masters slipped past the old
@@ -32,6 +32,12 @@ for dir in "${packs[@]}"; do
   [ -f "$DIST/p/$pid/index.html" ] || err "missing stub for $pid"
   grep -q "https://torreld.urdr.dev/og/$pid.png" "$DIST/p/$pid/index.html" \
     || err "stub $pid missing absolute og:image"
+  for drill in "$dir"*/; do
+    path="$pid/$(basename "$drill")"
+    grep -q "https://torreld.urdr.dev/og/" "$drill/index.html" || err "$path missing absolute og:image"
+    img=$(grep -o 'property="og:image" content="[^"]*"' "$drill/index.html" | sed 's/.*urdr.dev//; s/"$//')
+    [ -s "$DIST$img" ] || err "missing $DIST$img, the image of $path"
+  done
 done
 
 if [ "$fail" -eq 0 ]; then

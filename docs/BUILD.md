@@ -17,8 +17,11 @@ The output is byte-self-contained - same sources → same bytes. `dist/` is giti
 In addition to `dist/index.html`, the build also emits:
 
 - `dist/favicon.svg` and `dist/favicon.png` / `dist/apple-touch-icon.png`
-- `dist/og/default.{svg,png}` and `dist/og/<id>.{svg,png}` per pack
-- `dist/p/<id>/index.html` per-pack share stubs (carry static OG meta and redirect to `/?pack=<id>`)
+- `dist/og/default.{svg,png}`, `dist/og/<id>.{svg,png}` per pack and `dist/og/<id>/<drill>.{svg,png}` per drill
+- `dist/p/<id>/index.html`: the whole app at the program's own address, with the program's title and preview
+- `dist/p/<id>/<drill>/index.html`: a small page with the drill's preview that goes on to its card
+
+The build stops when a drill is missing from `src/share-links.txt` (run `python3 build.py --add-links`) or when an address in it no longer exists. A renamed or removed drill keeps its line: `program/old-name -> program/new-name`.
 
 SVG->PNG rasterization uses `rsvg-convert` (from `librsvg`). When the tool is absent the build skips PNGs and prints a one-line warning. PNGs are only required for the live site - social crawlers fetch them by absolute URL. `file://` offline use does not need them.
 
@@ -108,7 +111,7 @@ Every push to `main` triggers `.github/workflows/deploy.yml`:
 3. `sudo apt-get install -y librsvg2-bin` (SVG rasterizer; needed for OG and favicon PNGs)
 4. `python3 -m unittest discover -s tests -t .` (build unit + integration tests)
 5. `make build`
-6. `scripts/verify-dist.sh` - no unresolved `<!-- INJECT:* -->` tokens; `favicon.png`, `og/default.png`, and every pack's PNG and stub exist
+6. `scripts/verify-dist.sh` - no unresolved `<!-- INJECT:* -->` tokens; `favicon.png`, `og/default.png`, and the PNG of every program and drill exists
 7. `scripts/check-js.mjs` - syntax-check the inline JS
 8. `cloudflare/wrangler-action@v3` with **`wranglerVersion: '4'`** (pinned - wrangler 3 doesn't support assets-only Workers and will fail with `Missing entry-point`)
 

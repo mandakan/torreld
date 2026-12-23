@@ -58,87 +58,81 @@ class TestExtractPackMeta(unittest.TestCase):
         self.assertEqual(m["name"], "whatever")
 
 
-class TestRenderOgSvg(unittest.TestCase):
-    TPL = '<svg>{{TITLE}}|{{TAGLINE}}</svg>'
+PACK = '''
+  data: {
+    hero: { title: ["Stage", "in chunks."] },
+    drills: { title: "The drills", items: [
+      { title: "Chunk &amp; anchor", why: "A <em>chunk</em> is a &quot;part&quot;.",
+        read: { gate: { sign: "x" } },
+        timer: { mode: "circuit", par: "10", reps: "8", rest: "5" },
+        label: "Chunk-and-anchor" },
+      { title: "Second", why: "Why two.",
+        timer: { mode: "par", par: "0.8", reps: "1", rest: "0" }, label: "Second" }
+    ] }
+  }
+'''
 
-    def test_fills_tokens(self):
-        out = build.render_og_svg(self.TPL, "Reloads", "look-in")
-        self.assertEqual(out, "<svg>Reloads|look-in</svg>")
 
-    def test_escapes_and_has_no_raw_angle_brackets_in_values(self):
-        out = build.render_og_svg(self.TPL, "A & <b>", "")
+class TestDrills(unittest.TestCase):
+    def test_every_drill_with_its_text_as_plain_text(self):
+        one, two = build.extract_drills(PACK)
+        self.assertEqual(one["slug"], "chunk-and-anchor")
+        self.assertEqual(one["title"], "Chunk & anchor")
+        self.assertEqual(one["why"], 'A chunk is a "part".')
+        self.assertEqual(one["timer"]["par"], "10")
+        self.assertEqual((two["title"], two["why"]), ("Second", "Why two."))
+
+
+class TestShareImages(unittest.TestCase):
+    def test_drill_shows_the_par_as_the_timer_does(self):
+        out = build.og_drill("Stage planning", "A & <b>", {"mode": "circuit", "par": "3", "reps": "4"})
+        self.assertIn(">3.00<", out)
+        self.assertIn(">4 reps<", out)
         self.assertIn("A &amp; &lt;b&gt;", out)
 
-    def test_truncates_long_title(self):
-        long = "x" * 80
-        out = build.render_og_svg(self.TPL, long, "")
-        self.assertNotIn("x" * 80, out)
-        self.assertIn("...", out)
+    def test_a_single_rep_is_not_a_set(self):
+        out = build.og_drill("Draw", "Draw", {"mode": "par", "par": "1.2", "reps": "1"})
+        self.assertNotIn("reps", out)
 
-    def test_title_font_size_shrinks_for_long_titles(self):
-        short = build._title_font_size("Reloads")
-        longt = build._title_font_size("Stage-planning dry-fire")
-        self.assertEqual(short, 96)             # short title hits the cap
-        self.assertLess(longt, short)           # long title scales down
-        self.assertGreaterEqual(longt, 40)      # never below the readable floor
-
-    def test_titlesize_token_is_filled(self):
-        tpl = '<text font-size="{{TITLESIZE}}">{{TITLE}}</text>'
-        out = build.render_og_svg(tpl, "Reloads dry-fire", "")
-        self.assertNotIn("{{TITLESIZE}}", out)
-        self.assertRegex(out, r'font-size="\d+"')
+    def test_long_names_shrink(self):
+        self.assertEqual(build._fit("Draw", 104), 104)
+        self.assertLess(build._fit("Reload on a tightening clock", 104), 60)
 
 
-class TestRenderStub(unittest.TestCase):
-    META = {
-        "id": "reloads",
-        "title": "Reloads dry-fire",
-        "description": "Look-in and carrier index.",
-    }
-
+class TestDrillPage(unittest.TestCase):
     def setUp(self):
-        self.html = build.render_stub(self.META, "https://torreld.urdr.dev")
+        drill = build.extract_drills(PACK)[0]
+        self.html = build.render_stub("stage-planning", "Stage planning", drill, "https://torreld.urdr.dev")
 
-    def test_canonical_points_to_app_url(self):
-        self.assertIn(
-            '<link rel="canonical" href="https://torreld.urdr.dev/?pack=reloads">',
-            self.html,
-        )
+    def test_its_own_address_and_image(self):
+        for tag in ('<link rel="canonical" href="https://torreld.urdr.dev/p/stage-planning/chunk-and-anchor/">',
+                    '<meta property="og:image" content="https://torreld.urdr.dev/og/stage-planning/chunk-and-anchor.png">',
+                    '<meta property="og:title" content="Chunk &amp; anchor - Stage planning">',
+                    'name="twitter:card" content="summary_large_image"'):
+            self.assertIn(tag, self.html)
 
-    def test_og_image_is_absolute_png(self):
-        self.assertIn(
-            '<meta property="og:image" content="https://torreld.urdr.dev/og/reloads.png">',
-            self.html,
-        )
+    def test_goes_on_to_the_card_and_keeps_the_query(self):
+        self.assertIn('location.replace("/p/stage-planning/" + location.search + "#drill-chunk-and-anchor")', self.html)
+        self.assertIn('content="0;url=/p/stage-planning/#drill-chunk-and-anchor"', self.html)
 
-    def test_og_url_is_stub_url(self):
-        self.assertIn(
-            '<meta property="og:url" content="https://torreld.urdr.dev/p/reloads">',
-            self.html,
-        )
 
-    def test_twitter_large_card(self):
-        self.assertIn('name="twitter:card" content="summary_large_image"', self.html)
+class TestLinks(unittest.TestCase):
+    def errors(self, text, *current):
+        return build.check_links(build.parse_links(text), set(current))
 
-    def test_body_redirects_preserving_hash(self):
-        self.assertIn('location.replace("/?pack=reloads" + location.hash)', self.html)
+    def test_all_listed(self):
+        self.assertEqual(self.errors("# note\n\ndraw\ndraw/one\n", "draw", "draw/one"), [])
 
-    def test_noscript_fallback_present(self):
-        self.assertIn('http-equiv="refresh"', self.html)
-        self.assertIn('href="/?pack=reloads"', self.html)
+    def test_new_drill_must_be_listed(self):
+        self.assertIn("--add-links", self.errors("draw\n", "draw", "draw/one")[0])
 
-    def test_pid_with_quote_escaped_in_html_attributes(self):
-        # Fix 1: pid must be escape_xml'd in attribute contexts (defense-in-depth).
-        # The raw quote must not break out of any HTML attribute.
-        meta = {"id": 'x"y', "title": "Test", "description": "Test desc"}
-        html = build.render_stub(meta, "https://example.com")
-        # Canonical href, og:url, og:image, noscript href -- all must use &quot;
-        self.assertIn('href="https://example.com/?pack=x&quot;y"', html)
-        self.assertIn('content="https://example.com/p/x&quot;y"', html)
-        self.assertIn('content="https://example.com/og/x&quot;y.png"', html)
-        # noscript fallback attributes must also be escaped
-        self.assertIn('content="0;url=/?pack=x&quot;y"', html)
-        self.assertIn('href="/?pack=x&quot;y"', html)
+    def test_renamed_drill_must_point_somewhere(self):
+        self.assertIn("draw/one is gone", self.errors("draw\ndraw/one\ndraw/two\n", "draw", "draw/two")[0])
+        self.assertEqual(self.errors("draw\ndraw/one -> draw/two\ndraw/two\n", "draw", "draw/two"), [])
+
+    def test_old_address_must_point_at_a_drill_that_exists(self):
+        self.assertEqual(len(self.errors("draw\ndraw/one -> draw/three\n", "draw")), 1)
+        self.assertEqual(len(self.errors("draw\ndraw/one -> draw\n", "draw")), 1)
 
 
 class TestFaviconAndHead(unittest.TestCase):
@@ -158,6 +152,13 @@ class TestFaviconAndHead(unittest.TestCase):
         self.assertIn('rel="icon" type="image/svg+xml" href="data:image/svg+xml,FAKE"', head)
         self.assertIn('<meta property="og:image" content="https://torreld.urdr.dev/og/default.png">', head)
         self.assertIn('name="twitter:card" content="summary_large_image"', head)
+
+    def test_render_head_for_a_program(self):
+        head = build.render_head("x", "https://torreld.urdr.dev",
+                                 {"id": "reloads", "title": "Reloads & more", "description": "d"})
+        self.assertIn('<link rel="canonical" href="https://torreld.urdr.dev/p/reloads/">', head)
+        self.assertIn('content="https://torreld.urdr.dev/og/reloads.png"', head)
+        self.assertIn('<meta property="og:title" content="Reloads &amp; more">', head)
 
 
 class TestRasterize(unittest.TestCase):

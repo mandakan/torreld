@@ -8,8 +8,11 @@
  *     (?numbers=1), drawn by calc.js.
  *   - The guess (?guess=1), drawn by guess.js. Leaving the questions stores nothing.
  *
+ * On the site a pack's address is /p/<id>/ (share.js); ?pack=<id> still opens
+ * it, and the address is rewritten. Elsewhere the file knows only ?pack=<id>.
+ *
  * Boot decision:
- *   1. ?pack=<valid id> in the URL  -> that pack (deep links, share stubs).
+ *   1. A valid pack in the URL      -> that pack (deep links, shared links).
  *   2. bare URL + a remembered pack -> the landing entry, with the pack pushed
  *                                      on top of it, so Back reaches the list.
  *   3. otherwise                    -> landing picker.
@@ -49,7 +52,9 @@
     try {
       var u = new URL(window.location.href);
       var p = u.searchParams.get("pack");
-      return isPack(p) ? p : null;
+      if(isPack(p)) return p;
+      var m = T.share.served && /^\/p\/([a-z0-9-]+)\/?$/.exec(u.pathname);
+      return m && isPack(m[1]) ? m[1] : null;
     } catch(e){ return null; }
   }
 
@@ -98,7 +103,7 @@
   }
   function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlCalc() ? CALC : urlNumbers() ? NUMBERS : urlPack(); }
 
-  /* The URL for a view: ?pack=<id>, ?test=1, ?guess=1, ?calc=1,
+  /* The URL for a view: /p/<id>/ on the site and ?pack=<id> elsewhere, ?test=1, ?guess=1, ?calc=1,
      ?numbers=1 or none,
      other params kept, no hash. */
   function viewUrl(id){
@@ -109,8 +114,9 @@
       u.searchParams.delete("calc");
       u.searchParams.delete("numbers");
       if(VIEWS[id]){ u.searchParams.delete("pack"); u.searchParams.set(VIEWS[id].param, "1"); }
-      else if(id) u.searchParams.set("pack", id);
+      else if(id && !T.share.served) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
+      if(T.share.served) u.pathname = id && !VIEWS[id] ? "/p/" + id + "/" : "/";
       u.hash = "";
       return u.toString();
     } catch(e){ return null; }
@@ -347,6 +353,17 @@
     });
   }
 
+  /* A link to one drill lands past the safety steps: the card points to them. */
+  function arrived(){
+    var id = window.location.hash || "";
+    if(id.indexOf("#drill-") !== 0 || !document.getElementById("safety-h")) return;
+    var card = document.getElementById(id.slice(1)), p = document.createElement("p");
+    if(!card) return;
+    p.className = "card-safety";
+    p.innerHTML = '<a href="#safety-h">Read the safety steps first</a>';
+    card.insertBefore(p, card.firstChild);
+  }
+
   function boot(){
     if(!T.packs.length){
       document.getElementById("app").innerHTML =
@@ -389,8 +406,10 @@
       /* Shared link or reload: keep a state this entry already has. */
       var keep = (st.v === "pack" && st.pack === id) ? copy(st) : viewState(id, false);
       keep.sheet = false;
-      hReplace(keep);
+      var at = viewUrl(id);
+      hReplace(keep, at ? at + (window.location.hash || "") : undefined);
       showPack(id);
+      arrived();
     } else {
       var last = readLast();
       hReplace(viewState(null), viewUrl(null) || undefined);
