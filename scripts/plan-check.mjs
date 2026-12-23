@@ -72,16 +72,19 @@ for (const name of engines) {
   await look(page, `${name} every choice made`);
 
   // The levels: the numbers follow, and the choices made stay open.
-  for (const [lv, past] of [['new', '57 23.9 s 2.38'], ['strong', '69 13.8 s 5.00'], ['pro', '71 11.4 s 6.23']]) {
-    await page.locator(`[data-level="${lv}"]`).tap();
+  for (const [lv, past] of [['new', '58 23.6 s 2.46'], ['strong', '69 13.8 s 5.00'], ['pro', '70 11.5 s 6.09'],
+    ['open new', '60 23.1 s 2.60'], ['standard strong', '71 14.7 s 4.83'], ['open pro', '74 10.5 s 7.05']]) {
+    const [id, group] = lv.split(' ').reverse();
+    if (group) await page.locator(`[data-group="${group}"]`).tap();
+    await page.locator(`[data-level="${id}"]`).tap();
     const got = (await page.locator('#plBody .st-table').first().locator('tr:last-child td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
     if (got !== past) fail(name, `running past P2 at level ${lv} reads "${got}"`);
     if ((await page.locator('.st-answer:visible').count()) !== 5) fail(name, `level ${lv} closed an answer`);
     if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
-    if ((await page.getAttribute(`[data-level="${lv}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
+    if ((await page.getAttribute(`[data-level="${id}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
   }
-  if (!(await page.textContent('#plBody')).includes('was worth 2.8')) fail(name, 'the last scene does not follow the level');
-  await look(page, `${name} level pro`);
+  if (!(await page.textContent('#plBody')).includes('was worth 4.3')) fail(name, 'the last scene does not follow the level');
+  await look(page, `${name} open pro`);
 
   // On to the program, back, and in from the program's own link.
   await page.locator('[data-pack="stage-planning"]').tap();
@@ -108,10 +111,12 @@ for (const name of engines) {
   await page.waitForSelector('#stChart svg');
   if (await page.$('#pl-h')) fail(name, 'both lessons are on screen');
   await page.locator('[data-level="new"]').click();
+  await page.locator('[data-group="standard"]').click();
   await page.goBack();
   await page.waitForSelector('#pl-h');
   if ((await page.getAttribute('[data-level="new"]', 'aria-pressed')) !== 'true') fail(name, 'the level did not follow from Stage math');
-  if (!(await page.textContent('#plBody')).includes('hit factor 2.41')) fail(name, 'the numbers did not follow the level from Stage math');
+  if ((await page.getAttribute('[data-group="standard"]', 'aria-pressed')) !== 'true') fail(name, 'the group did not follow from Stage math');
+  if (!(await page.textContent('#plBody')).includes('hit factor 2.36')) fail(name, 'the numbers did not follow the level from Stage math');
   await browser.close();
 }
 

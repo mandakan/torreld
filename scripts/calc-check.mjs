@@ -2,8 +2,8 @@
 //
 //   - In from the landing to the lesson: each choice opens its answer in
 //     place, the page does not move, and no paragraph runs over 50 words.
-//   - The lesson (?calc=1): the slider, the places
-//     and the power factor move the limits. On to the calculator
+//   - The lesson (?calc=1): the slider, the places, the level and the group
+//     (minor, Open major, Standard major) move the limits. On to the calculator
 //     (?numbers=1); Back goes the same way out.
 //   - The numbers: the hit factor, a row a choice, the power factor, the
 //     chance, a decimal comma, and the verdict on one choice.
@@ -85,7 +85,7 @@ for (const name of engines) {
   // The limits for a miss, a D and a C.
   const limits = () => page.locator('#stLimits td').allTextContents().then((l) => l.join(' '));
   await expect(name, 'the limits, minor at 0.7 s', await limits(), '21.4 5.7 2.9');
-  await tap(page, '[data-st-pf="major"]');
+  await tap(page, '[data-group="open"]');
   await expect(name, 'the limits, major at 0.7 s', await limits(), '21.4 4.3 1.4');
   await tap(page, '[data-st-place="run"]');
   await expect(name, 'the limits, major at 3.8 s', await limits(), '3.9 0.8 0.3');
@@ -95,13 +95,21 @@ for (const name of engines) {
   await page.keyboard.press('ArrowLeft');
   await expect(name, 'the time after an arrow key', await text(page, '#stCostV'), '3.7 s');
   if (await page.locator('[data-st-place][aria-pressed="true"]').count()) fail(name, 'a place is still chosen at 3.7 s');
-  await tap(page, '[data-st-pf="minor"]');
+  await tap(page, '[data-group="minor"]');
   await tap(page, '[data-st-place="back"]');
   await expect(name, 'the limits, minor at 1.1 s', await limits(), '13.6 3.6 1.8');
 
   // The levels: the numbers and the place follow, and the choices stay open.
-  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '1.9'], ['strong', '16.7 4.4 2.2', '2.9'], ['pro', '21.4 5.7 2.9', '2.4']]) {
-    await tap(page, `[data-level="${lv}"]`);
+  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '2'], ['strong', '16.7 4.4 2.2', '2.9'], ['pro', '21.4 5.7 2.9', '2.3'],
+    ['open new', '12.5 2.5 0.8', '2.1'], ['open strong', '16.7 3.3 1.1', '3.1'], ['open pro', '21.4 4.3 1.4', '2.7'],
+    ['standard new', '12.5 2.5 0.8', '1.9'], ['standard strong', '16.7 3.3 1.1', '2.8'], ['standard pro', '21.4 4.3 1.4', '2.2']]) {
+    const [id, group] = lv.split(' ').reverse();
+    if (group) await tap(page, `[data-group="${group}"]`);
+    await tap(page, `[data-level="${id}"]`);
+    const few = (await text(page, '#lvShare')).includes('too few shooters');
+    if (few !== ['open new', 'standard new', 'standard pro'].includes(lv)) fail(name, `the note about too few shooters is wrong at ${lv}`);
+    if (group && /(^|[^\d.])1 points\b/.test(await text(page, '#stBody'))) fail(name, `"1 points" at ${lv}`);
+    for (const t of await page.locator('.st .calc-p').allTextContents()) if (t.trim().split(/\s+/).length > 50) fail(name, `a paragraph over 50 words at ${lv}: "${t.slice(0, 60)}"`);
     await expect(name, `the limits back at the target, ${lv}`, await limits(), lim);
     if (!(await text(page, '[data-st-answer="c"]')).includes(`The shot costs ${cost} points here`)) fail(name, `the C scene does not follow level ${lv}`);
     if ((await page.locator('.st-answer:visible').count()) !== 4) fail(name, `level ${lv} closed an answer`);
