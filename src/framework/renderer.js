@@ -117,21 +117,31 @@
 
   /* Session items name drills by title. Where a title matches a drill card
      the item links to it and the session can be run: Run queues the
-     session's drills on the timer (see runSession). */
+     session's drills on the timer (see runSession). An item with one drill
+     for each sight, { dot, irons }, gives the session two Run buttons. */
+  var SIGHTS = [["dot", "Dot"], ["irons", "Irons"]];
+  function forSight(it, sight){ return typeof it === "string" ? it : it[sight || "dot"]; }
   function renderProgram(pr, dr){
     var labelOf = {};
     dr.items.forEach(function(c){ labelOf[c.title] = c.label; });
     var days = pr.sessions.map(function(s, i){
       var runnable = 0;
-      var items = s.items.map(function(it){
-        if(!labelOf[it]) return '<li>' + it + '</li>';
+      function item(it, lead){
+        if(!labelOf[it]) return '<li>' + lead + it + '</li>';
         runnable++;
-        return '<li><a href="#drill-' + slug(labelOf[it]) + '">' + it + '</a></li>';
+        return '<li><a href="#drill-' + slug(labelOf[it]) + '">' + lead + it + '</a></li>';
+      }
+      var split = false;
+      var items = s.items.map(function(it){
+        if(typeof it === "string") return item(it, "");
+        split = true;
+        return SIGHTS.map(function(x){ return item(it[x[0]], x[1] + ": "); }).join("");
       }).join("");
-      var run = runnable
-        ? '<button type="button" class="day-run" data-session="' + i + '"' +
-          ' aria-label="Run ' + s.n + ': ' + s.focus + '">Run</button>'
-        : "";
+      function button(x){
+        return '<button type="button" class="day-run" data-session="' + i + '"' + (x ? ' data-sight="' + x[0] + '"' : "") +
+          ' aria-label="Run' + (x ? ", " + x[1].toLowerCase() + ", " : " ") + s.n + ': ' + s.focus + '">Run' + (x ? ", " + x[1].toLowerCase() : "") + '</button>';
+      }
+      var run = !runnable ? "" : split ? '<div class="day-runs">' + SIGHTS.map(button).join("") + '</div>' : button();
       return '<div class="day' + (s.primary ? " primary" : "") + '" data-session="' + i + '">' +
         '<div class="n">' + s.n + '<span class="day-state"></span></div>' +
         '<div class="focus">' + s.focus + '</div>' +
@@ -402,11 +412,11 @@
     el.hidden = false;
   }
 
-  function runSession(index, pr, dr){
+  function runSession(index, pr, dr, sight){
     var labelOf = {};
     dr.items.forEach(function(c){ labelOf[c.title] = c.label; });
     var s = pr.sessions[index];
-    var labels = s.items.map(function(it){ return labelOf[it]; })
+    var labels = s.items.map(function(it){ return labelOf[forSight(it, sight)]; })
                         .filter(function(l){ return !!l; });
     if(!labels.length) return;
     session = { index: index, name: s.n, labels: labels, at: 0 };
@@ -427,7 +437,7 @@
       document.querySelectorAll(".day-run"),
       function(b){
         b.addEventListener("click", function(){
-          runSession(parseInt(b.getAttribute("data-session"), 10), P.program, P.drills);
+          runSession(parseInt(b.getAttribute("data-session"), 10), P.program, P.drills, b.getAttribute("data-sight"));
         });
       }
     );

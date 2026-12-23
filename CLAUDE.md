@@ -14,7 +14,7 @@ TORRELD is a **dry-fire training pack runner** built on three convictions:
 
 No backend, no accounts, no tracking. A single self-contained HTML file that opens from `file://` and works offline.
 
-The current program is grip-first dry-fire for IPSC Production Optics, but the data model is content-agnostic - any "drills + evidence + references" curriculum fits.
+The current program is dry fire for dynamic pistol, dot or irons, but the data model is content-agnostic - any "drills + evidence + references" curriculum fits.
 
 Live: **https://torreld.urdr.dev/**
 
@@ -57,6 +57,8 @@ These guardrails are non-negotiable. If a change requires breaking one, update t
 Every word a shooter reads: pack text, the landing page, the timer, buttons, messages. Models write most of it, and they over-explain. Borrowed from the Gelopard playbook's copy rule; it overrides any urge to clarify.
 
 **Written for any shooter.** Nothing is about one person: no text says what the reader's stages, numbers or habits are, and no gear, division or sight is taken for granted unless the text names it as the case. A figure is for "a shooter at this level", not "your". "You" is for what to do and for the situation in a scene. "Your" is for the reader's body and gun in an instruction, and for results the reader has measured or entered.
+
+**Dot and irons.** Every program works with both. Say "the sights" where the two are used alike. A reading that holds for one starts "With a dot:" or "With iron sights:". Where the sight changes what the shooter does, write one drill for each and give the session `{ dot, irons }`.
 
 - **Say what the reader needs to act.** What to do, what to look at, what counts. One plain sentence for each, no more.
 - **Nothing else.** No reassurance, no thanks, no please, no selling. A sentence that restates the heading, the label or the sentence before it goes.

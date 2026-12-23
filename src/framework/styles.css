@@ -503,6 +503,7 @@ section{padding:40px 0;border-bottom:1px solid var(--line)}
   cursor:pointer;
 }
 .day ul{margin-bottom:12px}
+.day-runs{margin-top:auto;display:grid;gap:8px}
 .day-run:hover{background:rgba(255,176,46,.1)}
 .day-run:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .day.running{border-color:var(--go)}

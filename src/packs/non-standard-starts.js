@@ -1,4 +1,4 @@
-/* Non-standard starts dry-fire - IPSC Production Optics / dynamic pistol.
+/* Non-standard starts dry-fire - dynamic pistol, dot or irons.
  *
  * Trains the firing grip through starts that deny a clean loaded-and-holstered
  * draw - a rack folded into the draw, a table pick-up-and-load, an occupied
@@ -76,36 +76,36 @@ registerPack({
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card sets up the timer. Use dummy or empty mags; never live rounds in dry fire. Par times are <em>starting values</em> for an intermediate Production Optics shooter; adjust them and log your own. Stage numbers are from the public HFO Masters 2026 briefings.",
+      intro: "Each card sets up the timer. Use dummy or empty mags; never live rounds in dry fire. Par times are <em>starting values</em> for an intermediate shooter; adjust them and log your own. Stage numbers are from the public HFO Masters 2026 briefings.",
       items: [
         {
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Steel" }],
           title: "One-handed steel",
-          why: "At HFO stage 3 you shot six steel from a horse-prop, feet up, the support hand on a hatch string. One hand has to do.",
+          why: "HFO stage 3 was six steel from a horse-prop, feet up, the support hand on a hatch string. One hand has to do.",
           steps: [
             "Sit on a stool or the edge of a chair, feet off the floor if you can, so the seat is as unsteady as on the stage.",
             "Give the support hand a job: hold a cord or strap out in front of you, as if it kept a hatch open.",
             "<em>Look at one exact point on the first steel</em> before the gun moves.",
-            "On the beep, bring the gun up with one hand and press when the dot is steady on the point. Then eyes to the next steel, and the gun follows.",
-            "Say where each shot would have hit. The dot was on the point at every press: the rep counts. It slid off, or you chased it: it doesn't."
+            "On the beep, bring the gun up with one hand and press when the sights are steady on the point. Then eyes to the next steel, and the gun follows.",
+            "Say where each shot would have hit. The sights were on the point at every press: the rep counts. They slid off, or you chased them: it doesn't."
           ],
           read: {
             gate: {
-              sign: "The dot lands on a new part of the first steel each rep.",
+              sign: "The sights land on a new part of the first steel each rep.",
               cause: "You sit and hold the gun a little differently each time, so the gun has no fixed place to arrive.",
-              fix: "Halve the speed. Sit the same way and take the same grip, until the dot lands on the same point five reps in a row."
+              fix: "Halve the speed. Sit the same way and take the same grip, until the sights land on the same point five reps in a row."
             },
             biases: [
               {
-                sign: "The dot stops low every rep, and you lower your head to find it.",
+                sign: "The sights stop low every rep, and you lower your head to find them.",
                 cause: "The gun stops before it is all the way up in line with your eye. The grip is fine.",
-                fix: "Bring the gun up until the dot is on the point. Your head and eyes stay where they are."
+                fix: "Bring the gun up until the sights are on the point. Your head and eyes stay where they are."
               },
               {
-                sign: "The gun is up, and you search the window for the dot before you press.",
-                cause: "Your eyes went to the sight and left the steel.",
-                fix: "Look at one exact point on the steel <em>before</em> the gun moves, and until you have pressed. A glance at the sight: the rep doesn't count."
+                sign: "The gun is up, and you search for the sights before you press.",
+                cause: "Your eyes went down to the gun and left the steel.",
+                fix: "Look at one exact point on the steel <em>before</em> the gun moves, and until you have pressed. A glance down at the gun: the rep doesn't count."
               },
               {
                 sign: "Your eyes go to the next steel before you have pressed on this one.",
@@ -130,9 +130,9 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Every draw is different: the path of the hand, the moment you rack, where the dot lands.",
+              sign: "Every draw is different: the path of the hand, the moment you rack, where the sights land.",
               cause: "The firing grip changes each rep, so nothing after it can repeat.",
-              fix: "Go back to <strong>One-handed steel</strong> until the dot lands on the same point with one hand. Then add the draw and the rack.",
+              fix: "Go back to <strong>One-handed steel</strong> until the sights land on the same point with one hand. Then add the draw and the rack.",
               regressTo: "One-handed steel (Stage 3)"
             },
             biases: [
@@ -147,9 +147,9 @@ registerPack({
                 fix: "Take the full firing grip first. Then rack and bring the gun up in one motion. Check: no change to the grip in five reps."
               },
               {
-                sign: "The dot stops low after the rack, about as much every rep.",
+                sign: "The sights stop low after the rack, about as much every rep.",
                 cause: "The gun stops before it is all the way up in line with your eye.",
-                fix: "Continue up after the rack until the dot is on the target. Your eyes stay on the target the whole way."
+                fix: "Continue up after the rack until the sights are on the target. Your eyes stay on the target the whole way."
               }
             ]
           },
@@ -170,7 +170,7 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Every start is different: the order you pick up, load and grip, and where the dot lands.",
+              sign: "Every start is different: the order you pick up, load and grip, and where the sights land.",
               cause: "The firing grip changes each rep, so you have to solve the loading again every time.",
               fix: "Go back to <strong>One-handed steel</strong> until your hand finds the same firing grip without looking. Then add the table and the loading.",
               regressTo: "One-handed steel (Stage 3)"
@@ -187,9 +187,9 @@ registerPack({
                 fix: "Take the full firing grip <em>while</em> you load. It should be finished before the gun leaves the table."
               },
               {
-                sign: "The dot stops low, or beside the point, every time.",
+                sign: "The sights stop low, or beside the point, every time.",
                 cause: "The gun goes up in a hurry after loading and stops before it is in line with your eye.",
-                fix: "Bring the gun up until the dot is on the target. Your head stays still, and the gun comes to your eye."
+                fix: "Bring the gun up until the sights are on the target. Your head stays still, and the gun comes to your eye."
               }
             ]
           },
@@ -236,7 +236,7 @@ registerPack({
           items: [
             { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Skill in a movement mostly stays with that movement. Some of it carries over to variants you have not practised, but not all. The reason to practise the exact start.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
             { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason for looking at one exact point.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
-            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the steel, the path of the dot) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
+            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the steel, the path of the sights) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
             { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. The effect is clearer in the lab than in real sport.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
             { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard textbook on how practice should be planned, what carries over, and how you learn from results. A book, no link.", links: [] }
           ]

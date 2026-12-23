@@ -1,4 +1,4 @@
-/* Grip-first dry-fire - IPSC Production Optics / dynamic pistol.
+/* Grip-first dry-fire - dynamic pistol, dot or irons.
  *
  * Pack contract:
  *   id            - stable identifier used in ?pack=<id> URLs
@@ -19,7 +19,7 @@ registerPack({
   name: "Grip-first",
   documentTitle: "TORRELD - Grip-first dry-fire",
   kind: "protocol",
-  symptom: "The dot isn't where you expect after you move.",
+  symptom: "The sights aren't where you expect after you move.",
   share: {
     title: "Grip-first dry-fire",
     tagline: "A grip that survives the move",
@@ -37,20 +37,20 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire protocol &middot; dynamic pistol shooting",
       title: ["Grip", "first."],
-      lede: "You draw and the dot is there. You run three steps, bring the gun up, and have to look for it. Often the <strong>support hand has shifted</strong>. This program trains taking the same grip again while you move.",
+      lede: "You draw and the sights are there. You run three steps, bring the gun up, and have to look for them. Often the <strong>support hand has shifted</strong>. This program trains taking the same grip again while you move.",
       readout: { num: "1.20", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the program",
-      intro: "The support hand should squeeze hard and land in the same place each time; the firing hand stays light and runs the trigger. In one competitor this held from the holster and failed after a move. That fault is common.",
+      intro: "The support hand should squeeze hard and land in the same place each time; the firing hand stays light and runs the trigger. The grip can hold from the holster and still fail after a move.",
       chain: [
         { root: true, tag: "Root",      title: "Grip",                  body: "After a move the support hand lands in a new place, or squeezes less than it did." },
-        {              tag: "Symptom",   title: "The dot is missing",                 body: "The gun comes up a little off, and you search for the dot. Fix the grip before you look for other causes." },
+        {              tag: "Symptom",   title: "The sights are off",                 body: "The gun comes up a little off, and you search for the sights. Fix the grip before you look for other causes." },
         {              tag: "Secondary", title: "Movement + follow-up",  body: "Moving and quick second shots get easier when the grip holds. You train parts of both along the way." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "The same grip every time, the dot in view as the gun comes up, and, most of the problem, taking the grip again <em>during</em> a move." },
+        can:  { title: "&#10003; What dry fire gives",   body: "The same grip every time, the sights in view as the gun comes up, and, most of the problem, taking the grip again <em>during</em> a move." },
         cant: { title: "&#10007; What it doesn't",        body: "How the grip holds in recoil, and how fast you can fire again. Spend your live sessions on those." }
       }
     },
@@ -61,7 +61,7 @@ registerPack({
         { n: "Session 01", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Eyes-closed index"] },
         { n: "Session 02", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Grip reference"] },
         { n: "Session 03", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Eyes-closed index"] },
-        { n: "Session 04", primary: false, focus: "Bringing the gun up",   items: ["Target-focused presentation"] },
+        { n: "Session 04", primary: false, focus: "Bringing the gun up",   items: [{ dot: "Target-focused presentation", irons: "Front sight presentation" }] },
         { n: "Session 05", primary: false, focus: "Movement",       items: ["Move-and-regrip", "Grip under load"] }
       ],
       note: "10-15 min/session. A rep where the support hand landed wrong doesn't count. <b>Spend ~70% of the time on Move-and-regrip</b>: that is where the grip fails. With no gun to hand, run <a href=\"?pack=grip-conditioning\">Grip conditioning</a>."
@@ -78,13 +78,13 @@ registerPack({
           why: "Taking the grip from the holster is the easy part. It goes wrong when the feet are moving, so that is where you practise it.",
           steps: [
             "Take your full grip at one spot, muzzle in your safe direction, finger straight along the frame. The next spot is a couple of steps away.",
-            "On the beep, move, and <em>look at the next aim point</em> as you go. Put the support hand back on the gun first, so the grip is finished before the dot settles.",
+            "On the beep, move, and <em>look at the next aim point</em> as you go. Put the support hand back on the gun first, so the grip is finished before the sights settle.",
             "Freeze when you arrive and check the grip as in <strong>Grip reference</strong>. Thumb in its place and the support hand in full contact: the rep counts. Anything off: it doesn't.",
             "Go slowly until the reps count, then faster."
           ],
           read: {
             gate: {
-              sign: "The dot lands somewhere different every time you arrive.",
+              sign: "The sights land somewhere different every time you arrive.",
               cause: "The support hand has no fixed place to go back to, so it lands somewhere new each time.",
               fix: "Go back to <strong>Grip reference</strong> until the support hand finds the same place nine times out of ten. Then add the steps again.",
               regressTo: "Grip reference"
@@ -108,36 +108,36 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "No looking" }],
           title: "Eyes-closed index",
-          why: "With your eyes closed you cannot correct the gun on the way up. Open them, and the dot shows where the grip alone put it.",
+          why: "With your eyes closed you cannot correct the gun on the way up. Open them, and the sights show where the grip alone put it.",
           steps: [
             "<em>Look at an exact point</em> on the target, then close your eyes.",
             "On the beep, bring the gun up to where you were looking. Stop, and open your eyes.",
-            "The dot sits on the point: the rep counts. It sits elsewhere: note which way it missed, and see if the next reps miss the same way."
+            "The sights are on the point: the rep counts. With irons, the front sight is centred too. Elsewhere: note which way, and see if the next reps miss the same way."
           ],
           read: {
             gate: {
-              sign: "The dot is in a different spot every time you open your eyes.",
+              sign: "The sights are in a different spot every time you open your eyes.",
               cause: "The grip is a little different each rep, and the gun points where the grip sends it.",
               fix: "Go back to <strong>Grip reference</strong> until your hands find the same grip nine times out of ten without looking. Then return here.",
               regressTo: "Grip reference"
             },
             biases: [
               {
-                sign: "The dot is below the point every time.",
+                sign: "The sights are below the point every time.",
                 cause: "The gun stops before it has come all the way up to where you were looking.",
-                fix: "Bring the gun all the way up to the point you looked at. Check: the dot on it when you open your eyes, five reps running.",
+                fix: "Bring the gun all the way up to the point you looked at. Check: the sights on it when you open your eyes, five reps running.",
                 ref: "Griffith Shooting Solutions"
               },
               {
-                sign: "The dot is off toward the support hand every time (left for a right-handed shooter).",
+                sign: "The sights are off toward the support hand every time (left for a right-handed shooter).",
                 cause: "The gun is pushed out unevenly. Often the support hand presses from the side and not around the front.",
-                fix: "Send the gun straight at the point you looked at. Check: the dot on it when you open your eyes, five reps running.",
+                fix: "Send the gun straight at the point you looked at. Check: the sights on it when you open your eyes, five reps running.",
                 ref: "Griffith Shooting Solutions"
               },
               {
-                sign: "The dot is above the point every time.",
+                sign: "The sights are above the point every time.",
                 cause: "The gun goes up too far, or the head drops down to meet it.",
-                fix: "Keep your head still and let the gun come up to your eye. Check: the dot on the point when you open your eyes, five reps running."
+                fix: "Keep your head still and let the gun come up to your eye. Check: the sights on the point when you open your eyes, five reps running."
               }
             ]
           },
@@ -145,7 +145,7 @@ registerPack({
           label: "Eyes-closed index"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Gun to the eye" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Dot sight" }],
           title: "Target-focused presentation",
           why: "Keep your eyes on the target and bring the gun up to them, and the dot appears where you look. Searching the glass makes you late.",
           steps: [
@@ -185,9 +185,48 @@ registerPack({
           label: "Target-focused presentation"
         },
         {
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Iron sights" }],
+          title: "Front sight presentation",
+          why: "On a small or far target the front sight has to be sharp at the press. The focus moves to it while the gun comes up.",
+          steps: [
+            "<em>Look at a small, exact aim point</em> before the gun comes up.",
+            "On the beep, bring the gun up into the line between your eye and the point. When the front sight comes into view, move your focus to it.",
+            "Press on the second beep.",
+            "The front sight was sharp, level and centred in the notch, on the point: the rep counts. Anything else: it doesn't.",
+            "Then run a set on a large, close target. Keep the focus on the target and let the sights come into view in front of it."
+          ],
+          read: {
+            gate: {
+              sign: "The front sight arrives in a different part of the notch every rep.",
+              cause: "Your grip changes from rep to rep, so the gun points a new way each time.",
+              fix: "Slow down and run <strong>Eyes-closed index</strong> until the sights are on the point nine times out of ten. Then build the speed up again.",
+              regressTo: "Eyes-closed index"
+            },
+            biases: [
+              {
+                sign: "The gun has stopped and the front sight is still blurred. The press is late.",
+                cause: "The focus stayed on the target until the gun stopped.",
+                fix: "Move the focus as soon as the front sight comes into view. Check: it is sharp when the gun stops, five reps running."
+              },
+              {
+                sign: "The front sight stands above the notch every time.",
+                cause: "The muzzle is higher than the rear of the gun when the gun stops.",
+                fix: "Push the gun out level over the last part. Check: the top of the front sight level with the rear sight, five reps running."
+              },
+              {
+                sign: "You lose the aim point as the front sight gets sharp.",
+                cause: "Your eyes went down to meet the gun.",
+                fix: "Keep looking along the line to the point. Only the focus moves, from far to near."
+              }
+            ]
+          },
+          timer: { mode: "par", par: "1.3", dmin: "1.5", dmax: "3.5", reps: "1", rest: "0", floor: "1.0" },
+          label: "Front sight presentation"
+        },
+        {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Grip" }],
           title: "Grip reference",
-          why: "You find the same grip without looking when you know what each hand touches: the magwell, the underside of the trigger guard, the thumb rest.",
+          why: "You find the same grip without looking when you know what each hand touches: the grip, the underside of the trigger guard, the thumb's spot.",
           steps: [
             "<em>Look at an aim point far away</em> and keep your eyes there. Your hands build the grip by feel.",
             "On the beep, build the grip. The support hand finds the same place on the gun every time.",
@@ -231,7 +270,7 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The dot lands all over the place from the first or second tired rep.",
+              sign: "The sights land all over the place from the first or second tired rep.",
               cause: "The grip is not steady even when you are fresh, so it fails as soon as the forearm tires.",
               fix: "Stop the circuit. Practise <strong>Grip reference</strong> when you are rested, and come back when nine of ten reps count in <strong>Move-and-regrip</strong>.",
               regressTo: "Grip reference"
@@ -262,9 +301,9 @@ registerPack({
         { map: "Move-and-regrip &middot; random delay", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
         { map: "Dry fire and live fire",                     h: "You learn what you practise",          body: "Skill in a movement mostly stays with that movement. Dry fire trains what is there; recoil and the next shot take live rounds." },
         { map: "Eyes-closed index &middot; practice in your head", h: "Practice in your head counts",         body: "Many studies together show a small to medium gain from practising in your head. Going through the grip that way is real practice." },
-        { map: "Target-focused presentation", h: "The eyes go first",  body: "The best aimers look longer at the target before they act. Thinking of the target also works better than thinking of your hands." },
+        { map: "The two presentations", h: "The eyes go first",  body: "The best aimers look longer at the target before they act. Thinking of the target also works better than thinking of your hands." },
         { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." },
-        { map: "Reading the result", h: "First the same, then right", body: "If the dot lands somewhere new each time, fix that first. A miss that repeats points to one cause: look for it between sessions." }
+        { map: "Reading the result", h: "First the same, then right", body: "If the sights land somewhere new each time, fix that first. A miss that repeats points to one cause: look for it between sessions." }
       ],
       caveat: "<b>Honest limit.</b> The gain from changing the task is clear in the lab, less so in real sport, and hardly studied in practical shooting. Your own timer and targets decide."
     },
@@ -285,7 +324,9 @@ registerPack({
           tier: "Coaching reference",
           items: [
             { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "How the grip decides where the gun points, and why places you can feel make it repeatable. The source for the gap under the palm and the thumb with nothing to feel.", links: [{ label: "charliedeltaacademy.com - Grip", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
-            { src: "Griffith Shooting Solutions",             grade: "Explainer",          body: "How to read a red dot: a low dot means the gun stopped too early, a dot to the side points to the support hand. The source for what the dot tells you here.", links: [{ label: "griffithshootingsolutions.com - RDS diagnostics", url: "https://www.griffithshootingsolutions.com/post/red-dot-pistol-diagnostics" }] },
+            { src: "Griffith Shooting Solutions",             grade: "Explainer",          body: "How to read a red dot: a low dot means the gun stopped too early, a dot to the side points to the support hand. The source for reading where the sights stop.", links: [{ label: "griffithshootingsolutions.com - RDS diagnostics", url: "https://www.griffithshootingsolutions.com/post/red-dot-pistol-diagnostics" }] },
+            { src: "Shooting Illustrated",                    grade: "Explainer",          body: "Front sight focus against target focus: with irons, the front sight for precise shots and the target for close, fast ones. With a dot, the target. Grounds the split between the two presentations.", links: [{ label: "shootingillustrated.com", url: "https://www.shootingillustrated.com/content/front-sight-vs-target-focus" }] },
+            { src: "Outdoor Life",                            grade: "Explainer",          body: "The eye can hold only one of rear sight, front sight and target sharp. Distance, the hit needed and the speed decide which.", links: [{ label: "outdoorlife.com", url: "https://www.outdoorlife.com/guns/how-to-shoot-iron-sights/" }] },
             { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic champion in rifle shooting. The background to practising in your head, which the eyes-closed drill builds on. A book, no link.", links: [] }
           ]
         },
@@ -295,7 +336,7 @@ registerPack({
             { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. The effect is clearer in the lab than in real sport.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }, { label: "nature.com (2024)", url: "https://www.nature.com/articles/s41598-024-65753-3" }] },
             { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Skill in a movement mostly stays with that movement. Some of it carries over to variants you have not practised, but not all. The reason dry fire and live fire have separate jobs here.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
             { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason the steps start with the eyes.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
-            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the target, the path of the dot) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
+            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the target, the path of the sights) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
             { src: "Mental practice - meta-analysis",       grade: "Meta-analysis",  body: "Practising in your head gives a small to medium gain that can be measured (0.4 standard deviations).", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
             { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard textbook on how practice should be planned, what carries over, and how you learn from results. A book, no link.", links: [] }
           ]
