@@ -12,7 +12,7 @@
 (function(){
   var T = window.TORRELD;
   var P = T.planCore, L = T.lesson;
-  var p = L.p, h = L.h;
+  var p = L.p, h = L.h, pts = L.pts;
 
   var active = false;
   var picked = {};
@@ -21,7 +21,6 @@
   function one(n){ return n.toFixed(1); }
   var WORDS = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
   function few(n){ n = Math.round(n); return WORDS[n] || n; }
-  function pts(n){ return Math.round(n * 10) / 10 + "&nbsp;points"; }
   function sum(t4, t5){
     var a = P.plan(lv, t4, t5);
     return '<p class="st-hits"><span class="st-sum">' + a.points + '&nbsp;points in ' + one(a.time) + '&nbsp;s, hit factor ' + a.hf.toFixed(2) + '</span></p>';
@@ -70,7 +69,7 @@
         yes: sum("P1", "P2") + p("You aim longer, " + one(lv.far) + "&nbsp;s more for the two shots, and get an A and a C."),
         no: sum("P2", "P2") + p("Two A at your normal speed. The points that are missing up to " + P.ROUNDS * 5 + " went on the other targets."),
         then: p(lv.points + "&nbsp;points in " + one(lv.time) + "&nbsp;s is " + one(P.rate(lv)) + "&nbsp;points a second, the <a href=\"?calc=1\" data-calc-open>hit factor</a>. " +
-            one(lv.far) + "&nbsp;s is worth " + pts(lv.far * P.rate(lv)) + " here and the C loses " + P.FAR + ". From P1, T4 costs " + pts(P.farCost(lv)) + " more.") +
+            one(lv.far) + "&nbsp;s is worth " + pts(lv.far * P.rate(lv)) + " here and the C loses " + P.far(lv) + ". From P1, T4 costs " + pts(P.farCost(lv)) + " more.") +
           p("Nothing is won back for them. You stop in P2 for T5 either way.") });
   }
   function past(){
@@ -89,24 +88,25 @@
           L.table("Three plans for one stage", ["Plan", "Points", "Time", "Hit factor"],
             [row("Stop in P2", "P2", "P2"), row("Stop, T4 from P1", "P1", "P2"), row("Run past P2", "P1", "P3")]) +
           p(P.gain(lv) > 0
-            ? "How sure are you of T4 from P1? A miss there instead of the C costs " + P.MISS + "&nbsp;points more. One miss in " + few(P.missIn(lv)) +
+            ? "How sure are you of T4 from P1? A miss there instead of the C costs " + P.miss(lv) + "&nbsp;points more. One miss in " + few(P.missIn(lv)) +
               " takes all of the " + pts(P.gain(lv)) + " you won."
-            : "Running past loses " + pts(-P.gain(lv)) + ", and that is with both hits. A miss from P1 instead of the C costs " + P.MISS + "&nbsp;points more.") +
+            : "Running past loses " + pts(-P.gain(lv)) + ", and that is with both hits. A miss from P1 instead of the C costs " + P.miss(lv) + "&nbsp;points more.") +
           L.table("The same choice at four levels, in points", ["Level", "The stop costs", "T4 from P1 costs", "Running past gives"],
-            P.LEVELS.map(function(l){ return [l.name, one(P.stopCost(l)), one(P.farCost(l)), one(P.gain(l))]; })) +
-          p("The C costs " + P.FAR + "&nbsp;points for everyone. A second costs more the more points you make in it.") }) +
+            P.levels(lv.group).map(function(l){ return [l.name, one(P.stopCost(l)), one(P.farCost(l)), one(P.gain(l))]; })) +
+          p("The C costs " + pts(P.far(lv)) + " at every level. A second costs more the more points you make in it.") }) +
       p("In the walk-through, ask of each target: where can I see it from? When every target in a position has another answer, the position can be left out.");
   }
   function reload(){
+    var open = lv.group === "open";
     return h("One round to spare") +
       L.scene(picked, { id: "reload", yesLabel: "Reload", noLabel: "Don't reload",
-        ask: p("Say you run past P2. The plan is " + P.ROUNDS + "&nbsp;shots and your gun holds " + (P.ROUNDS + 1) + ". Do you reload on the run to P3?"),
+        ask: p("Say you run past P2. The plan is " + P.ROUNDS + "&nbsp;shots, and " + (open ? "say your gun" : "your gun") + " holds " + (P.ROUNDS + 1) + ". Do you reload on the run to P3?"),
         yes: p("It costs about " + one(lv.moving) + "&nbsp;s on the way, and you start in P3 with a full magazine."),
         no: p("You save " + one(lv.moving) + "&nbsp;s and have one extra shot for the whole stage."),
         then: p(one(lv.moving) + "&nbsp;s is " + pts(lv.moving * P.rate(lv)) + ". Should you need two extra shots, the gun runs empty in P3. " +
             "A reload standing still takes about " + one(lv.standing) + "&nbsp;s, " + pts(lv.standing * P.rate(lv)) + ".") +
           p("The two cost the same if the gun runs empty on about one stage in " + few(P.dryIn(lv)) + ". How often do you fire two extra shots on " + P.TARGETS + "&nbsp;targets?") }) +
-      p("If the gun holds 15 you have to reload somewhere. On the run your feet are busy and your hands are free. Keep your finger outside the trigger guard.");
+      p((open ? "An Open magazine may hold this whole stage. On a longer one you have to reload somewhere. " : "If the gun holds 15 you have to reload somewhere. ") + "On the run your feet are busy and your hands are free. Keep your finger outside the trigger guard.");
   }
   function remember(){
     var row = ["T1", "T2", "T3", "T4", "Reload", "T5", "T6", "T7", "T8"];
@@ -126,10 +126,10 @@
       L.scene(picked, { id: "change", yesLabel: "Keep the plan", noLabel: "Stop in P2",
         ask: p("The shooter before you misses T4 from P1. You look again. The sun has moved, and you would miss it every other time. Do you change the plan?"),
         yes: sketch("The plan as it was. T4 is shot from P1, and you run past P2.", { t4: "P1", t5: "P3" }) +
-          p("A miss every other time costs " + pts(P.MISS / 2) + " on average."),
+          p("A miss every other time costs " + pts(P.miss(lv) / 2) + " on average."),
         no: sketch("The new plan. You stop in P2 for T4 only. T5 is still shot from P3.", { t4: "P2", t5: "P3" }) +
           p("The stop costs " + pts(P.stopCost(lv)) + " and gives back the " + pts(P.farCost(lv)) + " T4 cost from P1."),
-        then: p((P.gain(lv) > 0 ? "Running past P2 was worth " + pts(P.gain(lv)) : "Running past P2 already lost " + pts(-P.gain(lv))) + ". The misses take " + pts(P.MISS / 2) + ".") +
+        then: p((P.gain(lv) > 0 ? "Running past P2 was worth " + pts(P.gain(lv)) : "Running past P2 already lost " + pts(-P.gain(lv))) + ". The misses take " + pts(P.miss(lv) / 2) + ".") +
           p("What does the change do to the plan you just learned? P1 ends one target earlier. P2 is a new part: the opening, T4. The reload and P3 are as they were.") +
           p("You have gone through the old plan many times and the new one not once. Spend the time that is left on P1 and P2.") });
   }
@@ -148,9 +148,11 @@
     var a = L.link;
     return h("Where the times come from", "pl-times") +
       L.table("Seconds at four levels", ["Level", "A stop", "T4 from P1", "Reload, running", "Reload, standing"],
-        P.LEVELS.map(function(l){ return [l.name, one(l.stop), "+" + one(l.far), "+" + one(l.moving), one(l.standing)]; })) +
+        P.levels().map(function(l){ return [l.name, one(l.stop), "+" + one(l.far), "+" + one(l.moving), one(l.standing)]; })) +
       p("<b>Points and time for the stage:</b> " + L.MATCHES) +
       p(L.STRENGTH) +
+      p(L.MAJOR) +
+      p(L.METHOD) +
       p("<b>Reload, standing:</b> " + a(L.TABLE_URL, "a table by the instructor Greg Hamilton") +
         " from the 1990s, less the change of target you would have made anyway.") +
       p("<b>A stop:</b> one second of running and the time to get the gun up, from the same table. " +
@@ -173,7 +175,7 @@
       p("The drills in Stage planning train the rest: splitting the plan, going through it in your head and changing it late.") +
       '<div class="as-acts"><a class="btn-go as-go" href="?pack=stage-planning" data-pack="stage-planning">Open Stage planning</a></div>' +
       times() +
-      '<p class="as-note st-src">Points are minor, from the IPSC Handgun Competition Rules, January 2026 edition.</p>' +
+      '<p class="as-note st-src">Points from the IPSC Handgun Competition Rules, January 2026 edition.</p>' +
     '</section>';
   }
 
@@ -181,7 +183,7 @@
     if(!active || !e.target.closest) return;
     var b = e.target.closest("[data-st-pick]");
     if(b){ L.pick(picked, b); return; }
-    b = e.target.closest("[data-level]");
+    b = e.target.closest("[data-level], [data-group]");
     if(!b) return;
     lv = L.pickLevel(b);
     document.getElementById("plBody").innerHTML = body();

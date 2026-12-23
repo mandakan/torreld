@@ -146,7 +146,8 @@ notes and links. This file is the consolidated list.
   Used by Plan a stage and Stage math.
   https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/
 - Results of eight level III matches in Sweden, Norway and Denmark (Shoot'n Score
-  It, 2025 and 2026), added up by level with no names. Used by Plan a stage and Stage math.
+  It, 2025 and 2026), added up by level with no names. Method and
+  figures in docs/levels/. Used by Plan a stage and Stage math.
 - Braking drills in youth handball (2024) and youth tennis (2026).
   https://doi.org/10.1080/02640414.2024.2356440 ,
   https://doi.org/10.5114/biolsport.2026.159558

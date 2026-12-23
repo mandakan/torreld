@@ -16,6 +16,7 @@
     document.getElementById("topnav").innerHTML = "";
     document.getElementById("hero").innerHTML = "";
   }
+  function pts(n){ n = Math.round(n * 10) / 10; return n + (n === 1 ? "&nbsp;point" : "&nbsp;points"); }
   function p(t){ return '<p class="calc-p">' + t + '</p>'; }
   function h(t, id){ return '<h2 class="as-h"' + (id ? ' id="' + id + '"' : "") + '>' + t + '</h2>'; }
   function rule(what, act, when, cls){
@@ -72,18 +73,26 @@
     });
   }
 
-  /* ----- The level the numbers are for, shared by the lessons ----- */
-  function share(){ return V.now.share + " of the best hit factor in your division, as a mean over a big match."; }
+  /* ----- The group and the level the numbers are for, shared by the lessons ----- */
+  function share(){
+    var l = V.now;
+    return l.share + " of the best hit factor in your division, as a mean over a big match." +
+      (l.few ? " We found too few shooters at this level in " + V.group(l.group).name + ", so we worked these numbers out from the level beside it." : "");
+  }
   function levels(){
-    return '<div class="as-opt"><span class="as-opt-l" id="lvName">Your level</span>' +
-      '<div class="st-places" role="group" aria-labelledby="lvName">' + V.LEVELS.map(function(l){
+    return '<div class="as-opts"><div class="as-opt"><span class="as-opt-l" id="lvGroup">You shoot</span>' +
+      '<div class="st-places" role="group" aria-labelledby="lvGroup">' + V.GROUPS.map(function(g){
+        return '<button type="button" data-group="' + g.id + '" aria-pressed="' + (g.id === V.now.group) + '">' + g.name + '</button>';
+      }).join("") + '</div></div>' +
+      '<div class="as-opt"><span class="as-opt-l" id="lvName">Your level</span>' +
+      '<div class="st-places" role="group" aria-labelledby="lvName">' + V.levels(V.now.group).map(function(l){
         return '<button type="button" data-level="' + l.id + '" aria-pressed="' + (l === V.now) + '">' + l.name + '</button>';
       }).join("") + '</div>' +
-      '<p class="as-note" id="lvShare" aria-live="polite">' + share() + '</p></div>';
+      '<p class="as-note" id="lvShare" aria-live="polite">' + share() + '</p></div></div>';
   }
-  /* A level picked. The lesson then draws its own numbers again. */
+  /* A level or a group picked. The lesson then draws its own numbers again. */
   function pickLevel(b){
-    V.now = V.level(b.getAttribute("data-level"));
+    V.now = V.level(b.getAttribute("data-level") || V.now.id, b.getAttribute("data-group") || V.now.group);
     Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function(x){
       x.setAttribute("aria-pressed", x === b ? "true" : "false");
     });
@@ -92,8 +101,11 @@
   }
   function link(url, t){ return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; }
   var TABLE_URL = "https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/";
-  var MATCHES = "402 shooters in Production, Production Optics and Optics, at eight level III matches in Sweden, Norway and Denmark in 2025 and 2026. 22 of them were over 75%.";
+  var MATCHES = "402 shooters in Production, Production Optics and Optics, 125 in Open major and 59 in Standard major, at eight level III matches in Sweden, Norway and Denmark in 2025 and 2026.";
+  var MAJOR = "Major is set against minor on the same stage, between shooters at the same level. Open took 2 to 8% less time, Standard 6 to 7% more. The seconds in the table are the same for all three, because we found no one who has timed them by division.";
   var STRENGTH = "The best at one match can be 30% behind the best at another. Shooters who were at both tell us how much, and we count everyone against the strongest match.";
 
-  T.lesson = { levels: levels, pickLevel: pickLevel, link: link, TABLE_URL: TABLE_URL, MATCHES: MATCHES, STRENGTH: STRENGTH, chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
+  var METHOD = "23 shooters in minor were over 75%, 16 in Open major and none in Standard major. How it was counted, with the figures and the scripts, is " + link("https://github.com/mandakan/torreld/tree/main/docs/levels", "in the source code") + ".";
+
+  T.lesson = { METHOD: METHOD, levels: levels, pickLevel: pickLevel, link: link, TABLE_URL: TABLE_URL, MATCHES: MATCHES, STRENGTH: STRENGTH, MAJOR: MAJOR, pts: pts, chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
 })();

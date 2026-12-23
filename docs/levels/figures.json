@@ -1,0 +1,212 @@
+{
+ "matches": 8,
+ "groups": {
+  "minor": {
+   "shooters": 402,
+   "results": 7848,
+   "levels": {
+    "new": {
+     "shooters": 82,
+     "results": 1239,
+     "middle_share": 35,
+     "hit_factor": 2.46,
+     "seconds_a_round": 1.51,
+     "points_share": 0.77,
+     "slow": 1.5,
+     "fast": 3.5,
+     "hits_percent": {
+      "A": 67.2,
+      "C": 23.8,
+      "D": 5.5,
+      "M": 3.5
+     }
+    },
+    "club": {
+     "shooters": 221,
+     "results": 3924,
+     "middle_share": 50,
+     "hit_factor": 3.76,
+     "seconds_a_round": 1.11,
+     "points_share": 0.86,
+     "slow": 2.7,
+     "fast": 4.7,
+     "hits_percent": {
+      "A": 72.9,
+      "C": 22.0,
+      "D": 3.5,
+      "M": 1.6
+     }
+    },
+    "strong": {
+     "shooters": 90,
+     "results": 1983,
+     "middle_share": 66,
+     "hit_factor": 4.84,
+     "seconds_a_round": 0.91,
+     "points_share": 0.89,
+     "slow": 3.5,
+     "fast": 5.9,
+     "hits_percent": {
+      "A": 77.3,
+      "C": 19.4,
+      "D": 2.4,
+      "M": 0.9
+     }
+    },
+    "pro": {
+     "shooters": 23,
+     "results": 702,
+     "middle_share": 79,
+     "hit_factor": 5.87,
+     "seconds_a_round": 0.77,
+     "points_share": 0.9,
+     "slow": 4.3,
+     "fast": 6.7,
+     "hits_percent": {
+      "A": 79.4,
+      "C": 17.8,
+      "D": 1.9,
+      "M": 0.8
+     }
+    }
+   }
+  },
+  "open": {
+   "shooters": 125,
+   "results": 3023,
+   "levels": {
+    "new": "fewer than 5 shooters",
+    "club": {
+     "shooters": 58,
+     "results": 1297,
+     "middle_share": 52,
+     "hit_factor": 4.37,
+     "seconds_a_round": 0.99,
+     "points_share": 0.9,
+     "slow": 2.7,
+     "fast": 5.6,
+     "hits_percent": {
+      "A": 69.4,
+      "C": 24.6,
+      "D": 4.0,
+      "M": 2.0
+     },
+     "against_minor": {
+      "results": 478,
+      "hit_factor": 1.04,
+      "time": 0.98,
+      "points": 1.02
+     }
+    },
+    "strong": {
+     "shooters": 47,
+     "results": 1206,
+     "middle_share": 66,
+     "hit_factor": 5.52,
+     "seconds_a_round": 0.81,
+     "points_share": 0.92,
+     "slow": 3.7,
+     "fast": 7.1,
+     "hits_percent": {
+      "A": 71.0,
+      "C": 24.3,
+      "D": 3.6,
+      "M": 1.2
+     },
+     "against_minor": {
+      "results": 403,
+      "hit_factor": 1.05,
+      "time": 0.96,
+      "points": 1.01
+     }
+    },
+    "pro": {
+     "shooters": 16,
+     "results": 443,
+     "middle_share": 80,
+     "hit_factor": 6.75,
+     "seconds_a_round": 0.69,
+     "points_share": 0.93,
+     "slow": 4.4,
+     "fast": 7.7,
+     "hits_percent": {
+      "A": 73.6,
+      "C": 22.6,
+      "D": 3.1,
+      "M": 0.8
+     },
+     "against_minor": {
+      "results": 92,
+      "hit_factor": 1.13,
+      "time": 0.92,
+      "points": 1.04
+     }
+    }
+   },
+   "against_minor": {
+    "results": 1001,
+    "hit_factor": 1.05,
+    "time": 0.96,
+    "points": 1.02
+   }
+  },
+  "standard": {
+   "shooters": 59,
+   "results": 1459,
+   "levels": {
+    "new": "fewer than 5 shooters",
+    "club": {
+     "shooters": 26,
+     "results": 539,
+     "middle_share": 50,
+     "hit_factor": 3.89,
+     "seconds_a_round": 1.13,
+     "points_share": 0.91,
+     "slow": 2.6,
+     "fast": 4.8,
+     "hits_percent": {
+      "A": 68.4,
+      "C": 24.1,
+      "D": 5.0,
+      "M": 2.5
+     },
+     "against_minor": {
+      "results": 176,
+      "hit_factor": 0.95,
+      "time": 1.07,
+      "points": 1.02
+     }
+    },
+    "strong": {
+     "shooters": 32,
+     "results": 908,
+     "middle_share": 68,
+     "hit_factor": 5.12,
+     "seconds_a_round": 0.89,
+     "points_share": 0.92,
+     "slow": 3.6,
+     "fast": 6.2,
+     "hits_percent": {
+      "A": 72.6,
+      "C": 22.8,
+      "D": 3.4,
+      "M": 1.1
+     },
+     "against_minor": {
+      "results": 296,
+      "hit_factor": 0.95,
+      "time": 1.06,
+      "points": 1.02
+     }
+    },
+    "pro": "no shooters"
+   },
+   "against_minor": {
+    "results": 472,
+    "hit_factor": 0.95,
+    "time": 1.07,
+    "points": 1.02
+   }
+  }
+ }
+}
