@@ -77,10 +77,10 @@ registerPack({
           title: "Move-and-regrip",
           why: "Taking the grip from the holster is the easy part. It goes wrong when the feet are moving, so that is where you practise it.",
           steps: [
-            "Set up in one position. Move to the next; a couple of steps is enough.",
-            "Eyes find the next aim point as you move. Rebuild the support hand <em>first</em>: grip set and confirmed before the dot settles.",
-            "Freeze on arrival and check the grip against the Grip-reference checks. If it isn't perfect, the rep doesn't count.",
-            "Slow and perfect first, then speed."
+            "Take your full grip at one spot, muzzle in your safe direction, finger straight along the frame. The next spot is a couple of steps away.",
+            "On the beep, move, and <em>look at the next aim point</em> as you go. Put the support hand back on the gun first, so the grip is finished before the dot settles.",
+            "Freeze when you arrive and check the grip as in <strong>Grip reference</strong>. Thumb in its place and the support hand in full contact: the rep counts. Anything off: it doesn't.",
+            "Go slowly until the reps count, then faster."
           ],
           read: {
             gate: {
@@ -110,9 +110,9 @@ registerPack({
           title: "Eyes-closed index",
           why: "With your eyes closed you cannot correct the gun on the way up. Open them, and the dot shows where the grip alone put it.",
           steps: [
-            "Fix your eyes on an exact point on the target, then close them.",
-            "Present. Open your eyes.",
-            "The dot should sit where you were looking. Note the pattern in the miss."
+            "<em>Look at an exact point</em> on the target, then close your eyes.",
+            "On the beep, bring the gun up to where you were looking. Stop, and open your eyes.",
+            "The dot sits on the point: the rep counts. It sits elsewhere: note which way it missed, and see if the next reps miss the same way."
           ],
           read: {
             gate: {
@@ -149,10 +149,10 @@ registerPack({
           title: "Target-focused presentation",
           why: "Keep your eyes on the target and bring the gun up to them, and the dot appears where you look. Searching the glass makes you late.",
           steps: [
-            "Lock your eyes on a small exact aim point <em>before</em> the gun comes up.",
-            "Drive the gun up into that line, bringing the dot to the eye. Keep your eyes on the aim point as the gun arrives.",
-            "Break on the par beep.",
-            "If the dot isn't on the aim point at the beep, the rep doesn't count."
+            "<em>Look at a small, exact aim point</em> before the gun comes up.",
+            "On the beep, bring the gun up into the line between your eye and the point. Your eyes stay on the point; the dot comes to them.",
+            "Press on the second beep.",
+            "The dot was on the aim point at that beep: the rep counts. It was not: it doesn't."
           ],
           read: {
             gate: {
@@ -189,11 +189,11 @@ registerPack({
           title: "Grip reference",
           why: "You find the same grip without looking when you know what each hand touches: the magwell, the underside of the trigger guard, the thumb rest.",
           steps: [
-            "Eyes up on a distant aim point; the grip is built by feel, without looking at the gun.",
-            "Build the grip; the support hand finds the same reference point every time.",
-            "Confirm the thumb is in the same place and the support hand has full contact on the same area of the gun.",
-            "Set the pressure with the placement: the support hand carries the crush, the firing hand stays light and runs the trigger.",
-            "Repeat until the reference sets blind, every time."
+            "<em>Look at an aim point far away</em> and keep your eyes there. Your hands build the grip by feel.",
+            "On the beep, build the grip. The support hand finds the same place on the gun every time.",
+            "Feel for two things: the thumb in its usual place, and the support hand touching the gun all the way across.",
+            "Squeeze as the hand lands. The support hand does the hard squeezing; the firing hand stays light, so its finger can work the trigger.",
+            "Repeat until your hands find the same grip every time without your eyes."
           ],
           read: {
             gate: {
@@ -224,10 +224,10 @@ registerPack({
           title: "Grip under load",
           why: "Late in a stage the forearm is tired, the heart rate up, and the support hand lets go first. Here you meet that at home.",
           steps: [
-            "Before the circuit, raise your heart rate: 20 burpees, a sprint up the stairs, or 30&nbsp;s of hard isometric squeeze on a towel until the support forearm burns.",
-            "Lock your eyes on a distant aim point. Run the move-and-regrip rep with the forearm shaking; drive the support hand to the same tactile reference as when fresh.",
-            "Freeze on arrival and check the grip against the Grip-reference checks: same thumb placement, same contact, same commitment.",
-            "If the contact slipped or the thumb wandered, the rep doesn't count. Stop the circuit at the first rep you can't pass cleanly."
+            "Before the circuit, get your heart rate up: 20 burpees, a sprint up the stairs, or 30&nbsp;s of squeezing a towel hard, until the support forearm burns.",
+            "<em>Look at an aim point far away</em>. Run a <strong>Move-and-regrip</strong> rep with the forearm shaking. The support hand goes to the same place as when you are fresh.",
+            "Freeze when you arrive and check the grip as in <strong>Grip reference</strong>: same thumb place, same contact, same squeeze.",
+            "All three the same: the rep counts. The hand slipped or the thumb wandered: it doesn't, and the circuit ends there."
           ],
           read: {
             gate: {

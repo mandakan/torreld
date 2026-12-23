@@ -76,11 +76,11 @@ registerPack({
           title: "Support-hand crush endurance",
           why: "Late in a stage the forearm is tired and the support hand lets go first. Longer holds move that moment further away.",
           steps: [
-            "Crush a rolled towel in the support hand near-max, short of pain or shaking. Or wring it, or hold a gripper closed, or dead-hang from a bar.",
-            "Hold the crush to the par beep.",
-            "Rest, then repeat. Keep the work in the support hand.",
-            "Stop the moment the crush fades to a limp squeeze: 'right place, no force' is the failure to avoid.",
-            "Can't hold rep 1 to par even fresh? Add a little grip <em>strength</em> work on off days first: a set of near-max gripper closes or towel squeezes. Keep it small."
+            "Take a rolled towel in the support hand. Wringing it, holding a gripper closed or hanging from a bar works too.",
+            "On the beep, squeeze almost as hard as you can, short of pain or shaking. Hold until the second beep.",
+            "Rest, then repeat with the same hand. The other hand and the arm don't help.",
+            "Stop the set when the squeeze goes limp, even if the hand is still closed.",
+            "You can't hold the first rep to the beep when fresh? On other days, do one small set of near-maximum gripper closes or towel squeezes first."
           ],
           read: {
             gate: {
@@ -110,10 +110,10 @@ registerPack({
           title: "Wrist-lock + forearm set",
           why: "Kim's point: the forearm locks the wrist and keeps the gun steady in recoil, apart from how hard you squeeze. The finger-opening muscles balance the lock.",
           steps: [
-            "Extend the arms as if presenting, no gun.",
-            "Lock the wrist flat and neutral with the forearm against a static load: knuckles pressed into a wall, or a full water bottle, resistance band or light dumbbell at extension.",
-            "Hold to the par beep. Feel the forearm doing the locking, not the hand crushing.",
-            "Between holds, open the fingers against a rubber band for a controlled set of extensor reps."
+            "No gun. Hold your arms out as if you were aiming.",
+            "Keep the wrist straight against a load that doesn't move: knuckles pressed into a wall, or a full water bottle, a resistance band or a light dumbbell held out in front.",
+            "Hold until the second beep. Feel the forearm keep the wrist straight, while the hand squeezes no harder than it must.",
+            "Between holds, put a rubber band around your fingers and open them against it, slowly, a few times."
           ],
           read: {
             gate: {

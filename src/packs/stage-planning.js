@@ -78,11 +78,11 @@ registerPack({
           title: "Chunk-and-anchor",
           why: "A chunk is one position with everything you do there. The anchor is something you will see on the stage that brings it back.",
           steps: [
-            "Pick a stage diagram (printed WSB, a stage you have video of, or sketched from memory). Decide position order before the beep.",
-            "On the beep, say <em>one</em> position as four slots: ENTRY cue, ENGAGEMENT (target order, one named anchor each: 'T1 head-box, T2 right of T1'), RELOAD (where, or 'no reload here'), EXIT cue.",
-            "Speak it as one continuous sentence per position: saying it <em>is</em> the encoding. A hesitation or a skipped anchor means the rep doesn't count.",
-            "Cues are stage features (port edge, wall corner, target anchor), never body parts.",
-            "Slow and explicit first, then trim the words and keep the structure. Rotate positions and stages across the circuit."
+            "Take a stage: a printed stage briefing, one you have on video, or a sketch from memory. Decide the order of the positions before the beep.",
+            "On the beep, say <em>one</em> position in four parts. ENTRY: what you see as you arrive. ENGAGEMENT: the targets in order, each with its anchor ('T1 head-box, T2 right of T1').",
+            "Then RELOAD: where, or 'no reload here'. EXIT: what you see as you leave. Pick things on the stage (port edge, wall corner), never parts of your body.",
+            "All four parts in one go, every target with its anchor: the rep counts. You hesitated or skipped one: it doesn't.",
+            "Go slowly with every word first, then use fewer words in the same four parts. Change position and stage during the circuit."
           ],
           read: {
             gate: {
@@ -116,10 +116,10 @@ registerPack({
           title: "Eye walk-through",
           why: "At a busy match you spend half the walk-through outside the bay. Your eyes can still go through the stage, one target at a time.",
           steps: [
-            "Stand at the start position or anywhere outside the bay with the targets in view. Build the plan in mind first.",
-            "On the beep, lock the eye for ~1&nbsp;s on each aim point in engagement order, one position per rep. At a reload, look at the magwell before the next target.",
-            "Eye lands on the entry or exit cue (port edge, foot mark, wall corner) <em>before</em> moving to the next array's first aim point.",
-            "End on the exit cue of the position. If the gaze slid past any anchor instead of landing, the rep doesn't count."
+            "Stand at the start position, or outside the bay where you can see the targets. Have the plan for one position ready.",
+            "On the beep, <em>look at what marks your entry</em>: a port edge, a foot mark, a wall corner. Then the first aim point.",
+            "Rest your eyes about one second on each aim point, in the order you will shoot. Where you reload, look at the magwell before the next target.",
+            "Finish on what marks your exit. Your eyes stopped at every point: the rep counts. They slid past one: it doesn't. Next rep, next position."
           ],
           read: {
             gate: {
@@ -150,10 +150,10 @@ registerPack({
           title: "PETTLEP rehearsal",
           why: "PETTLEP is rehearsing in your head as close to the real thing as you can. It adds a small-to-moderate gain to physical practice.",
           steps: [
-            "Stand as you'd enter the position, gun mounted or holstered as it starts, eyes on the entry cue.",
-            "On the beep, run the position in real time, eyes closed: <em>see</em> the dot land on each target in order, <em>hear</em> the splits, <em>feel</em> the foot move on exit.",
-            "End on the exit-cue moment. A skipped target, lost order or slow motion means the rep doesn't count: the imagery is real-time, full-sensory, gun in hand.",
-            "Rotate position and stage across the circuit; chain positions in real time later."
+            "Stand as you will when you enter the position, gun in hand or holstered as the stage has it. <em>Look at what marks your entry</em>.",
+            "On the beep, close your eyes and go through the position at match speed. <em>See</em> the dot stop on each target, <em>hear</em> the shots, <em>feel</em> your foot leave.",
+            "End as you see your exit mark. Every target in order, at match speed: the rep counts. One was skipped, the order was lost, or it went slowly: it doesn't.",
+            "Change position and stage during the circuit. Later, run several positions in a row."
           ],
           read: {
             gate: {
@@ -189,10 +189,10 @@ registerPack({
           title: "Position-snapshot recall",
           why: "You glimpse a position past two squad-mates and have to plan it from memory. This trains making a part of the plan from a 5-second look.",
           steps: [
-            "Pre-rep: look at one position on a stage diagram for 5&nbsp;seconds, then turn it face-down. Don't verbalize yet.",
-            "On the beep, say the entry cue, the engagement order with one named anchor per target, the reload spot (or <em>'no reload'</em>) and the exit cue.",
-            "If you hesitate or miss an anchor, the rep doesn't count; check against the diagram and reset.",
-            "Vary the stage and position each rep."
+            "Look at one position on a stage diagram for 5&nbsp;seconds, then turn it face down. Say nothing yet.",
+            "On the beep, say the four parts: entry, the targets in order with one anchor each, where you reload (or <em>'no reload'</em>), and exit.",
+            "Turn the diagram up and check. Everything there, with no hesitation: the rep counts. Something missing: it doesn't.",
+            "Take a new position, from another stage if you can, for every rep."
           ],
           read: {
             gate: {
@@ -228,10 +228,10 @@ registerPack({
           title: "Re-plan under change",
           why: "What you took for hard cover turns out to be a no-shoot. The plan has to take the change <em>without losing the rest</em>.",
           steps: [
-            "Hold a built plan in memory (use a stage you encoded earlier in the session).",
-            "Say (or read from a written prompt) a forced change: <em>'T3 is now a hard no-shoot,'</em> <em>'Engage T4 from P3, not P2,'</em> <em>'Reload after T2 instead of on the transition.'</em>",
-            "On the beep, re-anchor the eye on the changed cue and say the affected chunks with the change in.",
-            "If the patch breaks any unchanged chunk (order, anchor, exit cue), the rep doesn't count. Reset."
+            "Have a finished plan in your head, from a stage you worked on earlier in the session.",
+            "Say one change aloud, or read it from a note: <em>'T3 is now a hard no-shoot,'</em> <em>'Engage T4 from P3, not P2,'</em> <em>'Reload after T2 instead of on the transition.'</em>",
+            "On the beep, <em>look at the place that changed</em>, or picture it. Then say the positions it affects, with the change in.",
+            "Then say the rest of the plan. It came out as before, same order, anchors and exits: the rep counts. Something else moved: it doesn't."
           ],
           read: {
             gate: {

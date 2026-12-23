@@ -78,11 +78,11 @@ registerPack({
           title: "Index-and-insert",
           why: "Both faults in one short piece: the hand takes the magazine the same way, and the eyes stay on the magwell until it is in.",
           steps: [
-            "Start gun up, aimed at a small reference. Drop the mag with the strong-hand thumb as the gun tilts toward the carrier.",
-            "Support hand to the carrier: index finger flat against the <em>front</em> of the mag, thumb on its body. Same grip every time.",
-            "<em>Eyes onto the magwell</em>. Drive the mag in and seat it with a firm push, not a tap.",
-            "Press out to the aim point and freeze. If the grip on the mag or the eye path slipped, the rep doesn't count.",
-            "Slow and perfect first, then speed."
+            "Gun up, aimed at a small mark. On the beep, drop the magazine with the firing-hand thumb as the gun tilts toward your magazine pouch.",
+            "Support hand to the pouch: index finger flat along the <em>front</em> of the magazine, thumb on its side. This hold is the index, the same every time.",
+            "<em>Look at the magwell</em>, the opening in the grip. Bring the magazine to it and push it home firmly; a tap is not enough.",
+            "Bring the gun back up to the mark and freeze. Same hold, eyes on the magwell until the magazine was in: the rep counts. Either one missing: it doesn't.",
+            "Go slowly until the reps count, then faster."
           ],
           read: {
             gate: {
@@ -113,10 +113,10 @@ registerPack({
           title: "Eyes-on-the-mag",
           why: "The eyes want to go back to the target before the magazine is in. Here they stay on the magwell until it is.",
           steps: [
-            "Set up at the aim point, gun up.",
-            "Run the reload and hold the eye on the magwell until you feel the seat.",
-            "<em>Only then</em> move the eye to the target and press out.",
-            "If you looked up early, reset; the rep doesn't count."
+            "Gun up, aimed at a small mark.",
+            "On the beep, reload. <em>Look at the magwell</em> and keep looking until you feel the magazine lock in. This is the look-in.",
+            "Only then, eyes back to the mark, and the gun follows.",
+            "Your eyes stayed until you felt it lock: the rep counts. They left early: it doesn't."
           ],
           read: {
             gate: {
@@ -140,9 +140,9 @@ registerPack({
           title: "Reload + 1",
           why: "The whole reload with a shot at the end, against the clock. It shows whether the pieces hold together when nobody stops between them.",
           steps: [
-            "Gun up on the aim point, trigger already pressed (or a simulated empty chamber).",
-            "On the start beep, run the reload and break a single dry shot on the same aim point.",
-            "Break the shot on the par beep. Early is wasted; late is the diagnosis."
+            "Gun up, aimed at a small mark, with the trigger already pressed, as if the gun had run empty.",
+            "On the beep, reload, <em>eyes on the magwell</em> until the magazine is in. Then eyes and gun back to the mark, and one press.",
+            "Aim to press right on the second beep. If you are late, note which part took the time: the magazine, the way back up or the press."
           ],
           read: {
             gate: {
@@ -167,10 +167,10 @@ registerPack({
           title: "Position-to-position reload",
           why: "In a match you reload <em>while</em> you move. Done on the way out and in, the reload costs no time of its own.",
           steps: [
-            "Set up in one position. On the beep, break a dry shot, then leave the position.",
-            "Reload <em>while moving</em>: the seat lands before the foot does at the new position.",
-            "Settle in, mount the gun, break the dry shot on arrival.",
-            "If the seat lands after the foot, you paid for the reload twice. Reset."
+            "Stand at one spot, aimed at a mark. On the beep, press once, then finger straight along the frame and leave.",
+            "Reload <em>while you move</em>, muzzle in your safe direction. The magazine is in before your foot lands at the next spot.",
+            "Settle, bring the gun up to the mark there and press.",
+            "Magazine in before the foot landed: the rep counts. After it: it doesn't, because you stood still to finish the reload."
           ],
           read: {
             gate: {
@@ -200,10 +200,10 @@ registerPack({
           title: "Reload on a tightening clock",
           why: "Late in a stage the eyes leave the magwell a little earlier each time. This finds the fastest par at which they still stay.",
           steps: [
-            "Start at par 2.0. Run a clean rep: eyes drive the mag to the magwell and stay there until you feel the seat, then go to the aim point.",
-            "If the look-in held, drop the par by 0.1&nbsp;s and run again. Keep tightening until a rep fails: the eye snapped up early or the index missed.",
-            "Back the par off by 0.2&nbsp;s and finish the circuit there. Every rep at that par must pass the same look-in check.",
-            "Reset between reps: eyes off the gun, onto a fresh aim point, then re-arm."
+            "Start at par 2.0. On the beep, reload with your <em>eyes on the magwell</em> until you feel the magazine lock in, then back to the aim point.",
+            "The look-in held: lower the par by 0.1&nbsp;s and go again. Continue until a rep fails, because your eyes left early or the hand took the magazine wrong.",
+            "Raise the par by 0.2&nbsp;s and finish the circuit there. Every rep still needs the eyes on the magwell until the magazine is in.",
+            "Between reps, look away from the gun and pick a new aim point before you start again."
           ],
           read: {
             gate: {
