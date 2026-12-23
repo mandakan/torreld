@@ -2,6 +2,7 @@
 # Verify the built dist/ tree before it ships:
 #   - no unresolved <!-- INJECT:* --> tokens in index.html
 #   - favicon and default OG card present
+#   - the manifest, its icons and the service worker present
 #   - every program page and drill address has its OG png and an absolute og:image URL
 #
 # Pack IDs are discovered from dist/p/* so a newly added pack is checked automatically -
@@ -20,6 +21,12 @@ if grep -n 'INJECT:' "$DIST/index.html" >/dev/null 2>&1; then
 fi
 [ -f "$DIST/favicon.png" ] || err "missing $DIST/favicon.png"
 [ -f "$DIST/og/default.png" ] || err "missing $DIST/og/default.png"
+# The site as an app: the manifest, every icon it names, and the service worker.
+[ -s "$DIST/sw.js" ] || err "missing $DIST/sw.js"
+[ -s "$DIST/manifest.webmanifest" ] || err "missing $DIST/manifest.webmanifest"
+for icon in $(grep -o '"/icon-[0-9]*\.png"' "$DIST/manifest.webmanifest" 2>/dev/null | tr -d '"' | sort -u); do
+  [ -s "$DIST$icon" ] || err "missing $DIST$icon, an icon the manifest names"
+done
 
 shopt -s nullglob
 packs=("$DIST"/p/*/)

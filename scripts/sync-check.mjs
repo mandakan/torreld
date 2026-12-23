@@ -109,7 +109,9 @@ try {
     const browser = await pw[name].launch();
     const svc = fakeService();
     const device = async (script) => {
-      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      // No service worker here: Playwright cannot route what a page under one asks
+      // for in WebKit. The worker leaves other hosts alone (sw.js); pwa-check has it.
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
       if (script) await ctx.addInitScript(`if(!localStorage.getItem('seeded')){${script}localStorage.setItem('seeded','1');}`);
       const page = await ctx.newPage();
       const out = { ctx, page, requests: [], errors: [] };

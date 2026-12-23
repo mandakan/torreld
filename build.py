@@ -14,6 +14,7 @@ import base64
 import glob
 import hashlib
 import html
+import json
 import pathlib
 import re
 import shutil
@@ -31,7 +32,7 @@ STYLES = SRC / "framework" / "styles.css"
 FRAMEWORK_ORDER = ["progress.js", "log.js", "assess-core.js", "guess-core.js",
                    "calc-core.js", "level-core.js", "plan-core.js", "sync-blob.js", "timer.js", "share.js", "renderer.js",
                    "assess.js", "guess.js", "lesson.js", "stage.js", "calc.js", "plan.js",
-                   "switcher.js", "sync.js", "tv.js"]
+                   "switcher.js", "sync.js", "tv.js", "pwa.js"]
 VENDOR_SYNC = ["sync-client.js", "sync-engine.js", "sync-player-id.js",
                "sync-link.js", "sync-seal.js"]
 SYNC_HOSTS = "https://sync.gelopard.com https://sync-staging.gelopard.com"
@@ -59,6 +60,38 @@ FAVICON_SVG = (
     '<rect width="100" height="100" fill="url(#f)" mask="url(#t)"/>'
     '</svg>'
 )
+
+
+# The app icon: the flame on the page's ground, inside the middle a launcher
+# may crop to (a circle 80% wide).
+ICON_GROUND = "#0a0d0e"
+ICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
+    '<rect width="100" height="100" fill="' + ICON_GROUND + '"/>'
+    '<g transform="translate(16.75 15) scale(.7)">'
+    + FAVICON_SVG[FAVICON_SVG.index("<defs>"):-len("</svg>")] +
+    '</g></svg>'
+)
+ICON_SIZES = (192, 512)
+
+
+def manifest() -> str:
+    """What a phone needs to put the site on its home screen as an app."""
+    icons = [{"src": f"/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p}
+             for n in ICON_SIZES for p in ("any", "maskable")]
+    return json.dumps({
+        "name": "TORRELD",
+        "short_name": "TORRELD",
+        "description": SITE_DESCRIPTION,
+        "lang": "en",
+        "id": "/",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": ICON_GROUND,
+        "theme_color": ICON_GROUND,
+        "icons": icons,
+    }, indent=2) + "\n"
 
 
 def escape_xml(s: str) -> str:
@@ -381,11 +414,13 @@ def vendor_bundle() -> str:
 
 def csp(script: str) -> str:
     """Scripts only by the hash of the one inlined block; connections only to
-    the sync hosts. Styles stay inline: the file is one document."""
+    the sync hosts. Styles stay inline: the file is one document. The manifest
+    and the service worker are the site's own (pwa.js)."""
     digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode()
     return ("default-src 'none'; script-src 'sha256-" + digest + "'; "
             "style-src 'unsafe-inline'; img-src 'self' data:; "
-            "connect-src " + SYNC_HOSTS + "; base-uri 'none'; form-action 'none'")
+            "connect-src " + SYNC_HOSTS + "; manifest-src 'self'; worker-src 'self'; "
+            "base-uri 'none'; form-action 'none'")
 
 
 def read(p: pathlib.Path) -> str:
@@ -472,6 +507,13 @@ def main() -> int:
     rasterized = rasterize(DIST / "favicon.svg", DIST / "favicon.png", 32, 32)
     rasterize(DIST / "favicon.svg", DIST / "apple-touch-icon.png", 180, 180,
               background="#0a0d0e")
+
+    # ---- the site as an app: manifest, icons and the service worker ----
+    (DIST / "manifest.webmanifest").write_text(manifest(), encoding="utf-8")
+    shutil.copyfile(SRC / "framework" / "sw.js", DIST / "sw.js")
+    (DIST / "icon.svg").write_text(ICON_SVG, encoding="utf-8")
+    for n in ICON_SIZES:
+        rasterize(DIST / "icon.svg", DIST / f"icon-{n}.png", n, n)
 
     title_tag = re.search(r"<title>.*?</title>", base).group(0)
 

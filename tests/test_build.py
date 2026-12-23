@@ -195,6 +195,33 @@ class TestFaviconAndHead(unittest.TestCase):
         self.assertIn('<meta property="og:title" content="Reloads &amp; more">', head)
 
 
+class TestApp(unittest.TestCase):
+    def test_manifest_starts_at_the_front_page_and_names_its_icons(self):
+        import json
+        m = json.loads(build.manifest())
+        self.assertEqual((m["start_url"], m["scope"], m["display"]), ("/", "/", "standalone"))
+        self.assertEqual(m["background_color"], build.ICON_GROUND)
+        got = {(i["src"], i["sizes"], i["purpose"]) for i in m["icons"]}
+        for n in build.ICON_SIZES:
+            for purpose in ("any", "maskable"):
+                self.assertIn((f"/icon-{n}.png", f"{n}x{n}", purpose), got)
+
+    def test_icon_keeps_the_flame_inside_what_a_launcher_may_crop(self):
+        # The flame is drawn in a 100 box, from about (22, 6) to (72, 94).
+        m = re.search(r'translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)', build.ICON_SVG)
+        dx, dy, k = (float(x) for x in m.groups())
+        for x, y in ((22, 6), (72, 6), (22, 94), (72, 94)):
+            px, py = dx + x * k - 50, dy + y * k - 50
+            self.assertLessEqual((px * px + py * py) ** 0.5, 40)
+        self.assertEqual(build.ICON_SVG.count("<svg"), 1)
+
+    def test_policy_allows_the_sites_own_manifest_and_worker_only(self):
+        policy = build.csp("x")
+        self.assertIn("manifest-src 'self'", policy)
+        self.assertIn("worker-src 'self'", policy)
+        self.assertIn("default-src 'none'", policy)
+
+
 class TestRasterize(unittest.TestCase):
     def test_returns_false_and_skips_when_tool_missing(self):
         from unittest import mock

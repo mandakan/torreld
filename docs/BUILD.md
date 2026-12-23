@@ -43,6 +43,7 @@ node scripts/assess-check.mjs       # the test by taps on a phone screen, in bot
 node scripts/guess-check.mjs        # the guess by taps on a phone screen, in both engines (needs playwright, axe-core)
 node scripts/calc-check.mjs         # stage math and its deep dive by taps on a phone screen, in both engines
 node scripts/plan-check.mjs         # plan a stage, the same way
+node scripts/pwa-check.mjs          # the site as an app: the manifest, and every page with no network, in both engines
 node scripts/tv-check.mjs           # TV mode with keys only, in both engines (needs playwright, axe-core)
 node scripts/copy-lint.mjs          # copy check: banned padding, word budgets per field
 node scripts/source-overlap.mjs     # by hand, needs network: pack text against the pages it cites
