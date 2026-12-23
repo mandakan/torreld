@@ -98,7 +98,8 @@ try {
     if (!page.url().endsWith(`/p/draw/#drill-${drill.split('/')[1]}`)) fail(name, `a drill's address ended at ${page.url()}`);
     if ((await active()) !== 'draw') fail(name, 'a drill\'s address did not open its program');
 
-    const kept = await page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.ok && r.json()).then((m) => m && m.name).catch(() => null));
+    // Read from the cache: the page's own policy lets it fetch from the sync hosts only.
+    const kept = await page.evaluate(() => caches.open('torreld-v1').then((c) => c.match('/manifest.webmanifest')).then((r) => r && r.json()).then((m) => m && m.name).catch(() => null));
     if (kept !== 'TORRELD') fail(name, 'the manifest is not kept for a time with no network');
 
     // The network is back: the page is asked for again.
