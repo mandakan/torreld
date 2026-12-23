@@ -126,3 +126,13 @@ test('an unknown level is Club, an unknown group minor, and that is where the le
   assert.equal(V.level('pro', 'x').group, 'minor');
   assert.equal(V.now.id + V.now.group, 'clubminor');
 });
+
+test('the 120 point stage in the text is the same shooter: same hit factors, and even tens', () => {
+  for (const l of ALL) {
+    const b = V.stage(l, 120);
+    assert.equal(b.max, 120);
+    close(b.points / b.time, V.rate(l), 0.05, `${at(l)} rate`);
+    close(b.points / b.slowTime, l.slow, 0.07, `${at(l)} slow`);
+    assert.ok(b.points < b.max);
+  }
+});

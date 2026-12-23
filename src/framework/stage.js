@@ -9,10 +9,10 @@
  *
  * The points and the limits are in calc-core.js, and what the reader's level
  * in the group they shoot scores and how long a shot takes it in level-core.js. Every
- * number that can be computed from them is. Chart one: what a make-up gains
- * (flat lines) and what its time costs at each hit factor (the rising line).
- * A gain is green and solid while it pays, grey and dashed after. Chart two
- * turns the same rule round. Each chart has a table with its numbers.
+ * number that can be computed from them is. Chart one answers what to do: from
+ * the stage's hit factor straight up, a bar is green while that make-up pays
+ * and grey after. The reader sets the hit factor and the time. Chart two is the
+ * same rule for a target that may be left. Each chart has a table with its numbers.
  *
  * The pieces it shares with plan.js are in lesson.js.
  *
@@ -25,15 +25,19 @@
   var n1 = L_.n1, line = L_.line, text = L_.text, table = L_.table, p = L_.p, h = L_.h, rule = L_.rule, pts = L_.pts;
 
   var RULES_URL = "https://www.ipsc.org/";
+  var MAX = 120;                  /* what the stage in the scenes is worth: 24 rounds, the most common middle size */
   var WAIT = 1;                   /* seconds to stand and wait for the target in the last scene */
   var active = false;
   var lv = V.now;                 /* the level the numbers are for */
   /* `place`: where the make-up is fired from, or null when the slider was moved. */
-  var s = { place: "on", cost: lv.on, picked: {} };
+  var s = { place: "on", cost: lv.on, hf: 0, picked: {} };
 
   var PLACES = [["on", "Still on the target"], ["back", "Back to the target"], ["run", "Back to the position"]];
   var MAKEUPS = [["miss", "Miss"], ["d", "D"], ["c", "C"]];
 
+  /* The hit factor of the stage in the scenes, as printed, so that the text,
+     the chart and the table count with the same number. */
+  function rate(l){ var b = V.stage(l, MAX); return n1(b.points / b.time); }
   function gain(id, pf){
     for(var i = 0; i < C.CHOICES.length; i++) if(C.CHOICES[i].id === id) return C.CHOICES[i].gain(pf);
     return 0;
@@ -62,26 +66,27 @@
       text((L + W - R) / 2, H - 4, xName, "ch-name", "middle") +
       text(0, 10, yName, "ch-name");
   }
-  var HF = 14, PTS = 16;
+  var HF = 14;
+  /* Read from the bottom up: find the stage's hit factor, go straight up, and
+     each bar says whether that make-up pays there. */
   function makeupChart(){
-    var x = scale(HF, L, W - R), y = scale(PTS, H - B, TOP);
-    var out = '<rect class="ch-band" x="' + n1(x(lv.slow)) + '" y="' + TOP + '" width="' + n1(x(lv.fast) - x(lv.slow)) + '" height="' + (H - B - TOP) + '"/>' +
-      frame(x, y, [0, 2, 4, 6, 8, 10, 12, 14], [0, 4, 8, 12, 16], "Hit factor", "Points");
-    var marks = "";
-    MAKEUPS.forEach(function(m){
-      var g = gain(m[0], lv.pf), at = C.paysUnder(g, s.cost), stop = Math.min(at, HF);
-      out += line(x(0), y(g), x(stop), y(g), "ch-pays");
-      if(at < HF){
-        out += line(x(stop), y(g), x(HF), y(g), "ch-not");
-        var near = x(at) < L + 34;      /* no room to the left of the dot */
-        marks += '<circle class="ch-dot" cx="' + n1(x(at)) + '" cy="' + n1(y(g)) + '" r="4.5"/>' +
-          text(x(at) + (near ? 8 : -7), y(g) + (near ? 14 : -7), one(at), "ch-val", near ? "start" : "end");
+    var CH = 176, left = 44, right = W - 74, top = 24, row = 36, bar = 20, base = top + row * MAKEUPS.length;
+    var x = scale(HF, left, right), now = Math.min(s.hf, HF);
+    var out = '<rect class="ch-band" x="' + n1(x(lv.slow)) + '" y="' + top + '" width="' + n1(x(lv.fast) - x(lv.slow)) + '" height="' + (base - top) + '"/>';
+    MAKEUPS.forEach(function(m, i){
+      var at = C.paysUnder(gain(m[0], lv.pf), s.cost), stop = Math.min(at, HF), y = top + row * i + (row - bar) / 2;
+      function part(from, to, cls){
+        return to - from < 0.05 ? "" : '<rect class="' + cls + '" x="' + n1(x(from)) + '" y="' + n1(y) + '" width="' + n1(x(to) - x(from)) + '" height="' + bar + '"/>';
       }
-      out += text(W - R + 8, y(g) + 4, m[1] + " +" + g, "ch-label");
+      out += part(0, stop, "ch-do") + part(stop, HF, "ch-leave") +
+        text(left - 8, y + 14, m[1], "ch-label", "end") + text(right + 8, y + 14, "under " + one(at), "ch-val");
     });
-    var end = Math.min(HF, PTS / s.cost);
-    out += line(x(0), y(0), x(end), y(end * s.cost), "ch-cost");
-    return svg("Points a make-up gains against the points its time costs, by hit factor. The table below has the limits.", out + marks);
+    out += line(left, base, right, base, "ch-axis") +
+      [0, 2, 4, 6, 8, 10, 12, 14].map(function(v){ return text(x(v), base + 15, v, "ch-tick", "middle"); }).join("") +
+      text((left + right) / 2, base + 34, "Hit factor of the stage", "ch-name", "middle") +
+      line(x(now), top - 6, x(now), base, "ch-now") +
+      text(x(now), top - 11, "The stage, " + one(s.hf), "ch-label", now > 11 ? "end" : now < 2 ? "start" : "middle");
+    return L_.svg("Which make-ups pay, by the hit factor of the stage. The table below says the same for the stage that is set.", W, CH, out);
   }
 
   var SEC = 4;
@@ -117,8 +122,11 @@
       [["c", "C"], ["d", "D"], ["miss", "Miss"]].map(function(m){ return [m[1], "+" + gain(m[0], "minor"), "+" + gain(m[0], "major")]; }));
   }
   function limitTable(){
-    return table("A make-up in " + one(s.cost) + "&nbsp;s pays under", ["From", "Hit factor"],
-      MAKEUPS.map(function(m){ return [m[1], one(C.paysUnder(gain(m[0], lv.pf), s.cost))]; }));
+    return table("Hit factor " + one(s.hf) + ", a make-up in " + one(s.cost) + "&nbsp;s", ["You see", "It gives", "It costs", "On this stage"],
+      MAKEUPS.map(function(m){
+        var g = gain(m[0], lv.pf), c = cost(s.cost, s.hf);
+        return [m[1], g, one(c), even(g - c) ? "Even" : g > c ? "Make it up" : "Go on"];
+      }));
   }
   function bonusTable(){
     var aa = gain("bonus", "minor"), mi = C.paper(["A", "C"], "minor"), ma = C.paper(["A", "C"], "major");
@@ -148,17 +156,18 @@
   function cost(sec, hf){ return Math.round(sec * hf * 10) / 10; }     /* what the time is worth, as printed */
 
   function scenes(){
-    var on = lv.on, hf = V.rate(lv), slow = lv.points / lv.slowTime;
+    var on = lv.on, st = V.stage(lv, MAX), hf = rate(lv), slow = n1(st.points / st.slowTime);
     var c = gain("c", lv.pf), d = gain("d", lv.pf);
     var ad = C.paper(["A", "D"], lv.pf), ac = C.paper(["A", "C"], lv.pf), aa = C.paper(["A", "A"], lv.pf);
     var lost = cost(on, hf) - c, left = c - cost(on, slow);
     return h("An A and a D") +
       scene({ id: "d",
-        ask: p("The stage is " + lv.points + "&nbsp;points in " + one(lv.time) + "&nbsp;s. You see your two hits on a target, an A and a D, and you are still on it. Fire a third?") +
+        ask: p("The stage is worth " + MAX + "&nbsp;points. A shooter at this level takes " + st.points + " of them in " + one(st.time) + "&nbsp;s.") +
+          p("You see your two hits on a target, an A and a D, and you are still on it. Fire a third?") +
           hits(["A", "D"], ad),
         yes: hits(["A", "D-", "A+"], aa) + p("The third is an A and replaces the D. The shot took " + one(on) + "&nbsp;s."),
         no: p("You keep " + ad + "&nbsp;points and " + one(on) + "&nbsp;s. A third shot in the A would have made it " + aa + "."),
-        then: p("What else could " + one(on) + "&nbsp;s have given you? " + lv.points + "&nbsp;points in " + one(lv.time) + "&nbsp;s is " + one(hf) +
+        then: p("What else could " + one(on) + "&nbsp;s have given you? " + st.points + "&nbsp;points in " + one(st.time) + "&nbsp;s is " + one(hf) +
             "&nbsp;points a second, the hit factor. In " + one(on) + "&nbsp;s that is " + pts(cost(on, hf)) + ".") +
           p("The third shot gives " + d + ".") }) +
 
@@ -173,7 +182,7 @@
 
       h("The same hits, a slow stage") +
       scene({ id: "slow",
-        ask: p("A stage with long runs: " + lv.points + "&nbsp;points in " + lv.slowTime + "&nbsp;s. An A and a C again. A third?") + hits(["A", "C"], ac),
+        ask: p("Also worth " + MAX + "&nbsp;points, but with long runs: " + st.points + " of them in " + one(st.slowTime) + "&nbsp;s. An A and a C again. A third?") + hits(["A", "C"], ac),
         yes: hits(["A", "C-", "A+"], aa) + p((c === 1 ? "One point" : "Two points") + " more, as on the stage before."),
         no: p("You keep " + ac + "&nbsp;points and " + one(on) + "&nbsp;s."),
         then: p("This stage gives " + one(slow) + "&nbsp;points a second, and " + one(on) + "&nbsp;s of it is worth " + one(cost(on, slow)) +
@@ -181,6 +190,7 @@
           p("The third shot " + (even(left) ? "comes out even" : (left > 0 ? "wins " : "still loses ") + pts(Math.abs(left))) + " here, on one of the slowest stages at this level.") });
   }
 
+  function sum(a, b, r){ return a + "&nbsp;/&nbsp;" + b + "&nbsp;=&nbsp;" + one(r); }
   function range(l){ return one(l.slow) + " to " + one(l.fast); }
   function levelTable(){
     return table("Pays under hit factor, " + V.group(lv.group).name, ["Level", "Stages", "C, still there", "D, still there", "Miss, run back"],
@@ -190,13 +200,16 @@
   }
 
   function lines(){
-    var d = gain("d", lv.pf), major = lv.pf === "major";
+    var d = gain("d", lv.pf), major = lv.pf === "major", st = V.stage(lv, MAX), dAt = C.paysUnder(d, lv.on);
     return h("Where the answer turns", "st-pay") +
-      p("The two stages above are two places on the chart below, at " + one(V.rate(lv)) + " and " + one(lv.points / lv.slowTime) + ". The flat lines are what a make-up gives. " +
-        "The rising line is what its time costs, and where they meet the answer turns.") +
-      p("For a shooter at this level about eight stages in ten are in the shaded part, hit factor " + range(lv) + ".") +
-      p("A miss lies far above: it costs " + C.MISS + " and you have no A for it, so making it up gives " + gain("miss", lv.pf) + ".") +
+      p("Every make-up has a hit factor where it stops paying: the points it gives, divided by the seconds it takes. " +
+        "A D gives " + d + ". In " + one(lv.on) + "&nbsp;s that is " + sum(d, one(lv.on), dAt) + ". On a slower stage than that, make it up. On a faster one, go on.") +
+      p("In the walk-through, guess the points and the time and divide. The first stage above: " + sum(st.points, one(st.time), rate(lv)) + ".") +
+      p("Find that number at the bottom of the chart and go straight up. Where the bar is green the make-up pays, where it is grey it does not.") +
       '<div class="as-opts">' +
+        '<div class="as-opt st-cost"><label class="as-opt-l" for="stHf">Hit factor of the stage</label>' +
+          '<div class="st-slide"><input id="stHf" type="range" min="1" max="14" step="0.1" value="' + n1(s.hf) + '">' +
+            '<output id="stHfV" for="stHf"></output></div></div>' +
         '<div class="as-opt st-cost"><label class="as-opt-l" for="stCost">Time the make-up costs</label>' +
           '<div class="st-slide"><input id="stCost" type="range" min="0.1" max="4" step="0.1" value="' + s.cost + '">' +
             '<output id="stCostV" for="stCost"></output></div>' +
@@ -204,13 +217,15 @@
               return '<button type="button" data-st-place="' + o[0] + '" aria-pressed="false">' + o[1] + '</button>';
             }).join("") + '</div></div>' +
       '</div>' +
-      '<figure class="st-fig"><figcaption>Points gained and points lost</figcaption>' +
-        '<ul class="st-key"><li><span class="k-pays"></span>Gain, pays</li><li><span class="k-not"></span>Gain, does not pay</li>' +
-          '<li><span class="k-cost"></span>Cost of the time</li><li><span class="k-band"></span>Stages at this level</li></ul>' +
+      '<figure class="st-fig"><figcaption>Which make-ups pay</figcaption>' +
+        '<ul class="st-key"><li><span class="k-do"></span>Make it up</li><li><span class="k-leave"></span>Go on</li>' +
+          '<li><span class="k-band"></span>Stages at this level</li></ul>' +
         '<div id="stChart"></div></figure>' +
-      '<div id="stLimits"></div>' +
+      '<div id="stLimits" aria-live="polite"></div>' +
+      p("For a shooter at this level about eight stages in ten are in the shaded part, hit factor " + range(lv) + ". A bar that is green all through it needs no thought at a match.") +
+      p("A miss costs " + C.MISS + " and leaves you without an A, so making it up gives " + gain("miss", lv.pf) + ".") +
       p("Say you have already swung to the next target when you understand that the last hit was a D. Going back costs more than staying did. " +
-        "The D that paid up to " + one(C.paysUnder(d, lv.on)) + " now pays up to " + one(C.paysUnder(d, lv.back)) + ", and this stage is at " + one(V.rate(lv)) + ".") +
+        "The D that paid up to " + one(C.paysUnder(d, lv.on)) + " now pays up to " + one(C.paysUnder(d, lv.back)) + ", and the first stage is at " + one(rate(lv)) + ".") +
       p("In major a C and a D are worth more from the start, which leaves less to win back.") +
       '<div class="st-pair">' + worthTable() + gainTable() + '</div>' +
       levelTable() +
@@ -222,9 +237,9 @@
   }
 
   function leaveOne(){
-    var bonus = gain("bonus", lv.pf), A = C.ZONES[lv.pf].A, hf = V.rate(lv);
+    var bonus = gain("bonus", lv.pf), A = C.ZONES[lv.pf].A, hf = rate(lv);
     var ac = C.paper(["A", "C"], lv.pf), all = lv.pair + WAIT, price = cost(all, hf);
-    function net(l){ return bonus - cost(l.pair + WAIT, V.rate(l)); }
+    function net(l){ return bonus - cost(l.pair + WAIT, rate(l)); }
     return h("A target you may leave", "st-bonus") +
       scene({ id: "bonus", yesLabel: "Shoot it",
         ask: p("The first stage again. A target swings out and disappears, and there is no penalty for leaving it. " +
@@ -279,6 +294,7 @@
   function render(){
     lv = V.now;
     if(s.place) s.cost = lv[s.place];
+    s.hf = rate(lv);
     document.getElementById("app").innerHTML = '<section class="assess calc st">' +
       '<h1 class="as-h" id="st-h">Stage math</h1>' +
       p("You see where your shots went. Shoot again, or go on?") +
@@ -301,6 +317,7 @@
     document.getElementById("stLimits").innerHTML = limitTable();
     document.getElementById("stCostV").textContent = one(s.cost) + " s";
     document.getElementById("stCost").setAttribute("aria-valuetext", one(s.cost) + " seconds");
+    document.getElementById("stHfV").textContent = one(s.hf);
     press("data-st-place", function(v){ return v === s.place; });
   }
   function press(attr, on){
@@ -310,9 +327,10 @@
   }
 
   function onInput(e){
-    if(!active || !e.target || e.target.id !== "stCost") return;
-    s.cost = parseFloat(e.target.value);
-    s.place = null;
+    if(!active || !e.target) return;
+    if(e.target.id === "stHf") s.hf = parseFloat(e.target.value);
+    else if(e.target.id === "stCost"){ s.cost = parseFloat(e.target.value); s.place = null; }
+    else return;
     paint();
   }
   function onClick(e){
@@ -323,6 +341,7 @@
     if(b.hasAttribute("data-level") || b.hasAttribute("data-group")){
       lv = L_.pickLevel(b);
       if(s.place) s.cost = lv[s.place];
+      s.hf = rate(lv);
       document.getElementById("stBody").innerHTML = body();
       paint();
       return;

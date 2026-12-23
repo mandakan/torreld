@@ -82,10 +82,18 @@ for (const name of engines) {
   }
   await look(page, `${name} every choice made`);
 
-  // The limits for a miss, a D and a C.
-  const limits = () => page.locator('#stLimits td').allTextContents().then((l) => l.join(' '));
+  // The chart's limits for a miss, a D and a C, and the answers for the stage set.
+  const limits = () => page.locator('#stChart .ch-val').allTextContents().then((l) => l.map((x) => x.replace('under ', '')).join(' '));
+  const answers = () => page.locator('#stLimits td:last-child').allTextContents().then((l) => l.join(', '));
   await expect(name, 'the limits, minor at 0.7 s', await limits(), '21.4 5.7 2.9');
+  await expect(name, 'the answers on the first stage', await answers(), 'Make it up, Make it up, Go on');
+  await page.fill('#stHf', '2.5');
+  await expect(name, 'the answers at hit factor 2.5', await answers(), 'Make it up, Make it up, Make it up');
+  await page.fill('#stHf', '8');
+  await expect(name, 'the answers at hit factor 8', await answers(), 'Make it up, Go on, Go on');
+  await expect(name, 'the hit factor set', await text(page, '#stHfV'), '8.0');
   await tap(page, '[data-group="open"]');
+  await expect(name, 'a new group sets the stage again', await text(page, '#stHfV'), '3.9');
   await expect(name, 'the limits, major at 0.7 s', await limits(), '21.4 4.3 1.4');
   await tap(page, '[data-st-place="run"]');
   await expect(name, 'the limits, major at 3.8 s', await limits(), '3.9 0.8 0.3');
@@ -101,7 +109,7 @@ for (const name of engines) {
 
   // The levels: the numbers and the place follow, and the choices stay open.
   for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '2'], ['strong', '16.7 4.4 2.2', '2.9'], ['pro', '21.4 5.7 2.9', '2.3'],
-    ['open new', '12.5 2.5 0.8', '2.1'], ['open strong', '16.7 3.3 1.1', '3.1'], ['open pro', '21.4 4.3 1.4', '2.7'],
+    ['open new', '12.5 2.5 0.8', '2.1'], ['open strong', '16.7 3.3 1.1', '3.1'], ['open pro', '21.4 4.3 1.4', '2.6'],
     ['standard new', '12.5 2.5 0.8', '1.9'], ['standard strong', '16.7 3.3 1.1', '2.8'], ['standard pro', '21.4 4.3 1.4', '2.2']]) {
     const [id, group] = lv.split(' ').reverse();
     if (group) await tap(page, `[data-group="${group}"]`);

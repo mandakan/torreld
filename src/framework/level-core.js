@@ -117,6 +117,13 @@
     return all[1];
   }
   function rate(l){ return l.points / l.time; }
+  /* The same shooter on a stage worth `max` points: a level's own numbers are
+     for ROUNDS rounds, 5 points each. */
+  var ROUNDS = 16;
+  function stage(l, max){
+    var k = max / (ROUNDS * 5);
+    return { max: max, points: Math.round(l.points * k), time: r1(l.time * k), slowTime: r1(l.slowTime * k) };
+  }
 
-  T.levelCore = { GROUPS: GROUPS, group: group, levels: levels, level: level, rate: rate, now: level("club") };
+  T.levelCore = { GROUPS: GROUPS, group: group, levels: levels, level: level, rate: rate, stage: stage, now: level("club") };
 })();

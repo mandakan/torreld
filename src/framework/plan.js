@@ -63,7 +63,7 @@
   function where(){
     return h("One target, two places") +
       L.scene(picked, { id: "t4", yesLabel: "From P1", noLabel: "From P2",
-        ask: p("Eight targets, two shots at each. You start in P1 and finish in P3. T5 can only be shot from P2, so you stop there.") +
+        ask: p("Eight targets, two shots at each, " + P.ROUNDS * 5 + "&nbsp;points. You start in P1 and finish in P3. T5 can only be shot from P2, so you stop there.") +
           p("T4 can be shot from two places. From P1 it is far away and partly covered. From P2 it is close and open. Where do you take it?") +
           sketch("The stage from above. T1 to T3 are shot from P1, T5 from P2 and T6 to T8 from P3. T4 can be shot from P1 or P2.", { t5: "P2", wall: true }) + KEY,
         yes: sum("P1", "P2") + p("You aim longer, " + one(lv.far) + "&nbsp;s more for the two shots, and get an A and a C."),
