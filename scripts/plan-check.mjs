@@ -43,8 +43,8 @@ for (const name of engines) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => fail(name, `page error: ${e}`));
 
-  await page.goto(URL_);
-  await page.locator('#hero [data-plan-open]').tap();
+  await page.goto(URL_ + '?tab=match');
+  await page.locator('#app [data-plan-open]').tap();
   await page.waitForSelector('#pl-h');
   if (!/[?&]plan=1/.test(page.url())) fail(name, 'the lesson has no address of its own');
   if (await page.locator('.st-answer:visible').count()) fail(name, 'an answer shows before the choice');

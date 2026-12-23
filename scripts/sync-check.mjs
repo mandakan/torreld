@@ -132,9 +132,11 @@ try {
       const d = await device('');
       const net = [];
       d.page.on('request', (r) => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) net.push(r.url()); });
-      await d.page.goto(pathToFileURL(resolve('dist/index.html')).href);
+      await d.page.goto(pathToFileURL(resolve('dist/index.html')).href + '?tab=programs');
       await d.page.locator('.pcard').first().click();
       await d.page.waitForTimeout(200);
+      await d.page.goto(pathToFileURL(resolve('dist/index.html')).href);
+      await d.page.waitForSelector('.landing');
       if (await d.page.locator('[data-sync-open]').count()) fail(`${name} file`, 'a Sync button is shown on a page opened as a file');
       if (net.length) fail(`${name} file`, `requests made: ${net.join(', ')}`);
       if (d.errors.length) fail(`${name} file`, `errors: ${d.errors.join(' | ')}`);
@@ -145,9 +147,10 @@ try {
     const B = await device(seed([entry('b1', 'reloads', 2000)], { 'draw::Draw and press': { par: 1.6, streak: 0, at: 4000 }, 'draw::Old': { at: 6000 } }));
 
     // Served, not linked: nothing is requested until a code is asked for.
-    await A.page.goto(ORIGIN);
+    await A.page.goto(ORIGIN + '/?tab=programs');
     await A.page.locator('.pcard').first().click();
     await A.page.goBack();
+    await A.page.goto(ORIGIN);
     await A.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
     await A.page.waitForTimeout(300);
     if (A.requests.length) fail(`${name} A`, `requests before a code was asked for: ${A.requests.join(', ')}`);

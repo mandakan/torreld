@@ -32,6 +32,7 @@
     var navHTML = NAV.map(function(n){
       return '<a href="#' + n.id + '">' + n.label + '</a>';
     }).join("");
+    document.getElementById("topnav").setAttribute("aria-label", "Section");
     document.getElementById("topnav").innerHTML = navHTML;
   }
 
@@ -482,18 +483,33 @@
     }
   }
 
-  /* Landing pack picker - the home view when no pack is active. Groups
-     registered packs by kind (Protocols, Overlays, Supplements) and renders
-     each as a card: kind eyebrow, name, tagline, "Run this if" symptom line,
-     description. Whole card is an <a href="?pack=id"> so it works without JS
-     and supports open-in-new-tab; switcher.js intercepts the click for
-     in-page navigation. Content is author-trusted, same as render(). */
-  var KIND_GROUPS = [
-    { kind: "fundamental", label: "Fundamental",   head: "Fundamentals",   hint: "the base skills - start here" },
-    { kind: "protocol",    label: "Fault program", head: "Fault programs", hint: "built around one diagnosed fault" },
-    { kind: "overlay",     label: "Overlay",       head: "Overlays",       hint: "short blocks that ride on your base program" },
-    { kind: "supplement",  label: "Supplement",    head: "Supplements",    hint: "no gun needed - runs alongside a program" }
+  /* ----- The top level: Train, Programs, Match -----
+     Three views with no pack active, one tab each (TABS). On a phone the tabs
+     are a bar at the bottom (#tabs); on a wide screen they sit in the top bar
+     (#topnav). switcher.js owns the addresses (?tab=) and the history.
+
+     Train answers "what do I do now": the next session of the program under
+     way, or Start here on a first visit, then the last test or guess, the
+     safety steps, and Sync and Install. Programs lists every program by the
+     line that says when to run it. Match holds what is read at a match and
+     the programs that train for one. Content is author-trusted, as in render(). */
+  var TABS = [
+    { id: "train",    label: "Train",    title: "TORRELD - dry-fire training",
+      icon: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>' },
+    { id: "programs", label: "Programs", title: "Programs - TORRELD",
+      icon: '<path d="M5 6h14M5 12h14M5 18h14"/>' },
+    { id: "match",    label: "Match",    title: "At a match - TORRELD",
+      icon: '<path d="M6 21V4M6 4h11l-2 4 2 4H6"/>' }
   ];
+  var KIND_GROUPS = [
+    { kind: "fundamental", head: "Fundamentals",   hint: "the base skills - start here" },
+    { kind: "protocol",    head: "Fault programs", hint: "built around one diagnosed fault" },
+    { kind: "overlay",     head: "Overlays",       hint: "short blocks that ride on your base program" },
+    { kind: "supplement",  head: "Supplements",    hint: "no gun needed - runs alongside a program" }
+  ];
+  /* What Match lists beside the lessons: a drill and two programs, by id. */
+  var MATCH_DRILL = { pack: "stage-planning", title: "The minute before" };
+  var MATCH_PACKS = ["stage-planning", "non-standard-starts"];
 
   /* Within a group: by the pack's optional `order` (lower first), then by
      registration order. Array.prototype.sort is stable. */
@@ -505,70 +521,176 @@
     var known = KIND_GROUPS.some(function(g){ return g.kind === p.kind; });
     return known ? p.kind : "protocol";
   }
+  function packOf(id){ return T.packs.find(function(p){ return p.id === id; }); }
+  function sessionsOf(p){ return (p && p.data && p.data.program && p.data.program.sessions) || []; }
 
-  /* Landing: this week's sessions and the week streak, once anything has
-     been run; and on each card how far into the pack the shooter is. */
-  function landingWeek(){
-    if(!T.log || !T.log.total()) return "";
-    return '<p class="hero-week">' + weekText(Date.now()) + '</p>';
-  }
-  function cardProgress(p){
+  /* How far into a pack the shooter is: "", "2 of 5" or "Done". */
+  function packState(p){
     if(!T.log) return "";
-    var total = (p.data && p.data.program && p.data.program.sessions || []).length;
-    var n = Object.keys(T.log.sessionsDone(p.id)).length;
-    if(!n || !total) return "";
-    if(n > total) n = total;
-    return '<span class="pcard-prog">' +
-      (n === total ? "All " + total + " sessions done" : n + " of " + total + " sessions done") + '</span>';
+    var total = sessionsOf(p).length;
+    var n = Math.min(Object.keys(T.log.sessionsDone(p.id)).length, total);
+    return !n || !total ? "" : n === total ? "Done" : n + " of " + total;
+  }
+  /* A program as a row: its name, the line that says when to run it, and how
+     far the shooter is. The whole row is <a href="?pack=id">, so it works
+     without JS and opens in a new tab; switcher.js takes the click. */
+  function packRow(p){
+    var st = packState(p);
+    return '<a class="pcard" href="?pack=' + p.id + '" data-pack="' + p.id + '">' +
+      '<span class="pcard-name">' + p.name + '</span>' +
+      (p.symptom ? '<span class="pcard-symptom">' + p.symptom + '</span>' : "") +
+      (st ? '<span class="pcard-prog">' + st + '<span class="sr-only"> sessions</span></span>'
+          : '<span class="pcard-arrow" aria-hidden="true">&rsaquo;</span>') +
+    '</a>';
+  }
+  function linkRow(attr, href, name, line){
+    return '<a class="pcard" href="' + href + '" ' + attr + '>' +
+      '<span class="pcard-name">' + name + '</span><span class="pcard-symptom">' + line + '</span>' +
+      '<span class="pcard-arrow" aria-hidden="true">&rsaquo;</span></a>';
+  }
+  function group(head, hint, rows){
+    return !rows ? "" : '<div class="pgroup"><h2 class="pgroup-head">' + head +
+      (hint ? '<span class="pgroup-hint">' + hint + '</span>' : "") + '</h2>' +
+      '<div class="pcards">' + rows + '</div></div>';
   }
 
-  function renderLanding(){
-    T.activeId = null;
-    document.body.classList.add("is-landing");
-    document.body.classList.remove("is-test");
-    document.title = "TORRELD - Dry-fire training packs";
+  /* ----- Train ----- */
+  /* The session to run next: in the program run last, its first session not
+     yet run; when that program is done, the first session of the fundamental
+     after it. Null when nothing has been run or nothing follows. */
+  function nextUp(){
+    var last = T.log && T.log.last ? T.log.last() : null;
+    var pack = last && packOf(last.pack);
+    if(!pack) return null;
+    var seen = T.log.sessionsDone(pack.id), list = sessionsOf(pack), i;
+    for(i = 0; i < list.length; i++) if(!seen[i]) return { pack: pack, index: i, lead: "Continue" };
+    var next = fundamentalAfter(pack);
+    if(!next || !sessionsOf(next).length) return null;
+    seen = T.log.sessionsDone(next.id); list = sessionsOf(next);
+    for(i = 0; i < list.length; i++) if(!seen[i]) return { pack: next, index: i, lead: "Next" };
+    return null;
+  }
+  /* A session can be run from here when its drills are on the timer; one with
+     a drill for each sight gets a button for each, as on its own card. */
+  function runButtons(pack, index){
+    var s = sessionsOf(pack)[index], known = {}, runnable = false, split = false;
+    pack.data.drills.items.forEach(function(c){ known[c.title] = true; });
+    s.items.forEach(function(it){
+      if(typeof it !== "string") split = true;
+      if(known[forSight(it, "dot")]) runnable = true;
+    });
+    var at = ' data-run-pack="' + pack.id + '" data-run-session="' + index + '"';
+    if(!runnable) return '<a class="btn-go top-go" href="?pack=' + pack.id + '" data-pack="' + pack.id + '">Open</a>';
+    if(!split) return '<button type="button" class="btn-go top-go"' + at + '>Run session ' + (index + 1) + '</button>';
+    return '<div class="top-runs">' + SIGHTS.map(function(x){
+      return '<button type="button" class="btn-go top-go"' + at + ' data-sight="' + x[0] + '">Run, ' + x[1].toLowerCase() + '</button>';
+    }).join("") + '</div>';
+  }
+  function nextCard(up){
+    var list = sessionsOf(up.pack), seen = T.log.sessionsDone(up.pack.id);
+    var marks = list.map(function(x, i){
+      return '<i class="' + (seen[i] ? "done" : i === up.index ? "next" : "") + '"></i>';
+    }).join("");
+    return '<div class="top-card" role="group" aria-labelledby="top-next-h">' +
+      '<p class="top-eye">' + up.lead + ' &middot; ' + up.pack.name + '</p>' +
+      '<h2 class="top-t" id="top-next-h">Session ' + (up.index + 1) + ' of ' + list.length + '</h2>' +
+      '<p class="top-s">' + list[up.index].focus + '</p>' +
+      '<div class="top-marks" aria-hidden="true">' + marks + '</div>' +
+      runButtons(up.pack, up.index) + '</div>';
+  }
+  function startCard(){
+    var p = packOf("start-here");
+    if(!p) return "";
+    return '<div class="top-card" role="group" aria-labelledby="top-next-h">' +
+      '<p class="top-eye">New to dry fire</p>' +
+      '<h2 class="top-t" id="top-next-h">' + p.name + '</h2>' +
+      '<p class="top-s">' + ((p.share && p.share.description) || "") + '</p>' +
+      '<a class="btn-go top-go" href="?pack=' + p.id + '" data-pack="' + p.id + '">Open</a></div>';
+  }
+  function trainHtml(){
+    var ran = !!(T.log && T.log.total());
+    var up = ran ? nextUp() : null;
+    var find = T.assess ? T.assess.heroHtml() : "";
+    var known = find.indexOf('class="hero-leak"') > -1;      /* a test or a guess has named a program */
+    var first = up ? nextCard(up)
+      : ran ? '<p class="top-pick"><a class="btn-go top-go" href="?tab=programs" data-tab="programs">Pick a program</a></p>'
+      : known ? "" : startCard();
+    return { hero: ran ? '<h1 class="sr-only">Train</h1><p class="hero-week">' + weekText(Date.now()) + '</p>'
+                       : '<h1>Dry fire, with a shot timer</h1>',
+      app: '<section class="landing">' + first + find + renderSafety() +
+        '<div class="hero-device">' + (T.sync ? T.sync.buttonHtml() : "") +
+          (T.pwa ? T.pwa.slotHtml() : "") + '</div></section>' };
+  }
 
-    document.getElementById("brand").innerHTML = "<b>TORR</b>ELD";
-    document.getElementById("topnav").innerHTML = "";
-
-    var n = T.packs.length;
-    document.getElementById("hero").innerHTML =
-      '<div class="wrap"><p class="eyebrow">Dry-fire training</p>' +
-      '<h1>Pick a<br><span class="dim">program.</span></h1>' +
-      '<p class="lede">New to this: begin with Start here, then take one ' +
-      'fundamental a week. Know your fault: pick the program built for it.</p>' +
-      '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
-      (T.assess ? T.assess.heroHtml() : "") +
-      (T.stage ? T.stage.heroHtml() : "") +
-      landingWeek() + '<div class="hero-device">' + (T.sync ? T.sync.buttonHtml() : "") +
-        (T.pwa ? T.pwa.slotHtml() : "") + '</div></div>';
-
+  /* ----- Programs ----- */
+  function programsHtml(){
     var groups = KIND_GROUPS.map(function(g){
       var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; }).sort(byOrder);
-      if(!packs.length) return "";
-      var cards = packs.map(function(p){
-        var s = p.share || {};
-        return '<a class="pcard" href="?pack=' + p.id + '" data-pack="' + p.id + '">' +
-          '<span class="pcard-eyebrow">' + g.label + '</span>' +
-          '<span class="pcard-name">' + p.name +
-            '<span class="pcard-arrow" aria-hidden="true">&rarr;</span></span>' +
-          (s.tagline ? '<span class="pcard-tagline">' + s.tagline + '</span>' : "") +
-          (p.symptom ? '<span class="pcard-symptom"><b>Run this if</b>' + p.symptom + '</span>' : "") +
-          (s.description ? '<span class="pcard-desc">' + s.description + '</span>' : "") +
-          cardProgress(p) +
-        '</a>';
-      }).join("");
-      return '<div class="pgroup">' +
-        '<h2 class="pgroup-head">' + g.head +
-          '<span class="pgroup-hint">' + g.hint + '</span></h2>' +
-        '<div class="pcards">' + cards + '</div></div>';
+      return group(g.head, g.hint, packs.map(packRow).join(""));
     }).join("");
+    return { hero: '<h1>Programs</h1>', app: '<section class="landing">' + groups + '</section>' };
+  }
 
-    document.getElementById("app").innerHTML =
-      '<section class="landing">' + groups + renderSafety() + '</section>';
+  /* ----- Match ----- */
+  function matchHtml(){
+    var read = (T.plan ? linkRow("data-plan-open", "?plan=1", "Plan a stage", "Where to shoot from, where to reload, how to remember it.") : "") +
+      (T.stage ? linkRow("data-calc-open", "?calc=1", "Stage math", "Make up a shot, or go on? Counted in seconds.") : "") +
+      (T.calc ? linkRow("data-numbers-open", "?numbers=1", "Deep dive", "A stage of your own, and what a choice does to the hit factor.") : "");
+    var p = packOf(MATCH_DRILL.pack), card = p && p.data.drills.items.filter(function(c){ return c.title === MATCH_DRILL.title; })[0];
+    var before = !card ? "" : linkRow('data-pack="' + p.id + '" data-at="drill-' + slug(card.label) + '"',
+      "?pack=" + p.id + "#drill-" + slug(card.label), card.title, "Four things to do while you wait to start. A drill.");
+    var train = MATCH_PACKS.map(packOf).filter(function(x){ return !!x; }).map(packRow).join("");
+    return { hero: '<h1>At a match</h1>', app: '<section class="landing">' +
+      group("In the walk-through", "", read) + group("Before the beep", "", before) + group("Train for it", "", train) + '</section>' };
+  }
+
+  function tabLinks(withIcons){
+    return TABS.map(function(t){
+      return '<a href="' + (t.id === "train" ? (T.share.served ? "/" : "./") : "?tab=" + t.id) + '" data-tab="' + t.id + '"' +
+        (t.id === T.tab ? ' aria-current="page"' : "") + '>' +
+        (withIcons ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + t.icon + '</svg>' : "") +
+        '<span>' + t.label + '</span></a>';
+    }).join("");
+  }
+
+  function renderLanding(tab){
+    var t = TABS.filter(function(x){ return x.id === (tab || T.tab); })[0] || TABS[0];
+    T.activeId = null;
+    T.tab = t.id;
+    document.body.classList.add("is-landing");
+    document.body.classList.remove("is-test");
+    document.title = t.title;
+
+    document.getElementById("brand").innerHTML = "<b>TORR</b>ELD";
+    /* Tabs already there are marked, not redrawn, so a tab pressed keeps
+       the focus. A program puts its sections in the top bar instead. */
+    var top = document.getElementById("topnav"), bar = document.getElementById("tabs");
+    top.setAttribute("aria-label", "Main");
+    if(!top.querySelector("[data-tab]")) top.innerHTML = tabLinks(false);
+    if(!bar.firstChild) bar.innerHTML = tabLinks(true);
+    Array.prototype.forEach.call(document.querySelectorAll("#topnav a, #tabs a"), function(a){
+      if(a.getAttribute("data-tab") === t.id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+
+    var view = t.id === "programs" ? programsHtml() : t.id === "match" ? matchHtml() : trainHtml();
+    document.getElementById("hero").innerHTML = '<div class="wrap top-hero">' + view.hero + '</div>';
+    document.getElementById("app").innerHTML = view.app;
     if(navObserver){ navObserver.disconnect(); navObserver = null; }
     session = null;
   }
+
+  /* Run on Train: open the program and press that session's own Run button,
+     so the session starts the way it does from its card. */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-run-pack]");
+    if(!b || !T.openPack) return;
+    var sight = b.getAttribute("data-sight");
+    T.openPack(b.getAttribute("data-run-pack"));
+    var run = document.querySelector('.day-run[data-session="' + b.getAttribute("data-run-session") + '"]' +
+      (sight ? '[data-sight="' + sight + '"]' : ""));
+    if(run) run.click();
+  });
 
   function render(packId){
     var pack = T.packs.find(function(p){ return p.id === packId; });
@@ -604,6 +726,7 @@
 
   T.render = render;
   T.renderLanding = renderLanding;
+  T.tab = "train";
   T.safetyHtml = renderSafety;
   T.updateCardNow = updateCardNow;
   T.refreshAllCardNow = refreshAllCardNow;

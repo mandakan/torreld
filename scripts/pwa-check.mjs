@@ -82,7 +82,7 @@ try {
     // Served: the manifest is linked and the worker takes the page.
     down = false;
     await page.goto(ORIGIN + '/');
-    await page.waitForSelector('.pcard');
+    await page.waitForSelector('.landing');
     if ((await page.getAttribute('link[rel="manifest"]', 'href').catch(() => null)) !== '/manifest.webmanifest') fail(name, 'the page does not link its manifest');
     const ready = await page.evaluate(() => Promise.race([
       navigator.serviceWorker.ready.then(() => new Promise((r) => {
@@ -122,10 +122,8 @@ try {
     if (asked.length === before) fail(name, 'with the network back the page was not asked for');
 
     // Install: not there until the browser offers it, and gone once it is used.
-    await page.goto(ORIGIN + '/?x=1');
-    await page.evaluate(() => { try { localStorage.removeItem('torreld.lastPack.v1'); } catch (e) {} });
     await page.goto(ORIGIN + '/');
-    await page.waitForSelector('.pcard');
+    await page.waitForSelector('.landing');
     if (await page.locator('[data-install]').count()) fail(name, 'Install shows before the browser has offered it');
     await page.evaluate(() => {
       const e = new Event('beforeinstallprompt', { cancelable: true });
@@ -149,7 +147,7 @@ try {
     const phone = await browser.newContext({ ...pw.devices['iPhone 13'], serviceWorkers: 'block' });
     const ip = await phone.newPage();
     await ip.goto(ORIGIN + '/');
-    await ip.waitForSelector('.pcard');
+    await ip.waitForSelector('.landing');
     if ((await ip.locator('[data-install]').count()) !== 1) fail(`${name} iphone`, 'no Install button');
     else {
       if (await ip.locator('.hero-install-how').count()) fail(`${name} iphone`, 'the instruction shows before Install is pressed');
@@ -167,7 +165,7 @@ try {
     const net = [];
     file.on('request', (r) => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) net.push(r.url()); });
     await file.goto(pathToFileURL(join(DIST, 'index.html')).href);
-    await file.waitForSelector('.pcard');
+    await file.waitForSelector('.landing');
     if (await file.locator('[data-install]').count()) fail(`${name} file`, 'Install shows on a page opened as a file');
     if (await file.locator('link[rel="manifest"]').count()) fail(`${name} file`, 'a manifest is linked on a page opened as a file');
     if (net.length) fail(`${name} file`, `requests made: ${net.join(', ')}`);

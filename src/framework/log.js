@@ -98,6 +98,12 @@
   }
 
   function total(){ return done.length; }
+  /* The entry run last, by its time: a joined save is not in order. */
+  function last(){
+    var best = null;
+    done.forEach(function(e){ if(!best || e.at >= best.at) best = e; });
+    return best;
+  }
 
   load();
 
@@ -107,6 +113,7 @@
     streak: streak,
     sessionsDone: sessionsDone,
     total: total,
+    last: last,
     weekTarget: WEEK_TARGET,
     reload: load,
     onChange: null

@@ -52,6 +52,10 @@ for (const name of engines) {
     const packs = await page.evaluate(() => window.TORRELD.packs.map((p) => p.id));
     packIds = packs;
     await axe(page, `${name} ${vp.name} landing`);
+    for (const tab of ['programs', 'match']) {
+      await page.goto(`${base}?tab=${tab}`);
+      await axe(page, `${name} ${vp.name} ${tab}`);
+    }
 
     for (const id of packs) {
       const where = `${name} ${vp.name} ${id}`;
@@ -253,10 +257,10 @@ for (const name of engines) {
       await fits('session running', ['readout', 'status', 'go', 'sessNext']);
     }
 
-    // 2. History. Clear the remembered pack so a bare visit shows the landing.
+    // 2. History, from the list of programs.
     await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
     await page.goto('about:blank');
-    await page.goto(base);
+    await page.goto(base + '?tab=programs');
     const card = page.locator(`.pcard[data-pack="${first}"]`);
     await page.evaluate(() => window.scrollTo(0, 600));
     const landingY = await page.evaluate(() => Math.round(window.scrollY));
@@ -306,19 +310,71 @@ for (const name of engines) {
     }
     await ctx.close();
 
-    // Bare URL that resumes the last pack: Back shows the landing.
+    // Tabs. From Train a tab is a new entry and Back returns to Train;
+    // between the other two the entry is replaced. A tab pressed keeps the
+    // focus. A bare visit shows Train, also after a program was open.
     const ctx2 = await browser.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: 'reduce' });
     const p2 = await ctx2.newPage();
     p2.on('pageerror', (e) => fail(where, `page error: ${e.message}`));
     await p2.goto(base);
-    await p2.locator(`.pcard[data-pack="${first}"]`).click();
+    const tabNow = () => p2.evaluate(() => ({
+      tab: window.TORRELD.tab, q: new URL(location.href).searchParams.get('tab'), len: history.length,
+      focus: document.activeElement && document.activeElement.getAttribute('data-tab'),
+      current: [...document.querySelectorAll('#tabs a[aria-current]')].map((a) => a.getAttribute('data-tab')).join(','),
+    }));
+    let t0 = await tabNow();
+    if (t0.tab !== 'train' || t0.q !== null) fail(where, `a bare visit shows ${t0.tab}, not Train`);
+    await p2.locator('#tabs a[data-tab="programs"]').focus();
+    await p2.keyboard.press('Enter');
+    let t1 = await tabNow();
+    if (t1.tab !== 'programs' || t1.q !== 'programs' || t1.current !== 'programs') fail(where, `the Programs tab did not show Programs (${JSON.stringify(t1)})`);
+    if (t1.len !== t0.len + 1) fail(where, 'a tab from Train added no history entry');
+    if (t1.focus !== 'programs') fail(where, `the tab pressed lost the focus (${t1.focus})`);
+    if (!(await p2.locator('.pcard[data-pack]').count())) fail(where, 'Programs lists no program');
+    await p2.locator('#tabs a[data-tab="match"]').click();
+    t1 = await tabNow();
+    if (t1.tab !== 'match' || t1.len !== t0.len + 1) fail(where, `Programs to Match is not one entry (${JSON.stringify(t1)})`);
+    for (const sel of ['[data-plan-open]', '[data-calc-open]', '[data-numbers-open]', '.pcard[data-at]']) {
+      if ((await p2.locator(sel).count()) !== 1) fail(where, `Match does not list ${sel} once`);
+    }
+    await p2.goBack();
+    t1 = await tabNow();
+    if (t1.tab !== 'train' || t1.q !== null || t1.current !== 'train') fail(where, `Back from a tab did not show Train (${JSON.stringify(t1)})`);
+    await p2.goForward();
+    await p2.locator('#tabs a[data-tab="train"]').click();
+    t1 = await tabNow();
+    if (t1.tab !== 'train' || t1.q !== null) fail(where, `the Train tab did not show Train (${JSON.stringify(t1)})`);
+    // The drill listed on Match opens its program at that drill.
+    await p2.goto(base + '?tab=match');
+    const at = await p2.getAttribute('.pcard[data-at]', 'data-at');
+    await p2.locator('.pcard[data-at]').click();
+    await p2.waitForTimeout(100);
+    const drill = await p2.evaluate((id) => ({ hash: location.hash, top: Math.round(document.getElementById(id).getBoundingClientRect().top), safety: !!document.querySelector('#' + id + ' .card-safety') }), at);
+    if (drill.hash !== '#' + at || drill.top < 0 || drill.top > 200) fail(where, `the drill on Match did not open at its card (${JSON.stringify(drill)})`);
+    if (!drill.safety) fail(where, 'the drill opened from Match does not point to the safety steps');
+    await p2.goBack();
+    if ((await tabNow()).tab !== 'match') fail(where, 'Back from the drill did not show Match');
+    await p2.goto(`${base}?pack=${first}`);
     await p2.goto('about:blank');
     await p2.goto(base);
-    if ((await p2.evaluate(() => window.TORRELD.activeId)) !== first) fail(where, 'a bare visit did not resume the last pack');
-    else {
-      await p2.goBack();
-      if (!(await p2.evaluate(() => document.body.classList.contains('is-landing')))) fail(where, 'Back from a resumed pack did not show the landing');
-    }
+    if (await p2.evaluate(() => window.TORRELD.activeId)) fail(where, 'a bare visit opened a program, not Train');
+    // Train before anything is run: where to start, the two ways to find a
+    // fault, and the safety steps, all four.
+    if (!(await p2.locator('.top-card a[data-pack="start-here"]').count())) fail(where, 'Train does not offer Start here on a first visit');
+    if ((await p2.locator('.landing .safety li').count()) !== 4) fail(where, 'Train does not show the four safety steps');
+    // Train with a session run: the next one, and Run starts it.
+    await p2.evaluate((id) => localStorage.setItem('torreld.log.v1', JSON.stringify({ done: [{ id: 'a11y-1', pack: id, session: 0, at: Date.now() }] })), first);
+    await p2.reload();
+    await axe(p2, `${where} train, a session run`);
+    if (!/Session 2 of/.test(await p2.textContent('.top-card').catch(() => ''))) fail(where, 'Train does not name the next session');
+    if ((await p2.locator('.landing .safety li').count()) !== 4) fail(where, 'Train with a session run lost the safety steps');
+    await p2.locator('[data-run-pack]').first().click();
+    await p2.waitForTimeout(100);
+    const ran = await p2.evaluate(() => ({ pack: window.TORRELD.activeId, running: [...document.querySelectorAll('.day.running')].map((d) => d.getAttribute('data-session')).join(',') }));
+    if (ran.pack !== first || ran.running !== '1') fail(where, `Run on Train did not start session 2 (${JSON.stringify(ran)})`);
+    await p2.goBack();
+    await p2.waitForTimeout(100);
+    if ((await tabNow()).tab !== 'train' || await p2.evaluate(() => window.TORRELD.activeId)) fail(where, 'Back from a session started on Train did not show Train');
     await ctx2.close();
 
     // 2b. A tap on the dimmed page closes the sheet and reaches nothing under
@@ -560,7 +616,7 @@ for (const name of engines) {
   const page = await ctx.newPage();
   await page.goto(base);
   const packs = await page.evaluate(() => window.TORRELD.packs.map((p) => p.id));
-  for (const q of ['', ...packs.map((id) => `?pack=${id}`)]) {
+  for (const q of ['', '?tab=programs', '?tab=match', ...packs.map((id) => `?pack=${id}`)]) {
     await page.goto(base + q);
     for (const spaced of [false, true]) {
       if (spaced) {

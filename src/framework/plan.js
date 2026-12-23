@@ -53,12 +53,6 @@
   }
   var KEY = '<ul class="st-key"><li><span class="k-see"></span>Shot from here</li><li><span class="k-not"></span>Can be shot from here</li></ul>';
 
-  /* ----- The landing: the way in, under Stage math's ----- */
-  function linkHtml(){
-    return '<p class="hero-test"><a class="calc-open" href="?plan=1" data-plan-open>Plan a stage</a>' +
-      '<span class="hero-test-hint">Where to shoot from, where to reload, and how to remember it.</span></p>';
-  }
-
   /* ----- The scenes ----- */
   function where(){
     return h("One target, two places") +
@@ -205,7 +199,7 @@
   document.addEventListener("click", onClick);
 
   T.plan = {
-    show: show, leave: leave, linkHtml: linkHtml,
+    show: show, leave: leave,
     isActive: function(){ return active; }
   };
 })();

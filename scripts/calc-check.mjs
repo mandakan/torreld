@@ -54,9 +54,9 @@ for (const name of engines) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(URL_);
+  await page.goto(URL_ + '?tab=match');
 
-  // In from the landing.
+  // In from Match.
   await look(page, `${name} landing`);
   await tap(page, '[data-calc-open]');
   await page.waitForSelector('#st-short');
@@ -187,13 +187,15 @@ for (const name of engines) {
   await page.waitForSelector('#calcHf');
   await expect(name, 'the hit factor after Back and in again', await text(page, '#calcHf'), '8.00');
 
-  // The brand link goes up; the test still opens beside it.
+  // The brand link goes up to Train; the test opens from there.
   await tap(page, '.brand-home');
-  await page.waitForSelector('.pcard');
+  await page.waitForSelector('.landing');
+  if ((await page.evaluate(() => window.TORRELD.tab)) !== 'train') fail(name, 'the brand link did not show Train');
   await tap(page, '[data-test-open]');
   await page.waitForSelector('[data-act="begin"]');
   if (await page.$('#calcHf')) fail(name, 'stage math is on screen in the test');
   await page.goBack();
+  await tap(page, '#tabs a[data-tab="match"]');
   await page.waitForSelector('[data-calc-open]');
 
   // A reload keeps the view.

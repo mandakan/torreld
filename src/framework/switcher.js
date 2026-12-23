@@ -35,15 +35,14 @@
  *
  * Persistence with no server and no storage guarantee:
  *   - Active pack rides the URL via ?pack=<id>.
- *   - The last-entered pack is mirrored to feature-detected localStorage
- *     (torreld.lastPack.v1) through the shared T.storage() probe, so a bare
- *     cold visit can resume it. When storage is blocked (sandbox preview) the
- *     mirror is skipped and every bare visit shows the landing.
+ *   - With no pack active the top level shows one of three tabs: Train (the
+ *     bare address), Programs (?tab=programs) and Match (?tab=match). From
+ *     Train a tab is a new entry, so Back returns to Train; between the other
+ *     two the entry is replaced, so Back never walks through tabs.
  */
 (function(){
   var T = window.TORRELD;
 
-  var LAST_KEY = "torreld.lastPack.v1";
 
   function isPack(id){
     return !!id && T.packs.some(function(x){ return x.id === id; });
@@ -59,16 +58,12 @@
     } catch(e){ return null; }
   }
 
-  function readLast(){
-    var s = T.storage && T.storage();
-    if(!s) return null;
-    try { return s.getItem(LAST_KEY); } catch(e){ return null; }
-  }
-
-  function writeLast(id){
-    var s = T.storage && T.storage();
-    if(!s) return;
-    try { s.setItem(LAST_KEY, id); } catch(e){}
+  /* The top-level tab the address names: "train" unless ?tab= says otherwise. */
+  function urlTab(){
+    try {
+      var t = new URL(window.location.href).searchParams.get("tab");
+      return t === "programs" || t === "match" ? t : "train";
+    } catch(e){ return "train"; }
   }
 
   function urlTest(){
@@ -111,8 +106,9 @@
   function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlCalc() ? CALC : urlNumbers() ? NUMBERS : urlPlan() ? PLAN : urlPack(); }
 
   /* The URL for a view: /p/<id>/ on the site and ?pack=<id> elsewhere, ?test=1, ?guess=1, ?calc=1,
-     ?numbers=1, ?plan=1 or none, other params kept, no hash. */
-  function viewUrl(id){
+     ?numbers=1, ?plan=1 or none, other params kept, no hash. With no view,
+     `tab` names the top-level tab (?tab=programs, ?tab=match, none for Train). */
+  function viewUrl(id, tab){
     try {
       var u = new URL(window.location.href);
       u.searchParams.delete("test");
@@ -120,6 +116,8 @@
       u.searchParams.delete("calc");
       u.searchParams.delete("numbers");
       u.searchParams.delete("plan");
+      u.searchParams.delete("tab");
+      if(!id && (tab === "programs" || tab === "match")) u.searchParams.set("tab", tab);
       if(VIEWS[id]){ u.searchParams.delete("pack"); u.searchParams.set(VIEWS[id].param, "1"); }
       else if(id && !T.share.served) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
@@ -186,12 +184,11 @@
   }
   function showPack(id){
     leaveViews();
-    writeLast(id);
     T.render(id);
   }
   function showLanding(){
     leaveViews();
-    T.renderLanding();
+    T.renderLanding(urlTab());
   }
   function showView(key){
     leaveViews();
@@ -247,6 +244,33 @@
     enter("back");
   }
 
+  /* A top-level tab, from the bar or the top bar. From Train it is a new
+     entry; back to Train returns to that entry; between Programs and Match
+     the entry is replaced. The tab on screen scrolls to its top. */
+  function goTop(tab){
+    if(shown()) return;
+    if(tab !== "programs" && tab !== "match") tab = "train";
+    if(tab === T.tab){ jumpTo(0); return; }
+    var st = hState();
+    if(tab === "train" && st.fromTrain){
+      try { history.back(); return; } catch(e){}
+    }
+    var next = viewState(null);
+    next.tab = tab;
+    var url = viewUrl(null, tab);
+    if(T.tab === "train"){
+      saveY();
+      next.fromTrain = true;
+      if(!url || !hPush(next, url)){ next.fromTrain = false; hReplace(next, url); }
+    } else {
+      next.fromTrain = tab !== "train" && !!st.fromTrain;
+      hReplace(next, url);
+    }
+    T.renderLanding(tab);
+    jumpTo(0);
+    enter("tab");
+  }
+
   function onPop(e){
     var st = (e && e.state) || {};
     var key = named();
@@ -257,6 +281,12 @@
       enter(key ? "in" : "back");
       if(T.timer.onPop) T.timer.onPop(st);
       lastHash = window.location.hash || "";
+      return;
+    }
+    if(!key && urlTab() !== T.tab){
+      T.renderLanding(urlTab());
+      jumpTo(st.y || 0);
+      enter("tab");
       return;
     }
     /* The same view. A step that opens or closes the sheet keeps the address
@@ -311,7 +341,7 @@
       if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       var home = ev.target.closest && ev.target.closest(".brand-home");
       if(home){ ev.preventDefault(); goHome(); return; }
-      var tab = ev.target.closest && ev.target.closest("#topnav a");
+      var tab = ev.target.closest && ev.target.closest("#topnav a:not([data-tab])");
       if(tab) goTab(tab, ev);
     });
   }
@@ -331,6 +361,14 @@
       if(!isPack(id)) return;
       ev.preventDefault();
       openPack(id);
+      /* A link to one drill: on to its card, with the address naming it. */
+      var at = a.getAttribute("data-at");
+      if(at && document.getElementById(at)){
+        hReplace(hState(), (viewUrl(id) || "") + "#" + at);
+        lastHash = "#" + at;
+        toHash();
+        arrived();
+      }
     });
     /* A link to a place in the page ("Source:", a drill in a session): note
        where the reader is, so Back returns there. The browser follows it. */
@@ -348,6 +386,8 @@
     hero._navBound = true;
     document.addEventListener("click", function(ev){
       if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var top = ev.target.closest && ev.target.closest("a[data-tab]");
+      if(top){ ev.preventDefault(); goTop(top.getAttribute("data-tab")); return; }
       var t = ev.target.closest && ev.target.closest("[data-test-open]");
       if(t && T.assess){ ev.preventDefault(); openTest(); return; }
       var g = ev.target.closest && ev.target.closest("[data-guess-open]");
@@ -424,16 +464,13 @@
       showPack(id);
       arrived();
     } else {
-      var last = readLast();
-      hReplace(viewState(null), viewUrl(null) || undefined);
-      if(isPack(last) && !(st.v === "landing")){
-        T.renderLanding();
-        var url = viewUrl(last);
-        if(url && hPush(viewState(last, true), url)) showPack(last);
-        else { hReplace(viewState(last, false), url); showPack(last); }
-      } else {
-        T.renderLanding();
-      }
+      /* The top level: the tab the address names. A reload keeps its entry. */
+      var top = st.v === "landing" ? copy(st) : viewState(null);
+      top.tab = urlTab();
+      top.sheet = false;
+      if(top.tab === "train") top.fromTrain = false;
+      hReplace(top, viewUrl(null, top.tab) || undefined);
+      T.renderLanding(top.tab);
     }
 
     T.timer.init();

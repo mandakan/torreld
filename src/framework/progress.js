@@ -125,8 +125,8 @@
 
   load();
 
-  /* Shared with switcher.js (lastPack) so storage is feature-detected once,
-     from one place, and both callers degrade identically when it is blocked. */
+  /* Shared with the other modules that store, so storage is feature-detected once,
+     from one place, and every caller degrades identically when it is blocked. */
   T.storage = storage;
 
   T.progress = {
