@@ -92,6 +92,14 @@ notes and links. This file is the consolidated list.
 - **Ken Verderame** - "Steel Challenge Shooting Strategies: Outer Limits (Part 2)"
   (Shooting Sports USA, 2025): the gun never lowered while moving, a stamped lead
   foot bounces the sights. https://www.ssusa.org/content/steel-challenge-shooting-strategies-outer-limits-part-2/
+- **Corey Howard** - "Why Is Strength And Fitness Necessary For Competitive
+  Shooters?" (Shooting Sports USA, 2025): leg strength, footwork and slowing
+  down with short steps before a position. Used by Start and stop.
+  https://www.ssusa.org/content/why-is-strength-and-fitness-necessary-for-competitive-shooters/
+- **Damien Orsinger** - "Precision Conditioning For Improved Agility In Action
+  Shooting" (Shooting Sports USA, 2023): exercises for action shooters. Used by
+  Start and stop.
+  https://www.ssusa.org/content/precision-conditioning-for-improved-agility-in-action-shooting
 - **Griffith Shooting Solutions** - red-dot presentation diagnostics: reading
   where the dot sits to separate a trajectory error from a support-side error.
   https://www.griffithshootingsolutions.com
@@ -119,6 +127,17 @@ notes and links. This file is the consolidated list.
   reliable at higher force). https://pubmed.ncbi.nlm.nih.gov/38170961/
 - Police grip strength vs shooting qualification (correlational).
   https://www.forcescience.com/2021/09/new-study-grip-strength-and-shooting-performance/
+- Horizontal deceleration review (braking forces against those of a sprint
+  start). https://doi.org/10.1007/s40279-022-01693-0
+- Braking drills in youth handball (2024) and youth tennis (2026).
+  https://doi.org/10.1080/02640414.2024.2356440 ,
+  https://doi.org/10.5114/biolsport.2026.159558
+- Jump training and short sprints: adult women athletes (2025) and teenage team
+  players (2026). https://doi.org/10.3389/fphys.2025.1633089 ,
+  https://doi.org/10.3389/fphys.2026.1760239
+- One-leg against two-leg strength training (2021).
+  https://doi.org/10.1007/s40279-020-01367-9
+- Sprinting against resistance (2026). https://doi.org/10.1111/sms.70375
 
 ## Safety routine
 
