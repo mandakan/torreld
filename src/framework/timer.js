@@ -571,7 +571,25 @@
     if(tRest){ clearTimeout(tRest); tRest = null; }
     if(raf){ cancelAnimationFrame(raf); raf = null; }
   }
-  function stopAll(){ clearTimers(); state = "idle"; showReady(); }
+  function stopAll(){ clearTimers(); state = "idle"; keepAwake(false); showReady(); }
+
+  /* A phone that locks its screen stops the timer, and a set runs for minutes
+     with no touch. The browser drops the lock when the page is hidden, so it is
+     asked for again on return. Without support the timer runs as before. */
+  var wantAwake = false, wake = null;
+  function keepAwake(on){
+    wantAwake = on;
+    if(!on){ if(wake){ wake.release().catch(function(){}); wake = null; } return; }
+    if(wake || !navigator.wakeLock) return;
+    navigator.wakeLock.request("screen").then(function(w){
+      if(!wantAwake || wake){ w.release().catch(function(){}); return; }
+      wake = w;
+      w.addEventListener("release", function(){ if(wake === w) wake = null; });
+    }).catch(function(){});
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "visible" && wantAwake) keepAwake(true);
+  });
 
   function loop(){
     var now = performance.now();
@@ -613,6 +631,7 @@
       tRest = setTimeout(function(){ currentRep++; beginRep(); }, restMs);
     } else {
       state = "done";
+      keepAwake(false);
       setStatus("Done", false);
       setGo("Start", false);
       if(raf){ cancelAnimationFrame(raf); raf = null; }
@@ -626,6 +645,7 @@
     totalReps = (mode === "circuit") ? Math.max(1, Math.round(num(fReps, 1))) : 1;
     currentRep = 1;
     setGo("Stop", true);
+    keepAwake(true);
     raf = requestAnimationFrame(loop);
     beginRep();
   }

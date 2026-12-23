@@ -63,7 +63,7 @@ registerPack({
         { n: "Session 02", primary: true,  focus: "Plan + memory", items: ["Chunk-and-anchor", "Position-snapshot recall"] },
         { n: "Session 03", primary: true,  focus: "Plan + rehearsal",    items: ["Chunk-and-anchor", "PETTLEP rehearsal"] },
         { n: "Session 04", primary: false, focus: "Planning only",    items: ["Eye walk-through", "PETTLEP rehearsal"] },
-        { n: "Session 05", primary: false, focus: "A change of plan",              items: ["Chunk-and-anchor", "Re-plan under change"] }
+        { n: "Session 05", primary: false, focus: "As at a match",                 items: ["Chunk-and-anchor", "Re-plan under change", "The minute before"] }
       ],
       note: "10-15 min/session. A part you can't say out loud cleanly doesn't count; run it again. <b>Spend ~70% of the time on Chunk-and-anchor</b>. Keep printed briefings from past matches and <em>change stage each rep</em>: on a stage you know, you remember it instead of planning it."
     },
@@ -260,6 +260,47 @@ registerPack({
           },
           timer: { mode: "circuit", par: "10", dmin: "2", dmax: "4", reps: "8", rest: "5" },
           label: "Re-plan under change"
+        },
+        {
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Before the start" }],
+          title: "The minute before",
+          why: "While you wait to start, it is easy to think about the last stage. Four things in the same order keep your mind on this one.",
+          steps: [
+            "Put a mark, your first target, at eye height in your safe direction. Stand ready to start, gun holstered, with a plan you can say. The beep comes after about 45&nbsp;seconds.",
+            "Press Start. Close your eyes and go through the plan <em>once</em>, at match speed, from the first target to the last.",
+            "Take two breaths. Let each one out slowly, longer than you breathed in.",
+            "Say one word to yourself for the first thing you will see: 'dot', 'port edge'. Then rest your eyes on the first target and wait.",
+            "On the beep, draw and put the dot on that target. You were waiting when it came and knew what to do: the rep counts. You were still planning: it doesn't.",
+            "Keep your finger straight along the frame. Before the next rep, holster slowly with your eyes on the holster."
+          ],
+          read: {
+            gate: {
+              sign: "The beep comes while you are still going through the plan.",
+              cause: "You stop to work out parts of it, so the plan is not ready yet.",
+              fix: "Go back to <strong>PETTLEP rehearsal</strong> until you get through the whole plan without stopping. Then try again here.",
+              regressTo: "PETTLEP rehearsal"
+            },
+            biases: [
+              {
+                sign: "The order changes from rep to rep, or you leave something out.",
+                cause: "You decide what to do as you go, and that takes attention from the stage.",
+                fix: "Write the four things on a note and follow it for a week. Then change what doesn't suit you, and keep the new order."
+              },
+              {
+                sign: "When the beep comes you are thinking about your grip or your trigger finger.",
+                cause: "Your word was about how you move. Under pressure, that often makes a skill you already know worse.",
+                fix: "Choose a word for something you will see: the dot, a port edge, the first target.",
+                ref: "Masters (1992) - Knowledge, knerves and know-how"
+              },
+              {
+                sign: "At a match, 'Are you ready?' comes before you are done. At home it works.",
+                cause: "At home the whole minute is yours. At a match the range officer sets the pace.",
+                fix: "Go through the plan while you wait for your turn. When the gun is loaded and holstered, only the breaths, the word and the first target are left."
+              }
+            ]
+          },
+          timer: { mode: "circuit", par: "3", dmin: "40", dmax: "50", reps: "4", rest: "10" },
+          label: "The minute before"
         }
       ]
     },
@@ -272,9 +313,11 @@ registerPack({
         { map: "Eye walk-through",   h: "Look first, then act",     body: "The best aimers look longer at the target before they act (the 'quiet eye'). It seems to help them plan the movement." },
         { map: "PETTLEP rehearsal",       h: "Practice in your head counts",     body: "Many studies together show a small to medium gain. PETTLEP says to make it like the real thing: place, position, speed and feeling." },
         { map: "Chunk-and-anchor &middot; a new stage each rep", h: "Change makes it stick",  body: "Ten reps of one stage teach you that stage. With a new stage each time you do worse today, but learn how to plan." },
-        { map: "On match day", h: "Plan before, trust it after the beep", body: "People who start to think about how they move, in a skill they already know, often get worse under pressure." }
+        { map: "On match day", h: "Plan before, trust it after the beep", body: "People who start to think about how they move, in a skill they already know, often get worse under pressure." },
+        { map: "The minute before", h: "The same steps every time", body: "A fixed routine before the start helps under pressure, short or long. Most studies are on things like golf shots and serves." },
+        { map: "The minute before", h: "Say what to do", body: "People do better when they talk to themselves, and a word about what to do helps more than a cheer." }
       ],
-      caveat: "<b>Honest limit.</b> The research comes from chess, other aiming sports, golf and the lab. Hardly anyone has studied how shooters plan a stage. Your match results decide."
+      caveat: "<b>Honest limit.</b> The research comes from chess, other aiming sports, golf and the lab. Hardly anyone has studied how shooters plan a stage, and we found no test of this minute. Your match results decide."
     },
     references: {
       lane: "SOURCES",
@@ -303,6 +346,10 @@ registerPack({
             { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason for the Eye walk-through.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
             { src: "Mental practice - meta-analysis",                              grade: "Meta-analysis",      body: "Practising in your head gives a small to medium gain (0.4 standard deviations). PETTLEP (Holmes &amp; Collins 2001) adds that it should be like the real thing in position, speed and feeling.", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
             { src: "Masters (1992) - Knowledge, knerves and know-how",             grade: "Foundational paper", body: "People who start to think about how they move, in a skill they already know, get worse under pressure. The reason to plan before the beep and trust the plan after it.", links: [{ label: "doi.org", url: "https://doi.org/10.1111/j.2044-8295.1992.tb02446.x" }] },
+            { src: "ESSA (2026) - Performance under pressure in sport",            grade: "Review",             body: "Australian advice to sports scientists. A routine before the start helped under pressure, with one part or several. Mostly tested where the athlete chooses when to begin; on a stage, the beep does.", links: [{ label: "doi.org", url: "https://doi.org/10.1007/s40279-026-02472-x" }] },
+            { src: "Self-talk in sport - meta-analysis (2026)",                    grade: "Meta-analysis",      body: "33 studies: talking to yourself helps by about half a standard deviation, and words about what to do help more than a cheer. The authors warn that small studies may make it look better.", links: [{ label: "doi.org", url: "https://doi.org/10.1186/s40359-026-05674-0" }] },
+            { src: "Ibrahim et al. (2024) - Tactical breathing and marksmanship",  grade: "Experiment",         body: "German student officers in a shooting simulator hit better with the first shot after slow breathing. They breathed for 160 seconds and held each breath. Two breaths, as here, were not tested.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/08995605.2023.2258737" }] },
+            { src: "R&ouml;ttger et al. (2021) - Tactical breathing or a long breath out", grade: "Experiment", body: "30 people did an attention test with noise and little time. They did better with long breaths out than with held breaths. Not a shooting test. The reason for the slow breath out.", links: [{ label: "doi.org", url: "https://doi.org/10.1007/s10484-020-09485-w" }] },
             { src: "Contextual interference - meta-analysis",                      grade: "Meta-analysis",      body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. Clearer in the lab than in real sport. The reason to change stage every rep.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
             { src: "Schmidt &amp; Lee - Motor Learning and Performance",            grade: "Textbook",           body: "The standard textbook on how practice should be planned, what carries over, how you learn from results, and practice in your head. A book, no link.", links: [] }
           ]

@@ -113,6 +113,14 @@ notes and links. This file is the consolidated list.
 - Ericsson, Krampe & Tesch-Romer (1993), the role of deliberate practice.
 - Masters (1992), *Knowledge, knerves and know-how* (re-investment).
 - Holmes & Collins (2001), the PETTLEP model of motor imagery.
+- ESSA position statement on performance under pressure in sport (2026):
+  pre-performance routines. https://doi.org/10.1007/s40279-026-02472-x
+- Self-talk and sports performance, meta-analysis (2026).
+  https://doi.org/10.1186/s40359-026-05674-0
+- Ibrahim et al. (2024), tactical breathing and the first shot in a shooting
+  simulator. https://doi.org/10.1080/08995605.2023.2258737
+- Rottger et al. (2021), tactical breathing against prolonged exhalation in an
+  attention test (abstract read). https://doi.org/10.1007/s10484-020-09485-w
 - Wulf (2013), attentional focus and motor learning (15-year review).
 - Schmidt & Lee, *Motor Learning and Performance* (textbook).
 - Meta-analyses and reviews on contextual interference, mental practice, and
