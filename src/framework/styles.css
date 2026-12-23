@@ -830,7 +830,7 @@ html.tv .share,html.tv .hero-share{display:none}   /* a TV has nowhere to send i
 @keyframes target-flash{
   from{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber-glow)}
 }
-.card:target,.ref:target{animation:target-flash calc(var(--dur-notice)*2) var(--ease-enter) 1}
+.card:target,.card.landed,.ref:target{animation:target-flash calc(var(--dur-notice)*2) var(--ease-enter) 1}
 
 /* ===== Evidence ===== */
 .evidence-grid{
@@ -998,6 +998,8 @@ html.tv .share,html.tv .hero-share{display:none}   /* a TV has nowhere to send i
 }
 .console.dragging,.console.snapping{will-change:transform}
 .console.snapping{transition:transform var(--dur-surface) var(--ease-enter)}
+/* Edit timer: the open sheet grows or shrinks, its action row standing still. */
+.console.sizing{transition:height var(--dur-surface) var(--ease-enter)}
 .console.settle,.console.settle *{transition:none !important}
 
 /* --- Grip: a 24px strip over the bar; the open sheet's header --- */
@@ -1547,7 +1549,7 @@ dialog.sync{
   border:1px solid var(--line2);
   border-radius:var(--radius);
 }
-dialog.sync[open]{animation:view-in var(--dur-surface) var(--ease-enter)}
+dialog.sync[open]{animation:sheet-in var(--dur-surface) var(--ease-enter)}
 dialog.sync::backdrop{background:rgba(0,0,0,.6)}
 .sync-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .sync-head h2{font:600 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
@@ -1592,14 +1594,17 @@ dialog.sync::backdrop{background:rgba(0,0,0,.6)}
 .prog-confirm:not([hidden]){animation:reveal var(--dur-reveal) var(--ease-enter)}
 
 /* A change of view. Into a program the page rises into place; back out it
-   comes down from above, the way the brand link points. */
-@keyframes view-in{from{opacity:0;transform:translateY(12px)}}
-@keyframes view-back{from{opacity:0;transform:translateY(-12px)}}
+   comes down from above, the way the brand link points. It is there from the
+   first frame: a fade from this dark a page is a blink. A tab beside a tab
+   is neither deeper nor up, and does not move. */
+@keyframes view-in{from{transform:translateY(12px)}}
+@keyframes view-back{from{transform:translateY(-12px)}}
+/* While it moves, the browser must not scroll to make up for it. */
+[data-enter]{overflow-anchor:none}
 [data-enter="in"]{animation:view-in var(--dur-surface) var(--ease-enter)}
 [data-enter="back"]{animation:view-back var(--dur-surface) var(--ease-enter)}
-/* A tab beside a tab: neither deeper nor up, so it only fades in. */
-@keyframes view-tab{from{opacity:0}}
-[data-enter="tab"]{animation:view-tab var(--dur-quick) var(--ease-enter)}
+/* The Sync sheet lies over the page, so it can fade. */
+@keyframes sheet-in{from{opacity:0;transform:translateY(12px)}}
 
 /* A pressed control gives 3%. The readout and the status change colour with
    no transition: they are the signal, and a signal is on time. */
