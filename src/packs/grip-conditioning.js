@@ -84,20 +84,20 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "You can't hold to par even on rep 1, fresh.",
-              cause: "The starting hold is longer than your current endurance.",
-              fix: "Cut the hold until rep 1 lasts to the beep, then add seconds back as sessions pass. Still failing at any length? Do the strength step first."
+              sign: "You can't hold until the second beep, even on a fresh first rep.",
+              cause: "The hold is longer than your hand can manage yet.",
+              fix: "Shorten the hold until the first rep lasts to the beep, then add seconds over the coming sessions. Still too long? Do the last step first."
             },
             biases: [
               {
-                sign: "Partway through the set the crush fades: the hand is closed with almost no force in it.",
-                cause: "The forearm is spent; the hold is holding a shape, not a crush.",
-                fix: "End the set here. More reps only train the limp squeeze you want to avoid late in a stage."
+                sign: "Partway through the set the hand is still closed but hardly squeezes.",
+                cause: "The forearm is used up, so only the shape of the grip is left.",
+                fix: "End the set here. More reps only practise the weak squeeze you want to avoid late in a stage."
               },
               {
-                sign: "The firing hand or the arm starts bracing to help the hold.",
-                cause: "The support hand alone can't carry the hold, so the body recruits help.",
-                fix: "End the set when the support hand alone can't hold. Help from the other hand hides the capacity you're training."
+                sign: "The other hand or the arm starts helping.",
+                cause: "The support hand can't manage the hold alone, so the rest of the body joins in.",
+                fix: "End the set when the support hand can't hold on its own. With help, you can't tell how strong it is."
               }
             ]
           },
@@ -117,21 +117,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Only the hand tightens; the forearm never engages and the wrist isn't locking.",
-              cause: "The lock is being driven from the hand instead of the forearm, so there's nothing setting the joint.",
-              fix: "Regress to isolating the wrist lock with no load until you can feel the forearm set, then add load back.",
+              sign: "Only the hand gets tight. You feel nothing in the forearm, and the wrist gives.",
+              cause: "The hand squeezes, but nothing holds the wrist still.",
+              fix: "Take the load away and hold the wrist straight until you feel the forearm working. Then add the load again.",
               ref: "Hwansik Kim"
             },
             biases: [
               {
-                sign: "The wrist breaks or flexes under the hold instead of staying neutral.",
-                cause: "The load is past what the forearm can lock against right now.",
-                fix: "Reduce the load and hold the neutral lock: a clean set at the joint, not a heavy hold."
+                sign: "The wrist bends during the hold.",
+                cause: "The load is heavier than the forearm can hold right now.",
+                fix: "Use a lighter load, one that lets the wrist stay straight until the second beep. Add more when three holds in a row are straight."
               },
               {
-                sign: "The shoulder or elbow starts taking over the hold.",
-                cause: "The set has drifted up the arm off the wrist and forearm.",
-                fix: "Keep the set at the wrist and forearm; back off the load until that's where the work stays."
+                sign: "You feel the hold in the shoulder or the elbow.",
+                cause: "The load is too heavy for the forearm, so the rest of the arm takes over.",
+                fix: "Use a lighter load until you feel the work in the wrist and forearm only, all the way to the second beep."
               }
             ]
           },

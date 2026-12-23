@@ -84,21 +84,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The dot lands somewhere different on every arrival.",
-              cause: "The support hand finds the gun by the feel of the moment, with no fixed reference to return to.",
-              fix: "Regress to <strong>Grip reference</strong> until the support hand hits the same tactile point 9 reps out of 10, then add the movement back.",
+              sign: "The dot lands somewhere different every time you arrive.",
+              cause: "The support hand has no fixed place to go back to, so it lands somewhere new each time.",
+              fix: "Go back to <strong>Grip reference</strong> until the support hand finds the same place nine times out of ten. Then add the steps again.",
               regressTo: "Grip reference"
             },
             biases: [
               {
-                sign: "Support hand keeps landing low: index finger off the trigger-guard underside, a gap under the palm.",
-                cause: "Movement interrupts the approach; the hand contacts low and settles instead of driving up to the reference.",
-                fix: "Drive the support hand to the trigger-guard underside first: feel the index finger reach it before the fingers wrap."
+                sign: "The support hand lands low: index finger not touching the trigger guard, a gap under the palm.",
+                cause: "The hand meets the gun low while you move, and stays there.",
+                fix: "Bring the support hand to the underside of the trigger guard first. Feel the index finger touch it before the other fingers close."
               },
               {
-                sign: "Thumb on its mark early in the circuit, drifted forward or down by rep four or five.",
-                cause: "Once the reference is found, the hand re-uses the last landing instead of rebuilding the grip from scratch.",
-                fix: "Full reset between reps: release the grip and re-find the reference from zero. Count the rep only once the thumb lands on its exact mark."
+                sign: "The thumb starts in its place, but has slid forward or down by rep four or five.",
+                cause: "The hand stays where it landed last time, so each rep starts from a slightly worse grip.",
+                fix: "Let go of the gun with the support hand between reps and build the grip anew. The rep counts only when the thumb is in its exact place."
               }
             ]
           },
@@ -116,28 +116,28 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The dot lands in a different spot every rep, with no cluster.",
-              cause: "The grip is seating differently each rep, so the gun goes wherever the hand lands.",
-              fix: "Regress to <strong>Grip reference</strong> until the grip sets the same blind 9 reps out of 10, then return to this drill.",
+              sign: "The dot is in a different spot every time you open your eyes.",
+              cause: "The grip is a little different each rep, and the gun points where the grip sends it.",
+              fix: "Go back to <strong>Grip reference</strong> until your hands find the same grip nine times out of ten without looking. Then return here.",
               regressTo: "Grip reference"
             },
             biases: [
               {
-                sign: "Dot consistently low, below the point you fixed on.",
-                cause: "The gun stops short of the eye-target line; the muzzle never rises to where you were looking.",
-                fix: "Send the gun to the point you fixed your eyes on, and don't stop until the dot arrives there.",
+                sign: "The dot is below the point every time.",
+                cause: "The gun stops before it has come all the way up to where you were looking.",
+                fix: "Bring the gun all the way up to the point you looked at. Check: the dot on it when you open your eyes, five reps running.",
                 ref: "Griffith Shooting Solutions"
               },
               {
-                sign: "Dot consistently off to the support side (left for a right-handed shooter).",
-                cause: "Uneven drive, often the support hand pressing in from the side instead of wrapping from the front.",
-                fix: "Send the gun straight to the point you fixed on; the dot belongs on that spot.",
+                sign: "The dot is off toward the support hand every time (left for a right-handed shooter).",
+                cause: "The gun is pushed out unevenly. Often the support hand presses from the side and not around the front.",
+                fix: "Send the gun straight at the point you looked at. Check: the dot on it when you open your eyes, five reps running.",
                 ref: "Griffith Shooting Solutions"
               },
               {
-                sign: "Dot consistently high, above the point.",
-                cause: "The gun overshoots the line, or the head drops to the gun instead of the gun rising to the eye.",
-                fix: "Keep the head still and let the dot rise into your gaze and stop there: the gun comes to the eye."
+                sign: "The dot is above the point every time.",
+                cause: "The gun goes up too far, or the head drops down to meet it.",
+                fix: "Keep your head still and let the gun come up to your eye. Check: the dot on the point when you open your eyes, five reps running."
               }
             ]
           },
@@ -156,27 +156,27 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The dot appears somewhere different in the glass every rep.",
-              cause: "The eye anchor or the grip varies rep to rep, so the dot has no fixed spot to arrive at.",
-              fix: "Slow down and isolate the index with <strong>Eyes-closed index</strong> until it repeats 9 reps out of 10, then rebuild the speed.",
+              sign: "The dot shows up in a different part of the window every rep.",
+              cause: "Your eyes or your grip change from rep to rep, so the dot has no fixed place to arrive.",
+              fix: "Slow down and run <strong>Eyes-closed index</strong> until the dot is on the point nine times out of ten. Then build the speed up again.",
               regressTo: "Eyes-closed index"
             },
             biases: [
               {
-                sign: "You scan the glass for the dot after the gun arrives; the shot is late or not taken.",
-                cause: "The eyes followed the gun up instead of staying on the aim point, so they hunt for the dot.",
-                fix: "Lock the eye on one exact spot before the gun moves and hold it there. The dot comes into your gaze; you don't go looking for it."
+                sign: "The gun has stopped and you search the window for the dot. The press is late or missing.",
+                cause: "Your eyes followed the gun up and left the aim point.",
+                fix: "Look at one exact spot before the gun moves, and keep looking at it. The dot should come into view there, without you searching for it."
               },
               {
-                sign: "Dot arrives low, below the locked aim point at full extension.",
-                cause: "The drive stops short of the eye-target line.",
-                fix: "Don't stop the drive until the dot is on the point the eye is holding.",
+                sign: "The dot stops below the aim point when your arms are out.",
+                cause: "The gun stops before it is all the way up in line with your eye.",
+                fix: "Continue to bring the gun up until the dot is on the spot you are looking at. Five reps running, then back to speed.",
                 ref: "Griffith Shooting Solutions"
               },
               {
-                sign: "Dot arrives off to the support side.",
-                cause: "The gun isn't tracking straight to the line.",
-                fix: "Drive straight at the point your eye is holding until the dot sits on it.",
+                sign: "The dot stops to the side, toward the support hand.",
+                cause: "The gun does not travel straight to the aim point.",
+                fix: "Send the gun straight at the spot you are looking at, until the dot sits on it. Five reps running, then back to speed.",
                 ref: "Griffith Shooting Solutions"
               }
             ]
@@ -197,21 +197,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Thumb or palm lands differently each rep; felt-tip marks on grip and hand don't line up.",
-              cause: "The grip is built on 'feels right', with no fixed anchor, so the hand settles wherever it touches first.",
-              fix: "No drill below this one. Halve the speed. Seat the palm heel to the panel, then fingers, then thumb on its mark. Count the rep only with all three touching."
+              sign: "Thumb or palm lands differently each rep. Pen marks on grip and hand don't line up.",
+              cause: "You stop when the grip feels right, with nothing fixed to check it against.",
+              fix: "Halve the speed. Heel of the palm against the grip first, then the fingers, then the thumb on its mark. The rep counts only when all three touch."
             },
             biases: [
               {
-                sign: "A gap between palm heel and grip panel every rep: fingers on, heel riding high and forward.",
-                cause: "The build starts from the fingers before the palm commits, so the heel never seats.",
-                fix: "Reverse the order: palm heel flush to the panel first, then the fingers, then the thumb. Driving the support pinky down and in pulls the heel into full contact.",
+                sign: "There is a gap between the heel of the support palm and the grip every rep.",
+                cause: "The fingers close first, so the palm never gets all the way in.",
+                fix: "Turn the order around: heel of the palm flat against the grip, then fingers, then thumb. Pulling the little finger down and in brings the heel into contact.",
                 ref: "Charlie Delta Academy"
               },
               {
-                sign: "The thumb lands the same place every time, but on flat, featureless panel with nothing to find.",
-                cause: "The reference has no tactile edge, so you're matching a position instead of confirming an anchor.",
-                fix: "Pick a reference you can feel blind (a texture edge, the slide-stop base, a thumb-rest shelf) and cue 'find the edge' every time you build the grip.",
+                sign: "The thumb lands in the same place each time, but on a smooth surface with nothing to feel.",
+                cause: "Without an edge to feel, you can only guess that the thumb is right.",
+                fix: "Choose a place you can feel without looking: an edge in the texture, the slide stop, a thumb rest. Find that edge every time you build the grip.",
                 ref: "Charlie Delta Academy"
               }
             ]
@@ -231,21 +231,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The dot scatters on the first or second fatigued rep, from the start of the set.",
-              cause: "The fresh grip isn't reliable enough to survive any fatigue yet; it falls apart the moment the forearm loads.",
-              fix: "Stop the circuit and regress to <strong>Grip reference</strong> fresh. This drill tests a reliable grip; it can't build one under fatigue. Come back when Move-and-regrip passes 9 of 10 fresh.",
+              sign: "The dot lands all over the place from the first or second tired rep.",
+              cause: "The grip is not steady even when you are fresh, so it fails as soon as the forearm tires.",
+              fix: "Stop the circuit. Practise <strong>Grip reference</strong> when you are rested, and come back when nine of ten reps count in <strong>Move-and-regrip</strong>.",
               regressTo: "Grip reference"
             },
             biases: [
               {
-                sign: "Index finger off the trigger-guard underside, or thumb below its mark, by rep three or four.",
-                cause: "Forearm burn pushes the support hand toward a lower, lower-effort hold: the pre-drill default.",
-                fix: "On every fatigued rep, find the trigger-guard underside before you grip. A burning forearm is fine while you still reach it; stop the moment you can't."
+                sign: "By rep three or four the index finger has left the trigger guard, or the thumb sits low.",
+                cause: "The forearm burns, and the hand slips down to a hold that takes less strength.",
+                fix: "Find the underside of the trigger guard before you squeeze, every rep. A burning forearm is fine while you still reach it. Stop when you can't."
               },
               {
-                sign: "Thumb on its mark, finger on the guard, but the grip feels springy: almost no support-hand force.",
-                cause: "The forearm is spent: the motor program (which reference to find) survives but the force is gone.",
-                fix: "End the circuit here. Build the force with <a href=\"?pack=grip-conditioning\">off-range grip conditioning</a>; more reps now only train 'right place, no force', the failure to avoid late in a stage."
+                sign: "Thumb and finger are in the right place, but the support hand hardly squeezes.",
+                cause: "The forearm is used up. The hand still knows where to go, but has no strength left.",
+                fix: "End the circuit here: more reps only practise a weak grip. Build the strength with <a href=\"?pack=grip-conditioning\">Grip conditioning</a>."
               }
             ]
           },

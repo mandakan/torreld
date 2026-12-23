@@ -86,25 +86,25 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Same position, different each rep: anchors shift, a slot (usually RELOAD) drops, or you rebuild it.",
-              cause: "The position went in as one impression, not four indexed slots, so each rep re-derives it instead of retrieving it.",
-              fix: "No drill sits below this one. Slow down and rehearse in smaller chunks until one position comes out clean without a rebuild."
+              sign: "The same position comes out differently each rep: other anchors, or a part left out, often RELOAD.",
+              cause: "You remember the position as one picture, so you have to work out the parts again every time.",
+              fix: "Slow down and take one part at a time: ENTRY, then ENGAGEMENT, RELOAD and EXIT. Put them together when each comes out the same twice."
             },
             biases: [
               {
-                sign: "Anchor names are generic or change between reps: 'that partial,' 'the one on the right.'",
-                cause: "The anchor was never committed, so the eye re-finds the target each rep instead of retrieving a label.",
-                fix: "Before the beep, pick one visible feature per target (head-box edge, A-zone past the no-shoot) and commit that name. A label that changes between reps isn't set yet."
+                sign: "The anchors are vague or change between reps: 'that partial', 'the one on the right'.",
+                cause: "You never decided on a name, so your eyes have to find the target again each time.",
+                fix: "Before the beep, choose one thing you can see at each target, such as the edge of the head box. Use the same name every rep."
               },
               {
-                sign: "Spoken clean, the plan still dissolves at the first shot: order shifts, reload missed, exit cue gone.",
-                cause: "You still derive the plan each rep; deriving it on the start signal breaks an autonomous skill (re-investment).",
-                fix: "Rehearse the same position 5x without the beep first. Bring the beep back only once the plan comes out identical on all 5 reps."
+                sign: "You can say the plan, but it falls apart at the first shot: order, reload or exit goes.",
+                cause: "You are still working the plan out as you go. The start signal leaves no time for that.",
+                fix: "Say the same position five times without the beep. Bring the beep back when all five came out the same."
               },
               {
-                sign: "RELOAD slot stays vague ('...somewhere after T2...') or undecided.",
-                cause: "Reload placement is a live round-count calculation instead of a named part of the position plan.",
-                fix: "Decide and name the reload before the beep: 'reload after T2 on the transition' or 'no reload here.' If you can't name it, the position isn't planned yet."
+                sign: "RELOAD is vague ('somewhere after T2') or missing.",
+                cause: "You count rounds as you go, so the reload has no fixed place in the plan.",
+                fix: "Decide before the beep and say it: 'reload after T2 on the way out', or 'no reload here'. Until you can say it, the position is not planned."
               }
             ]
           },
@@ -123,21 +123,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Gaze scans or slides past cues instead of landing on each aim point and cue in order.",
-              cause: "The chunk isn't built, so the eye goes to whatever stands out (biggest target, brightest partial), with no index.",
-              fix: "Regress to <strong>Chunk-and-anchor</strong>. Build and say the position chunk in full first: the walk-through tests an encoded plan and can't build one.",
+              sign: "Your eyes slide over the stage and don't stop on each point in order.",
+              cause: "The plan is not ready, so your eyes go to whatever stands out most.",
+              fix: "Go back to <strong>Chunk-and-anchor</strong> and say the position in full first. The eyes can only follow a plan that is already there.",
               regressTo: "Chunk-and-anchor"
             },
             biases: [
               {
-                sign: "The eye lands on each target but skips entry and exit cues, ending on the last target.",
-                cause: "Entry and exit cues were never named as chunk elements, so they read as timing, not fixed destinations.",
-                fix: "Say the entry and exit cue aloud before the rep ('port edge,' 'wall corner left'). The rep counts only if the eye lands on the exit cue last."
+                sign: "Your eyes stop on every target but skip the entry and the exit.",
+                cause: "You never gave the entry and exit a mark to look at.",
+                fix: "Say both aloud before the rep: 'port edge', 'wall corner left'. The rep counts only when your eyes finish on the exit mark."
               },
               {
-                sign: "Each aim point gets a glance instead of a deliberate one-second land.",
-                cause: "Speed is overriding fixation. Pre-action fixation shortens under time pressure and tracks worse outcomes.",
-                fix: "Count 'one' at each aim point; if the eye moves before the count ends, the rep doesn't count. If one second per target won't fit the par, split the position.",
+                sign: "You glance at each aim point without staying a full second.",
+                cause: "You are in a hurry. Under time pressure the look before a shot gets shorter, and results tend to suffer.",
+                fix: "Count 'one' at each aim point, and move on when you have said it. If the par is too short for that, divide the position in two.",
                 ref: "Vickers (1996) - Visual control when aiming at a far target"
               }
             ]
@@ -157,27 +157,27 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Imagery is vague, runs faster or slower than real time, or loses the order mid-sequence.",
-              cause: "The chunk isn't encoded cleanly, so working memory still navigates the plan and there's no script to run.",
-              fix: "Regress to <strong>Chunk-and-anchor</strong>. Say the position in full before imaging it: imagery tests the encoding and can't create it.",
+              sign: "The pictures are unclear, run too fast or too slow, or lose the order.",
+              cause: "You don't know the position well enough yet, so you are still working it out.",
+              fix: "Go back to <strong>Chunk-and-anchor</strong> and say the position in full. Rehearse it in your head when it comes out the same every time.",
               regressTo: "Chunk-and-anchor"
             },
             biases: [
               {
-                sign: "Imagery stalls at one target or transition while the rest runs.",
-                cause: "That element was encoded vaguely or skipped; real-time imagery exposes it.",
-                fix: "Back out to <strong>Chunk-and-anchor</strong> and say the stalling element slowly 3x ('reload after T2, transition left, mag change on the move') before the next full imagery rep."
+                sign: "The rehearsal stops at one target or one move, and the rest runs well.",
+                cause: "That part of the plan was vague or missing.",
+                fix: "In <strong>Chunk-and-anchor</strong>, say that part slowly three times ('reload after T2, then left'). Then rehearse the whole position again."
               },
               {
-                sign: "The imagery is a silent movie: no felt footwork, no heard shots.",
-                cause: "Visual-only imagery breaks the physical and timing match to real execution and transfers weaker than full-sensory, real-time rehearsal.",
-                fix: "Start gun in hand, in the start stance, feet moving, at real stage pace, hearing each shot. If any part plays silent or still, the rep doesn't count.",
+                sign: "You only see the stage. You don't hear the shots or feel your feet move.",
+                cause: "A rehearsal with pictures alone is further from the real thing, and seems to help less.",
+                fix: "Gun in hand, in your start stance, move your feet and hear each shot at match speed. If a part is silent or still, the rep doesn't count.",
                 ref: "Mental practice - meta-analysis"
               },
               {
-                sign: "The imagery rep is vivid but the plan still changes on the beep.",
-                cause: "One imagery rep can't encode the plan; on the beep the conscious mind takes over and it reverts.",
-                fix: "Run the position in imagery 5x before adding the beep, then let the rehearsed program run. If the plan still shifts, run more <strong>Chunk-and-anchor</strong>, not more imagery."
+                sign: "The rehearsal is clear, but on the beep you do something else.",
+                cause: "One time through is not enough to make the plan stick when the clock starts.",
+                fix: "Rehearse the position five times before you add the beep. If the plan still changes, say it in <strong>Chunk-and-anchor</strong>: more rehearsal won't help."
               }
             ]
           },
@@ -196,27 +196,27 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "After the 5-second look the output is incomplete: anchors missing, RELOAD skipped, or a hesitation and a rebuild.",
-              cause: "The look took in the position as a whole instead of slot by slot, so it didn't survive face-down.",
-              fix: "Regress to <strong>Chunk-and-anchor</strong>. Encode with no time limit until the four slots are automatic, then return to the 5-second clock.",
+              sign: "After five seconds you can't say it all: anchors or RELOAD are missing, or you start over.",
+              cause: "You looked at the whole position at once and not part by part.",
+              fix: "Go back to <strong>Chunk-and-anchor</strong> with no time limit until all four parts come by themselves. Then try five seconds again.",
               regressTo: "Chunk-and-anchor"
             },
             biases: [
               {
-                sign: "Target order is right but anchors are absent or generic.",
-                cause: "During the look the gaze wandered instead of fixing on each target in order, so no features got committed.",
-                fix: "During the 5-second look, fix the eye on each target in engagement order and name one feature before moving on. Generic anchor names afterward mean the eye wandered."
+                sign: "The order of the targets is right, but the anchors are vague or missing.",
+                cause: "Your eyes wandered and never stopped at each target.",
+                fix: "During the five seconds, stop at each target in order and name one thing you see there before you move on."
               },
               {
-                sign: "Recall is solid on the first rep and degrades once stage and position change each rep.",
-                cause: "Varied reps cost practice-day performance while retention builds; in applied sport that payoff is plausible but modest and unproven.",
-                fix: "Keep rotating and expect harder reps. Don't fall back to a familiar stage to dodge the difficulty: that removes the benefit.",
+                sign: "The first rep goes well, and it gets worse when you change position and stage.",
+                cause: "Changing every rep is harder today and seems to help memory later. In sport the gain may be modest.",
+                fix: "Continue to change, and expect some reps to fail. The same stage again feels better but trains less.",
                 ref: "Contextual interference - meta-analysis"
               },
               {
-                sign: "RELOAD is named when a tactical moment is obvious and left out when round count is ambiguous.",
-                cause: "Reload placement is still calculated from round count during the look instead of decided as part of the chunk.",
-                fix: "Decide the reload first in the look, before the engagement order, and name it. If you can't decide in 5 seconds, mark 'no reload' and take the conservative plan."
+                sign: "You name the reload when its place is obvious, and leave it out when it isn't.",
+                cause: "You are still counting rounds while you look.",
+                fix: "Decide the reload first, before the order of the targets. If five seconds are too short, say 'no reload' and choose the safer plan."
               }
             ]
           },
@@ -235,26 +235,26 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "After the patch, an unchanged chunk loses an anchor, changes order or comes out different.",
-              cause: "The plan was held as one linked sequence, so patching one element forces you to re-derive its neighbours.",
-              fix: "Regress to <strong>Chunk-and-anchor</strong>. Recite chunks out of order (P3, P1, P2); rebuild any that changes with independent names before this drill.",
+              sign: "After the change, a part that should be the same has a new order or a missing anchor.",
+              cause: "You remember the plan as one long chain, so a change in one place moves the rest.",
+              fix: "In <strong>Chunk-and-anchor</strong>, say the positions out of order: P3, P1, P2. Give new anchors to any that change, then return here.",
               regressTo: "Chunk-and-anchor"
             },
             biases: [
               {
-                sign: "The patch is correct but takes longer than par.",
-                cause: "The changed chunk is rebuilt from scratch instead of updated: with no named slots, there's nowhere to install the patch.",
-                fix: "Say the changed chunk 3x with the change in before the patch rep, so the rep tests retrieval on the clock instead of building the plan."
+                sign: "The change is right, but it takes longer than the par.",
+                cause: "You build the whole position again when only one part is new.",
+                fix: "Say the changed position three times before the rep. Then the beep tests whether you remember it."
               },
               {
-                sign: "The patch is clean, then the plan reverts in the next imagery rep or stage.",
-                cause: "A patch rep encodes the update less deeply than the original, which tends to come back under real-time load.",
-                fix: "After every patch, run a PETTLEP rep on the changed position. Move on only once the imagery runs the patched version clean."
+                sign: "The change works once, and then the old plan comes back.",
+                cause: "You have said the old plan many more times than the new one.",
+                fix: "After every change, run <strong>PETTLEP rehearsal</strong> on that position. Move on when the new version comes by itself."
               },
               {
-                sign: "Fixing one chunk breaks a neighbour: patching P2 shifts P1's exit or P3's entry.",
-                cause: "Entry and exit cues point at neighbouring positions instead of stage features, so one change drags the next.",
-                fix: "In <strong>Chunk-and-anchor</strong>, name entry and exit cues as stage features ('port edge,' 'wall corner left'), never as other positions. Then check they hold in any order."
+                sign: "A change in one position disturbs the next: P2 changes, and P1's exit or P3's entry goes wrong.",
+                cause: "The entry and exit are described by the next position, so they change with it.",
+                fix: "In <strong>Chunk-and-anchor</strong>, name them by what you see: 'port edge', 'wall corner left'. Then say the positions out of order and check that they hold."
               }
             ]
           },
