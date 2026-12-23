@@ -93,6 +93,7 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
 | A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
 | Arm timer, Run, Next drill | The page scrolls to the armed card, which starts under the top bar with its steps open; the bar flashes once. On a phone the sheet stays shut (Next drill closes it) | The drill is there to read before it is run, and the bar is where Start is |
+| A choice in Stage math | What it gave opens in place under the buttons, 180 ms; the page does not move | The answer comes from the button |
 | Start in the phone's bar | The sheet slides up with the set already under way | The readout is read from where the shooter stands, and the result prompt has a place |
 | End session | The sheet closes and the page scrolls to the result under the plan, which takes the focus | The result is far from the last drill; it must be seen, not only spoken |
 | Opening or closing the sheet, by tap, drag, Escape or Back | The page behind does not move | The sheet is a layer over the page, not a place in it |

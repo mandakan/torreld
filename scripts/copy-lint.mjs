@@ -1,15 +1,16 @@
 #!/usr/bin/env node
-// Copy check: every string a pack renders, against the copy rule in CLAUDE.md
-// ("Copy"). Two kinds of finding:
+// Copy check: every string a pack renders and every string in the views
+// (src/framework/*.js), against the copy rule in CLAUDE.md ("Copy"). Two
+// kinds of finding, the second for packs only:
 //
-//   error    a banned phrase or character, in any pack. Fails the run.
+//   error    a banned phrase or character, anywhere. Fails the run.
 //   budget   a string longer than its field allows. Fails the run, except
 //            for the few safety rules listed in SAFETY_ROOM.
 //
 // A machine can catch padding words and length. It cannot tell whether a
 // sentence is needed: that is the review in the new-pack skill.
 //
-//   node scripts/copy-lint.mjs            check src/packs
+//   node scripts/copy-lint.mjs            check src/packs and src/framework
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -100,6 +101,25 @@ for (const { file, pack } of loadPacks()) {
     if (words(text) > max) { overruns++; say("budget", `${words(text)} words, the field allows ${max}`); }
   }
 }
+
+// The views: string literals, comments left out.
+const viewDir = join(root, "src", "framework");
+let views = 0;
+for (const file of readdirSync(viewDir).filter((f) => f.endsWith(".js")).sort()) {
+  const code = readFileSync(join(viewDir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
+  code.split("\n").forEach((row, i) => {
+    for (const [, dq, sq] of row.matchAll(/"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'/g)) {
+      const text = dq ?? sq;
+      views++;
+      const m = bannedRe.exec(plain(text));
+      const what = m ? `"${m[2]}" is padding; cut it`
+        : /[^\x00-\x7F]/.test(text) ? "a character outside ASCII; use an entity or plain punctuation"
+        : / -- |&mdash;|&ndash;|\.\.\.\./.test(text) ? "a double hyphen or a dash entity" : null;
+      if (what) { errors++; console.log(`error   ${file}:${i + 1}\n        ${what}\n        "${plain(text).trim().slice(0, 140)}"`); }
+    }
+  });
+}
+if (!views) { errors++; console.log("error   no strings found in src/framework"); }
 
 console.log(`\ncopy-lint: ${errors} banned, ${overruns} over budget`);
 process.exit(errors || overruns ? 1 : 0);

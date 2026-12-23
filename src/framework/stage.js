@@ -1,17 +1,20 @@
-/* Stage math: when a make-up pays, and when a disappearing target does.
+/* Stage math: a lesson. Is a shot worth its time on this stage?
  *
- * The rules of thumb first, then why, with two charts. The points, the limits
- * and the estimated times are in calc-core.js; every number on the page that
- * can be computed from them is. The calculator is a view of its own (calc.js).
+ * It starts in a situation with a choice (SCENES), and what the choice gave
+ * is shown once it is made. One thing changes from scene to scene: the hit,
+ * then the stage. Chart one then shows every stage at once, a target that may
+ * be left is the same question again, and the rules of thumb come last. No
+ * choice is called right or wrong. The writing rule for a lesson is in
+ * CLAUDE.md, "Copy".
  *
- * Chart one compares points with points: what a make-up gains (flat lines)
- * and what its time costs at each hit factor (the rising line). A gain is
- * green and solid while it pays, grey and dashed after. Chart two turns the
- * same rule round for a target that may be left. Each chart has a table with
- * its numbers.
+ * The points, the limits and the estimated times are in calc-core.js; every
+ * number that can be computed from them is. Chart one: what a make-up gains
+ * (flat lines) and what its time costs at each hit factor (the rising line).
+ * A gain is green and solid while it pays, grey and dashed after. Chart two
+ * turns the same rule round. Each chart has a table with its numbers.
  *
  * switcher.js owns the address (?calc=1) and the history entry; it calls
- * show() and leave(). Nothing is stored.
+ * show() and leave(). The choices live in memory; nothing is stored.
  */
 (function(){
   var T = window.TORRELD;
@@ -19,7 +22,7 @@
 
   var RULES_URL = "https://www.ipsc.org/";
   var active = false;
-  var s = { pf: "minor", cost: C.COSTS.on };
+  var s = { pf: "minor", cost: C.COSTS.on, picked: {} };
 
   var PLACES = [["on", "Still on the target"], ["target", "Back to the target"], ["position", "Back to the position"]];
   var MAKEUPS = [["miss", "Miss"], ["d", "D"], ["c", "C"]];
@@ -29,7 +32,6 @@
     return 0;
   }
   function one(n){ return n.toFixed(1); }
-  function two(n){ return n.toFixed(2); }
 
   /* ----- The landing: the way in ----- */
   function heroHtml(){
@@ -145,33 +147,74 @@
     document.getElementById("topnav").innerHTML = "";
     document.getElementById("hero").innerHTML = "";
   }
+  function p(t){ return '<p class="calc-p">' + t + '</p>'; }
+  function h(t, id){ return '<h2 class="as-h"' + (id ? ' id="' + id + '"' : "") + '>' + t + '</h2>'; }
   function rule(what, act, when, cls){
     return '<li class="st-rule ' + cls + '"><span class="st-rule-w">' + what + '</span>' +
       '<span class="st-rule-a">' + act + '</span><span class="st-rule-d">' + when + '</span></li>';
   }
-  function p(t){ return '<p class="calc-p">' + t + '</p>'; }
-  function render(){
-    var on = C.COSTS.on, d = gain("d", "minor"), c = gain("c", "minor");
-    var bonus = gain("bonus", "minor");
-    document.getElementById("app").innerHTML = '<section class="assess calc st">' +
-      '<h1 class="as-h" id="st-h">Stage math</h1>' +
-      '<h2 class="as-h st-first">When to make up a shot</h2>' +
-      '<ul class="st-rules">' +
-        rule("Miss", "Make it up", "Before you leave the position.", "yes") +
-        rule("D", "Make it up", "If you see it while still on the target.", "yes") +
-        rule("C", "Leave it", "It gains " + c + "&nbsp;points at most.", "no") +
-        rule("Not seen", "Leave it", "A shot on a guess costs the time and seldom gains.", "no") +
-      '</ul>' +
 
-      '<h2 class="as-h">Why</h2>' +
-      p("A stage is scored as points divided by time: the hit factor. 100&nbsp;points in 20&nbsp;s is 5.00.") +
-      p("The best two hits on a paper target count. An extra A replaces the worst hit, and the gain is the difference.") +
-      '<div class="st-pair">' + worthTable() + gainTable() + '</div>' +
-      p("The shot also costs time, and time costs points: seconds times your hit factor. At 5.00, " + one(on) + "&nbsp;s costs " +
-        one(on * 5) + "&nbsp;points. A D gives back " + d + ": make it up. A C gives back " + c + ": too close to matter.") +
-      p("At 10.00 the same shot costs " + one(on * 10) + "&nbsp;points, and making up a C loses.") +
+  /* The hits on a target and their sum. `out` is a hit the third replaced. */
+  function hits(list, sum){
+    return '<p class="st-hits">' + list.map(function(x){
+        var z = x.charAt(0), out = x.charAt(1) === "-", third = x.charAt(1) === "+";
+        return '<span class="st-hit' + (out ? " out" : third ? " third" : "") + '"><b>' + z + '</b> ' + C.ZONES.minor[z] +
+          (out ? '<span class="sr-only"> replaced</span>' : "") + '</span>';
+      }).join("") + '<span class="st-sum">' + sum + '&nbsp;points</span></p>';
+  }
 
-      '<h2 class="as-h" id="st-pay">Where it stops paying</h2>' +
+  /* A choice, and what it gave. The answer stays hidden until a button is
+     pressed: `yes` and `no` are what that choice did, `then` is for both. */
+  function scene(o){
+    var picked = s.picked[o.id];
+    function b(v, label){
+      return '<button type="button" data-st-pick="' + o.id + ':' + v + '" aria-pressed="' + (picked === v) + '">' + label + '</button>';
+    }
+    return '<div class="st-scene">' + o.ask +
+      '<div class="st-pick" role="group" aria-label="Your choice">' + b("yes", o.fire || "Fire") + b("no", "Go on") + '</div>' +
+      '<div aria-live="polite"><div class="st-answer" data-st-answer="' + o.id + '"' + (picked ? "" : " hidden") + '>' +
+        '<div data-st-if="yes"' + (picked === "yes" ? "" : " hidden") + '>' + o.yes + '</div>' +
+        '<div data-st-if="no"' + (picked === "no" ? "" : " hidden") + '>' + o.no + '</div>' +
+        o.then + '</div></div></div>';
+  }
+
+  function scenes(){
+    var on = C.COSTS.on, c = gain("c", "minor"), d = gain("d", "minor");
+    var ad = C.paper(["A", "D"], "minor"), ac = C.paper(["A", "C"], "minor"), aa = C.paper(["A", "A"], "minor");
+    return h("An A and a D") +
+      scene({ id: "d",
+        ask: p("The stage is 100&nbsp;points in 20&nbsp;s. You see your two hits on a target, an A and a D, and you are still on it. Fire a third?") +
+          hits(["A", "D"], ad),
+        yes: hits(["A", "D-", "A+"], aa) + p("The third is an A and replaces the D. The shot took " + one(on) + "&nbsp;s."),
+        no: p("You keep " + ad + "&nbsp;points and " + one(on) + "&nbsp;s. A third shot in the A would have made it " + aa + "."),
+        then: p("What else could " + one(on) + "&nbsp;s have given you? 100&nbsp;points in 20&nbsp;s is 5&nbsp;points a second, the hit factor. " +
+            "In " + one(on) + "&nbsp;s that is " + one(on * 5) + "&nbsp;points.") +
+          p("The third shot gives " + d + ".") }) +
+
+      h("An A and a C") +
+      scene({ id: "c",
+        ask: p("The same stage. This time you see an A and a C. A third?") + hits(["A", "C"], ac),
+        yes: hits(["A", "C-", "A+"], aa) + p("The target goes from " + ac + "&nbsp;points to " + aa + "."),
+        no: p("You keep " + ac + "&nbsp;points and " + one(on) + "&nbsp;s."),
+        then: p("The shot costs " + one(on * 5) + "&nbsp;points here, as before, and an A gives back " + c + ". The third shot wins half a point. " +
+            "A second C gives nothing, and with one shot in four outside the A the half point is gone.") }) +
+
+      h("The same hits, a faster stage") +
+      scene({ id: "fast",
+        ask: p("100&nbsp;points in 10&nbsp;s. An A and a C again. A third?") + hits(["A", "C"], ac),
+        yes: hits(["A", "C-", "A+"], aa) + p("Two points more, as on the slow stage."),
+        no: p("You keep " + ac + "&nbsp;points and " + one(on) + "&nbsp;s."),
+        then: p("This stage gives 10&nbsp;points a second, and " + one(on) + "&nbsp;s of it is worth " + (on * 10).toFixed(0) +
+            ". The hits did not change. The price of the time did.") +
+          p("A D is still worth making up: " + d + " for " + (on * 10).toFixed(0) + ".") });
+  }
+
+  function lines(){
+    var d = gain("d", "minor");
+    return h("Where the answer turns", "st-pay") +
+      p("The two stages above are two places on the chart below, at 5 and 10. The flat lines are what a make-up gives. " +
+        "The rising line is what its time costs, and where they meet the answer turns.") +
+      p("A miss lies far above: it costs " + C.MISS + " and you have no A for it, so making it up gives " + gain("miss", "minor") + ".") +
       '<div class="as-opts">' +
         '<div class="as-opt"><span class="as-opt-l">Power factor</span>' +
           '<div class="modeswitch" role="group" aria-label="Power factor">' +
@@ -190,32 +233,74 @@
           '<li><span class="k-cost"></span>Cost of the time</li></ul>' +
         '<div id="stChart"></div></figure>' +
       '<div id="stLimits"></div>' +
-      p("Find your hit factor in the results of your last match, on a stage like this one.") +
-      '<p class="as-note">The three times are Torreld\'s estimates, and they count on an A. To measure yours on the range: fire two at a target, ' +
-        'a third when you see the second hit, and read the last split.</p>' +
+      p("Say you have already swung to the next target when you understand that the last hit was a D. Going back costs more than staying did. " +
+        "The D that paid up to " + one(C.paysUnder(d, C.COSTS.on)) + " now pays up to " + one(C.paysUnder(d, C.COSTS.target)) + ".") +
+      p("In major a C and a D are worth more from the start, which leaves less to win back.") +
+      '<div class="st-pair">' + worthTable() + gainTable() + '</div>' +
+      p("Which hit factor is yours? Look in the results of your last match for a stage like this one.") +
+      '<p class="as-note">The times are Torreld\'s estimates, and they count on an A. To measure yours on the range: fire two at a target, ' +
+        'a third when you see the second hit, and read the last split.</p>';
+  }
 
-      '<h2 class="as-h" id="st-bonus">Disappearing targets</h2>' +
-      p("Left alone, a target that disappears costs no penalty. Shooting it can still cost time.") +
-      '<ul class="calc-list">' +
-        '<li><b>Shoot something else while it moves.</b> Then it costs the swing and two shots, about ' + one(C.COSTS.bonus) +
-          '&nbsp;s, and pays on almost every stage.</li>' +
-        '<li><b>Do not stand and wait on a fast stage.</b> Each second costs your hit factor in points.</li>' +
-        '<li><b>Time it in the walk-through.</b> The seconds it takes to show are the same for everyone.</li>' +
-        '<li><b>Activate it before your last shot.</b> If you do not, the penalties count.</li>' +
-      '</ul>' +
+  function leaveOne(){
+    var bonus = gain("bonus", "minor"), quick = C.COSTS.bonus, A = C.ZONES.minor.A;
+    return h("A target you may leave", "st-bonus") +
+      scene({ id: "bonus", fire: "Shoot it",
+        ask: p("100&nbsp;points in 20&nbsp;s again. A target swings out and disappears, and there is no penalty for leaving it. " +
+          "You would have to stand and wait. With the wait and two shots it takes 1.5&nbsp;s. Do you shoot it?"),
+        yes: p("Two A give " + bonus + "&nbsp;points."),
+        no: p("You lose no points and keep 1.5&nbsp;s."),
+        then: p("In 1.5&nbsp;s this stage gives " + one(1.5 * 5) + "&nbsp;points. Two A on the target beat that with " + bonus +
+            ", and an A and a C just do with " + C.paper(["A", "C"], "minor") + ". One A and a miss give " + A + ".") }) +
+      p("What if you activate it first and shoot another target while it swings? The wait is gone. " +
+        "The swing over and two shots take about " + one(quick) + "&nbsp;s, and the stage gives " + (quick * 5).toFixed(0) + "&nbsp;points in that time.") +
+      p("The chart shows, for each time, the highest hit factor at which two A pay.") +
       '<figure class="st-fig"><figcaption>Two A on a disappearing target</figcaption>' + bonusChart() + '</figure>' +
       bonusTable() +
-      p("A hard one is a worse bet than it looks. On 100&nbsp;points in 20&nbsp;s, two A in 1.5&nbsp;s lift 5.00 to " +
-        two(C.withChoice(100, 20, bonus, 1.5)) + ". Two misses drop it to " + two(C.withChoice(100, 20, 0, 1.5)) + ".") +
-      p("Without a hit factor: a target that adds 6% to your points may take 6% more time.") +
+      p("The time the target needs is the same for everyone and can be counted in the walk-through. The hit factor is not the same. " +
+        "Of two shooters on one stage, one can be right to shoot it and the other right to leave it.") +
+      p("Activate the target before your last shot even if you leave it. Otherwise the penalties count.");
+  }
 
-      '<h2 class="as-h">Your numbers</h2>' +
+  function short(){
+    return h("The short version", "st-short") +
+      '<ul class="st-rules">' +
+        rule("Miss", "Make it up", "Before you leave the position.", "yes") +
+        rule("D", "Make it up", "If you are still on the target.", "yes") +
+        rule("C", "Leave it", "Unless the stage is slow and you are sure of the A.", "no") +
+        rule("Not seen", "Leave it", "You do not know what the shot would replace.", "no") +
+        rule("Disappears", "Shoot it", "If you can shoot another target while it moves. If you must wait, divide " + gain("bonus", "minor") +
+          " by the seconds: that is the hit factor where it stops paying.", "yes") +
+      '</ul>';
+  }
+
+  function render(){
+    document.getElementById("app").innerHTML = '<section class="assess calc st">' +
+      '<h1 class="as-h" id="st-h">Stage math</h1>' +
+      p("You see where your shots went. Shoot again, or go on?") +
+      '<p class="st-skip"><a href="#st-short">Go to the short version</a></p>' +
+      scenes() + lines() + leaveOne() + short() +
+      h("Your numbers") +
       p("Enter a stage and see what each choice may cost.") +
       '<div class="as-acts"><a class="btn-go as-go" href="?numbers=1" data-numbers-open>Open the calculator</a></div>' +
       '<p class="as-note st-src">Not counted: a no-shoot beside the target. A hit on it costs 10. Points from the <a href="' + RULES_URL +
         '" target="_blank" rel="noopener noreferrer">IPSC Handgun Competition Rules</a>, January 2026 edition.</p>' +
     '</section>';
     paint();
+  }
+
+  /* A choice made: show what it gave, in place. The page does not move. */
+  function pick(b){
+    var v = b.getAttribute("data-st-pick").split(":");
+    s.picked[v[0]] = v[1];
+    var box = document.querySelector('[data-st-answer="' + v[0] + '"]');
+    Array.prototype.forEach.call(box.querySelectorAll("[data-st-if]"), function(el){
+      el.hidden = el.getAttribute("data-st-if") !== v[1];
+    });
+    box.hidden = false;
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
   }
 
   function paint(){
@@ -241,8 +326,9 @@
   }
   function onClick(e){
     if(!active || !e.target.closest) return;
-    var b = e.target.closest("[data-st-pf], [data-st-place]");
+    var b = e.target.closest("[data-st-pf], [data-st-place], [data-st-pick]");
     if(!b) return;
+    if(b.hasAttribute("data-st-pick")){ pick(b); return; }
     if(b.hasAttribute("data-st-pf")) s.pf = b.getAttribute("data-st-pf");
     else {
       s.cost = C.COSTS[b.getAttribute("data-st-place")];
