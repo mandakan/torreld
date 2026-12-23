@@ -84,11 +84,11 @@ registerPack({
           title: "One-handed steel",
           why: "At HFO stage 3 you shot six steel from a horse-prop, feet up, the support hand on a hatch string. One hand has to do.",
           steps: [
-            "Perch on a stool or the edge of a chair, feet off the floor if you can - match the unstable seated base.",
-            "Occupy the support hand: hold a cord or strap out in front as if you are holding the hatch string open.",
-            "Lock your eyes on one exact point on the first steel <em>before</em> the gun moves.",
-            "Build the cleanest one-handed platform you can, break the shot, then drive the gun to the next steel point - eyes lead, the gun follows.",
-            "Call every hit. If the dot swam off the point or you chased it, the rep doesn't count."
+            "Sit on a stool or the edge of a chair, feet off the floor if you can, so the seat is as unsteady as on the stage.",
+            "Give the support hand a job: hold a cord or strap out in front of you, as if it kept a hatch open.",
+            "<em>Look at one exact point on the first steel</em> before the gun moves.",
+            "On the beep, bring the gun up with one hand and press when the dot is steady on the point. Then eyes to the next steel, and the gun follows.",
+            "Say where each shot would have hit. The dot was on the point at every press: the rep counts. It slid off, or you chased it: it doesn't."
           ],
           read: {
             gate: {
@@ -122,11 +122,11 @@ registerPack({
           title: "Empty-chamber draw",
           why: "At HFO stage 1 the magazine was in and the chamber empty. Rack while the gun comes up, and the start costs little extra.",
           steps: [
-            "Start with one foot on the mark, hands relaxed.",
-            "Lock your eyes on the first target <em>before</em> the gun moves.",
-            "On the beep, draw and rack in one motion - overhand support-hand rack, then send the gun to the eye line.",
-            "The firing grip is set as the gun arrives - nothing to re-grip. Break on the par beep.",
-            "Dry fire can't chamber a round; rehearse the motion and the grip, not the feed. If the grip shifted during the rack, the rep doesn't count."
+            "One foot on the mark, hands relaxed at your sides.",
+            "<em>Look at the first target</em> before the gun moves.",
+            "On the beep, take the firing grip and draw. Rack with the support hand over the slide as the gun comes up, all in one motion.",
+            "The firing hand is already right when the gun arrives. Press on the second beep.",
+            "The firing hand stayed put through the rack: the rep counts. It shifted: it doesn't. No round goes in; you practise the motion and the grip."
           ],
           read: {
             gate: {
@@ -161,11 +161,12 @@ registerPack({
           title: "Table start",
           why: "At HFO stage 9 the gun lay unloaded on a table. Take the shooting grip <em>while</em> you load, so there is nothing to fix after.",
           steps: [
-            "Gun unloaded on the table, mags on the table, standing, hands relaxed.",
-            "Lock your eyes on the first target <em>before</em> your hands move.",
-            "On the beep, acquire the gun, seat a mag and chamber, building the firing grip in one flow.",
-            "Present and engage the statics; mind the no-shoot and take only the visible scoring zone past it.",
-            "The popper-activated mover settles visible at rest: take it early, or track it and break on the move; a swinger never settles again. Re-gripped after the load? The rep doesn't count."
+            "Gun unloaded on the table, empty or dummy magazines beside it. Stand with your hands relaxed.",
+            "<em>Look at the first target</em> before your hands move.",
+            "On the beep, pick up the gun, put a magazine in and rack. Take your firing grip while you do it.",
+            "Bring the gun up and press on the targets that stand still. Where a no-shoot covers part of one, aim at the part you can see.",
+            "Then the moving target a popper starts. It stops in view: take it early, or follow it and press as it moves. A swinger never stops.",
+            "The grip was right from the table on: the rep counts. You changed it after loading: it doesn't."
           ],
           read: {
             gate: {
