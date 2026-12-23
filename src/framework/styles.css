@@ -1801,6 +1801,21 @@ body.is-calc .hero:empty{display:none}
 .ch-area{fill:var(--go);opacity:.14}
 .ch-edge{fill:none;stroke:var(--go);stroke-width:2.5}
 .ch-dot{fill:var(--text);stroke:var(--void);stroke-width:2}
+.st-table.words th,.st-table.words td{text-align:left;font-family:var(--sans)}
+.st-table.words thead th{font-family:var(--mono)}
+.st-hits .st-sum:first-child{margin-left:0}
+.st-key .k-see{border-top:1px solid var(--muted)}
+/* Plan a stage: the stage from above, and the plan as a row. */
+.sk-see{stroke:var(--muted2);stroke-width:1}
+.sk-may{stroke:var(--muted2);stroke-width:1.5;stroke-dasharray:4 4}
+.sk-shoot{stroke:var(--go);stroke-width:2}
+.sk-wall{stroke:var(--muted);stroke-width:5}
+.sk-run{stroke:var(--amber);stroke-width:2.5}
+.sk-t{fill:var(--void);stroke:var(--text);stroke-width:1.5}
+.sk-stop{fill:var(--amber);stroke:var(--amber);stroke-width:2}
+.sk-past{fill:var(--void);stroke:var(--amber);stroke-width:2}
+.pl-row{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;max-width:640px}
+.pl-row li{padding:6px 10px;border:1px solid var(--line2);border-radius:var(--radius-sm);font-family:var(--mono);font-size:14px}
 
 /* ===== TV ===== */
 /* On for a TV browser or after ?tv=1 (src/framework/tv.js). Focus is the

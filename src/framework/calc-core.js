@@ -99,7 +99,7 @@
   }
 
   T.calcCore = {
-    ZONES: ZONES, MISS: MISS, PROCEDURAL: PROCEDURAL, STEEL: STEEL, CHOICES: CHOICES,
+    ZONES: ZONES, MISS: MISS, HITS: HITS, PROCEDURAL: PROCEDURAL, STEEL: STEEL, CHOICES: CHOICES,
     hitFactor: hitFactor, paper: paper, gained: gained,
     COSTS: COSTS, worthUnder: worthUnder, paysUnder: paysUnder, withChoice: withChoice, rows: rows
   };

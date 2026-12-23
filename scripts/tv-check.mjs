@@ -199,8 +199,8 @@ for (const name of engines) {
   await axe(page, `${name} tv guess, answer`);
   await page.evaluate(() => localStorage.removeItem('torreld.guess.v1'));
 
-  // Stage math: every field and switch.
-  for (const [view, sel] of [['calc', '#stChart svg'], ['numbers', '#calcHf']]) {
+  // The lessons and the calculator: every field and switch.
+  for (const [view, sel] of [['calc', '#stChart svg'], ['numbers', '#calcHf'], ['plan', '#pl-h']]) {
     await page.goto(`${URL_}?${view}=1`);
     await page.waitForSelector(sel);
     const lostCalc = await unreachable(page);

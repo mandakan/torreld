@@ -44,7 +44,7 @@ registerPack({
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the program",
-      intro: "A stage remembered as one picture falls apart at the first mistake. Split by position, one part can fail without taking the rest with it. The walk-through is too short to learn how, so you practise at home.",
+      intro: "A stage remembered as one picture falls apart at the first mistake. Split by position, one part can fail without taking the rest with it. The walk-through is too short to learn how. Read <a href=\"?plan=1\" data-plan-open>Plan a stage</a>, then practise.",
       chain: [
         { root: true, tag: "Root",      title: "Splitting the stage", body: "The stage was never split. Each position needs a way in, targets, a reload spot and a way out." },
         {              tag: "Symptom",   title: "Remembering it", body: "You forget the order, miss the reload, or meet a target that 'wasn't there in the walk-through'." },

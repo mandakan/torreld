@@ -6,6 +6,7 @@
  *   - The test (?test=1), drawn by assess.js. Leaving it drops a test under way.
  *   - Stage math (?calc=1), drawn by stage.js, and its calculator
  *     (?numbers=1), drawn by calc.js.
+ *   - Plan a stage (?plan=1), drawn by plan.js.
  *   - The guess (?guess=1), drawn by guess.js. Leaving the questions stores nothing.
  *
  * On the site a pack's address is /p/<id>/ (share.js); ?pack=<id> still opens
@@ -86,26 +87,31 @@
     try { return !!T.calc && !urlTest() && !urlGuess() && !urlCalc() && new URL(window.location.href).searchParams.get("numbers") === "1"; }
     catch(e){ return false; }
   }
+  function urlPlan(){
+    try { return !!T.plan && !urlTest() && !urlGuess() && !urlCalc() && !urlNumbers() && new URL(window.location.href).searchParams.get("plan") === "1"; }
+    catch(e){ return false; }
+  }
   /* What is on screen, and what the address names: "@test", "@guess",
-     "@calc", "@numbers", a pack id or null. */
-  var TEST = "@test", GUESS = "@guess", CALC = "@calc", NUMBERS = "@numbers";
+     "@calc", "@numbers", "@plan", a pack id or null. */
+  var TEST = "@test", GUESS = "@guess", CALC = "@calc", NUMBERS = "@numbers", PLAN = "@plan";
   var VIEWS = {};
   VIEWS[TEST] = { v: "test", param: "test", mod: function(){ return T.assess; } };
   VIEWS[GUESS] = { v: "guess", param: "guess", mod: function(){ return T.guess; } };
   VIEWS[CALC] = { v: "calc", param: "calc", mod: function(){ return T.stage; } };
   VIEWS[NUMBERS] = { v: "numbers", param: "numbers", mod: function(){ return T.calc; } };
+  VIEWS[PLAN] = { v: "plan", param: "plan", mod: function(){ return T.plan; } };
   function shown(){
     if(T.assess && T.assess.isActive()) return TEST;
     if(T.guess && T.guess.isActive()) return GUESS;
     if(T.stage && T.stage.isActive()) return CALC;
     if(T.calc && T.calc.isActive()) return NUMBERS;
+    if(T.plan && T.plan.isActive()) return PLAN;
     return T.activeId || null;
   }
-  function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlCalc() ? CALC : urlNumbers() ? NUMBERS : urlPack(); }
+  function named(){ return urlTest() ? TEST : urlGuess() ? GUESS : urlCalc() ? CALC : urlNumbers() ? NUMBERS : urlPlan() ? PLAN : urlPack(); }
 
   /* The URL for a view: /p/<id>/ on the site and ?pack=<id> elsewhere, ?test=1, ?guess=1, ?calc=1,
-     ?numbers=1 or none,
-     other params kept, no hash. */
+     ?numbers=1, ?plan=1 or none, other params kept, no hash. */
   function viewUrl(id){
     try {
       var u = new URL(window.location.href);
@@ -113,6 +119,7 @@
       u.searchParams.delete("guess");
       u.searchParams.delete("calc");
       u.searchParams.delete("numbers");
+      u.searchParams.delete("plan");
       if(VIEWS[id]){ u.searchParams.delete("pack"); u.searchParams.set(VIEWS[id].param, "1"); }
       else if(id && !T.share.served) u.searchParams.set("pack", id);
       else u.searchParams.delete("pack");
@@ -169,12 +176,13 @@
     });
   }
 
-  /* The test, the guess and stage math share the page with nothing else. */
+  /* The test, the guess and the lessons share the page with nothing else. */
   function leaveViews(){
     if(T.assess) T.assess.leave();
     if(T.guess) T.guess.leave();
     if(T.stage) T.stage.leave();
     if(T.calc) T.calc.leave();
+    if(T.plan) T.plan.leave();
   }
   function showPack(id){
     leaveViews();
@@ -348,6 +356,8 @@
       if(c && T.stage){ ev.preventDefault(); openCalc(); return; }
       var n = ev.target.closest && ev.target.closest("[data-numbers-open]");
       if(n && T.calc){ ev.preventDefault(); openView(NUMBERS); return; }
+      var l = ev.target.closest && ev.target.closest("[data-plan-open]");
+      if(l && T.plan){ ev.preventDefault(); openView(PLAN); return; }
       var a = ev.target.closest && ev.target.closest('#hero a[data-pack]');
       if(a && isPack(a.getAttribute("data-pack"))){ ev.preventDefault(); openPack(a.getAttribute("data-pack")); }
     });
@@ -402,6 +412,9 @@
     } else if(urlNumbers()){
       hReplace(st.v === "numbers" ? copy(st) : viewState(NUMBERS, false), viewUrl(NUMBERS) || undefined);
       T.renderLanding();
+    } else if(urlPlan()){
+      hReplace(st.v === "plan" ? copy(st) : viewState(PLAN, false), viewUrl(PLAN) || undefined);
+      T.renderLanding();
     } else if(id){
       /* Shared link or reload: keep a state this entry already has. */
       var keep = (st.v === "pack" && st.pack === id) ? copy(st) : viewState(id, false);
@@ -428,6 +441,7 @@
     else if(urlGuess()) showView(GUESS);
     else if(urlCalc()) showView(CALC);
     else if(urlNumbers()) showView(NUMBERS);
+    else if(urlPlan()) showView(PLAN);
     /* A reload: back to where the page was, unless the address names a place. */
     if(typeof st.y === "number" && st.y > 0 && st.v === hState().v && !window.location.hash) jumpTo(st.y);
   }

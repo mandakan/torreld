@@ -132,6 +132,8 @@ for (const name of engines) {
   // The other views leave the program's address behind.
   await page.goto(`${base}/p/${a.id}/?calc=1`);
   if ((await path()) !== '/?calc=1') fail(name, `stage math opened at ${await path()}`);
+  await page.goto(`${base}/p/${a.id}/?plan=1`);
+  if ((await path()) !== '/?plan=1') fail(name, `plan a stage opened at ${await path()}`);
 
   // The button's words, and a phone's own share sheet.
   await page.goto(`${base}/p/${a.id}/`);

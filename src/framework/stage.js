@@ -13,12 +13,15 @@
  * A gain is green and solid while it pays, grey and dashed after. Chart two
  * turns the same rule round. Each chart has a table with its numbers.
  *
+ * The pieces it shares with plan.js are in lesson.js.
+ *
  * switcher.js owns the address (?calc=1) and the history entry; it calls
  * show() and leave(). The choices live in memory; nothing is stored.
  */
 (function(){
   var T = window.TORRELD;
-  var C = T.calcCore;
+  var C = T.calcCore, L_ = T.lesson;
+  var n1 = L_.n1, line = L_.line, text = L_.text, table = L_.table, p = L_.p, h = L_.h, rule = L_.rule;
 
   var RULES_URL = "https://www.ipsc.org/";
   var active = false;
@@ -39,19 +42,14 @@
       '<p class="hero-leak-h" id="hero-calc-h">At a match</p>' +
       '<p class="hero-test"><a class="calc-open" href="?calc=1" data-calc-open>Stage math</a>' +
         '<span class="hero-test-hint">When a make-up or a disappearing target pays.</span></p>' +
+      (T.plan ? T.plan.linkHtml() : "") +
     '</div>';
   }
 
   /* ----- Charts ----- */
   var W = 340, H = 248, L = 26, R = 62, TOP = 26, B = 36;
+  function svg(label, inner){ return L_.svg(label, W, H, inner); }
   function scale(max, from, to){ return function(v){ return from + (to - from) * v / max; }; }
-  function n1(n){ return Math.round(n * 10) / 10; }
-  function line(x1, y1, x2, y2, cls){
-    return '<line class="' + cls + '" x1="' + n1(x1) + '" y1="' + n1(y1) + '" x2="' + n1(x2) + '" y2="' + n1(y2) + '"/>';
-  }
-  function text(x, y, t, cls, anchor){
-    return '<text class="' + cls + '" x="' + n1(x) + '" y="' + n1(y) + '" text-anchor="' + (anchor || "start") + '">' + t + '</text>';
-  }
   function frame(x, y, xs, ys, xName, yName){
     return ys.map(function(v){
         return line(L, y(v), W - R, y(v), v ? "ch-grid" : "ch-axis") + text(L - 6, y(v) + 4, v, "ch-tick", "end");
@@ -60,10 +58,6 @@
       text((L + W - R) / 2, H - 4, xName, "ch-name", "middle") +
       text(0, 10, yName, "ch-name");
   }
-  function svg(label, inner){
-    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">' + inner + '</svg>';
-  }
-
   var HF = 14, PTS = 16;
   function makeupChart(){
     var x = scale(HF, L, W - R), y = scale(PTS, H - B, TOP);
@@ -108,13 +102,6 @@
   }
 
   /* ----- Tables ----- */
-  function table(caption, heads, rows){
-    return '<table class="st-table"><caption>' + caption + '</caption><thead><tr>' +
-      heads.map(function(h){ return '<th scope="col">' + h + '</th>'; }).join("") + '</tr></thead><tbody>' +
-      rows.map(function(r){
-        return '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map(function(c){ return '<td>' + c + '</td>'; }).join("") + '</tr>';
-      }).join("") + '</tbody></table>';
-  }
   function worthTable(){
     var z = C.ZONES;
     return table("What a hit is worth", ["Hit", "Minor", "Major"],
@@ -137,23 +124,6 @@
   }
 
   /* ----- The view ----- */
-  function chrome(){
-    document.body.classList.add("is-landing", "is-calc");
-    document.title = "Stage math - TORRELD";
-    document.getElementById("brand").innerHTML =
-      '<a class="brand-home" href="./" aria-label="TORRELD, all programs">' +
-        '<span class="brand-chevron" aria-hidden="true">&#8249;</span>' +
-        '<span class="brand-word"><b>TORR</b>ELD</span></a>';
-    document.getElementById("topnav").innerHTML = "";
-    document.getElementById("hero").innerHTML = "";
-  }
-  function p(t){ return '<p class="calc-p">' + t + '</p>'; }
-  function h(t, id){ return '<h2 class="as-h"' + (id ? ' id="' + id + '"' : "") + '>' + t + '</h2>'; }
-  function rule(what, act, when, cls){
-    return '<li class="st-rule ' + cls + '"><span class="st-rule-w">' + what + '</span>' +
-      '<span class="st-rule-a">' + act + '</span><span class="st-rule-d">' + when + '</span></li>';
-  }
-
   /* The hits on a target and their sum. `out` is a hit the third replaced. */
   function hits(list, sum){
     return '<p class="st-hits">' + list.map(function(x){
@@ -163,19 +133,10 @@
       }).join("") + '<span class="st-sum">' + sum + '&nbsp;points</span></p>';
   }
 
-  /* A choice, and what it gave. The answer stays hidden until a button is
-     pressed: `yes` and `no` are what that choice did, `then` is for both. */
   function scene(o){
-    var picked = s.picked[o.id];
-    function b(v, label){
-      return '<button type="button" data-st-pick="' + o.id + ':' + v + '" aria-pressed="' + (picked === v) + '">' + label + '</button>';
-    }
-    return '<div class="st-scene">' + o.ask +
-      '<div class="st-pick" role="group" aria-label="Your choice">' + b("yes", o.fire || "Fire") + b("no", "Go on") + '</div>' +
-      '<div aria-live="polite"><div class="st-answer" data-st-answer="' + o.id + '"' + (picked ? "" : " hidden") + '>' +
-        '<div data-st-if="yes"' + (picked === "yes" ? "" : " hidden") + '>' + o.yes + '</div>' +
-        '<div data-st-if="no"' + (picked === "no" ? "" : " hidden") + '>' + o.no + '</div>' +
-        o.then + '</div></div></div>';
+    o.yesLabel = o.yesLabel || "Fire";
+    o.noLabel = "Go on";
+    return L_.scene(s.picked, o);
   }
 
   function scenes(){
@@ -245,7 +206,7 @@
   function leaveOne(){
     var bonus = gain("bonus", "minor"), quick = C.COSTS.bonus, A = C.ZONES.minor.A;
     return h("A target you may leave", "st-bonus") +
-      scene({ id: "bonus", fire: "Shoot it",
+      scene({ id: "bonus", yesLabel: "Shoot it",
         ask: p("100&nbsp;points in 20&nbsp;s again. A target swings out and disappears, and there is no penalty for leaving it. " +
           "You would have to stand and wait. With the wait and two shots it takes 1.5&nbsp;s. Do you shoot it?"),
         yes: p("Two A give " + bonus + "&nbsp;points."),
@@ -289,20 +250,6 @@
     paint();
   }
 
-  /* A choice made: show what it gave, in place. The page does not move. */
-  function pick(b){
-    var v = b.getAttribute("data-st-pick").split(":");
-    s.picked[v[0]] = v[1];
-    var box = document.querySelector('[data-st-answer="' + v[0] + '"]');
-    Array.prototype.forEach.call(box.querySelectorAll("[data-st-if]"), function(el){
-      el.hidden = el.getAttribute("data-st-if") !== v[1];
-    });
-    box.hidden = false;
-    Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function(x){
-      x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    });
-  }
-
   function paint(){
     var el = document.getElementById("stChart");
     if(!el) return;
@@ -328,7 +275,7 @@
     if(!active || !e.target.closest) return;
     var b = e.target.closest("[data-st-pf], [data-st-place], [data-st-pick]");
     if(!b) return;
-    if(b.hasAttribute("data-st-pick")){ pick(b); return; }
+    if(b.hasAttribute("data-st-pick")){ L_.pick(s.picked, b); return; }
     if(b.hasAttribute("data-st-pf")) s.pf = b.getAttribute("data-st-pf");
     else {
       s.cost = C.COSTS[b.getAttribute("data-st-place")];
@@ -342,7 +289,7 @@
     if(T.timer && T.timer.leave) T.timer.leave();
     active = true;
     T.activeId = null;
-    chrome();
+    L_.chrome("Stage math");
     render();
   }
   function leave(){
