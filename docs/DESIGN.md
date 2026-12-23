@@ -71,7 +71,7 @@ TV mode (`docs/ARCHITECTURE.md`, "TV") is the desktop layout zoomed for the room
 
 ## Motion
 
-Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.
+Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. That test reads only the styles; what moves without one (a page drawn in parts, a jump) is `scripts/load-check.mjs` for the load and `scripts/a11y.mjs` check 2c for scrolling. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.
 
 | Token | Length | Used for |
 |---|---|---|
@@ -89,6 +89,7 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | The timer goes to GO, to DONE, back to READY | Colour changes at once, no transition | It is the signal. A signal that eases is late. |
 | The sheet, opened or closed by a tap | Slides from where its top edge was to where it rests, 240 ms, the scrim fading with it | Same movement as a drag, so the two ways feel like one control |
 | The sheet, dragged | Follows the finger; on release it travels the rest in proportion (120 ms at least) | Direct manipulation |
+| The page loads | The empty top bar, then the whole view at once where it will stay; nothing fades, slides or changes place. `scripts/load-check.mjs` watches every frame | A page that assembles itself in view looks broken |
 | Into a program, or Forward | Page fades in and rises 12 px | Going deeper |
 | Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
 | A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
