@@ -62,11 +62,41 @@ jobs:
       - name: Copy check
         run: node scripts/copy-lint.mjs
 
-  # WCAG 2.2 AA: axe on the landing and every pack (sheet closed and open) in Chromium
-  # and WebKit, plus reflow at 320 px, text spacing, sheet focus and the spoken timer state.
-  a11y:
+  # The checks that drive a browser, in Chromium and WebKit, in groups that run side by side
+  # and take about two minutes each. A new check goes in the shortest group. `a11y.mjs` is
+  # WCAG 2.2 AA (axe on the landing and every pack, reflow, text spacing, sheet focus, the
+  # spoken timer state) and the longest, so each engine has its own group. Every check in a
+  # group runs even when one before it fails.
+  browser:
+    name: browser (${{ matrix.group }})
     runs-on: ubuntu-latest
     needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: a11y chromium, motion
+            checks: |
+              a11y.mjs --engine chromium
+              motion-check.mjs
+          - group: a11y webkit, guess
+            checks: |
+              a11y.mjs --engine webkit
+              guess-check.mjs
+          - group: load, sync, offline
+            checks: |
+              load-check.mjs
+              sync-check.mjs
+              pwa-check.mjs
+          - group: tv, test
+            checks: |
+              tv-check.mjs
+              assess-check.mjs
+          - group: stage math, plan, share
+            checks: |
+              calc-check.mjs
+              plan-check.mjs
+              share-check.mjs
     steps:
       - uses: actions/checkout@v4
 
@@ -86,38 +116,20 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/a11y" "playwright@${PLAYWRIGHT_VERSION}" axe-core@4
           "$RUNNER_TEMP/a11y/node_modules/.bin/playwright" install --with-deps chromium webkit
 
-      - name: Accessibility check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/a11y.mjs
-
-      - name: Load check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/load-check.mjs
-
-      - name: Motion check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/motion-check.mjs
-
-      - name: Sync check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/sync-check.mjs
-
-      - name: TV check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/tv-check.mjs
-
-      - name: Test check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/assess-check.mjs
-
-      - name: Guess check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/guess-check.mjs
-
-      - name: Stage math check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/calc-check.mjs
-
-      - name: Plan a stage check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/plan-check.mjs
-
-      - name: App and offline check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/pwa-check.mjs
-
-      - name: Share links check
-        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/share-check.mjs
+      - name: Run the checks
+        env:
+          CHECKS: ${{ matrix.checks }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/a11y/node_modules"
+          failed=""
+          while read -r check args; do
+            [ -n "$check" ] || continue
+            echo "== $check $args"
+            start=$SECONDS
+            node "scripts/$check" $args < /dev/null || failed="$failed $check"
+            echo "   $((SECONDS - start)) s"
+          done <<< "$CHECKS"
+          if [ -n "$failed" ]; then echo "::error::Failed:$failed"; exit 1; fi
 
   screenshots:
     runs-on: ubuntu-latest
