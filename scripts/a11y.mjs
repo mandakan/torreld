@@ -362,6 +362,14 @@ for (const name of engines) {
     // fault, and the safety steps, all four.
     if (!(await p2.locator('.top-card a[data-pack="start-here"]').count())) fail(where, 'Train does not offer Start here on a first visit');
     if ((await p2.locator('.landing .safety li').count()) !== 4) fail(where, 'Train does not show the four safety steps');
+    // The link to the list, in the page: Programs, and Back returns to Train.
+    if ((await p2.locator('.top-all a[data-tab="programs"]').count()) !== 1) fail(where, 'Train has no link to all programs');
+    else {
+      await p2.locator('.top-all a').click();
+      if ((await tabNow()).tab !== 'programs' || !(await p2.locator('.pcard[data-pack]').count())) fail(where, 'All programs on Train did not show Programs');
+      await p2.goBack();
+      if ((await tabNow()).tab !== 'train') fail(where, 'Back from All programs did not show Train');
+    }
     // Train with a session run: the next one, and Run starts it.
     await p2.evaluate((id) => localStorage.setItem('torreld.log.v1', JSON.stringify({ done: [{ id: 'a11y-1', pack: id, session: 0, at: Date.now() }] })), first);
     await p2.reload();
