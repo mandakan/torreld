@@ -88,7 +88,7 @@ registerPack({
               {
                 sign: "You land on the tape and then shuffle a short extra step to settle.",
                 cause: "You arrive with too much speed and have to brake after the stop.",
-                fix: "Start slowing a step before the tape, so the final step is the one you shoot from. Count the steps: the same number every rep.",
+                fix: "Start slowing a step before the tape, so you shoot from the final step. Take the same number every rep. Still shuffling? Add <a href=\"?pack=start-and-stop\">Start and stop</a>.",
                 ref: "USAMU Pro Tips - movement"
               }
             ]

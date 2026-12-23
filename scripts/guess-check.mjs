@@ -80,7 +80,9 @@ for (const name of engines) {
   await page.waitForSelector('[data-gact="done"]');
   if ((await page.getAttribute('[data-gans="draw:2"]', 'aria-pressed')) !== 'false') fail(name, 'an answer from a visit that was left is still marked');
   const all = await count(page);
-  if (all !== 10) fail(name, `ten statements expected, there are ${all}`);
+  // One statement for every program but the starting one, which asks nothing.
+  const programs = await page.evaluate(() => window.TORRELD.packs.filter((p) => p.id !== 'start-here').length);
+  if (programs < 2 || all !== programs) fail(name, `${programs} statements expected, one for each program, there are ${all}`);
   await answer(page, 'transitions', 2);
   await answer(page, 'stage-planning', 2);
   await page.locator('[data-gset="nomatches"]').scrollIntoViewIfNeeded();   // a tap scrolls to its target first
