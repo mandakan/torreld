@@ -59,11 +59,11 @@ registerPack({
       lane: "5 SESSIONS",
       title: "The week",
       sessions: [
-        { n: "Session 01", primary: true,  focus: "Index + look-in", items: ["Index-and-insert", "Eyes-on-the-mag"] },
-        { n: "Session 02", primary: true,  focus: "Index + look-in", items: ["Index-and-insert", "Reload + 1"] },
-        { n: "Session 03", primary: true,  focus: "Index + look-in", items: ["Index-and-insert", "Eyes-on-the-mag"] },
-        { n: "Session 04", primary: false, focus: "Stage context",   items: ["Position-to-position reload"] },
-        { n: "Session 05", primary: false, focus: "Pressure",        items: ["Reload + 1", "Reload on a tightening clock"] }
+        { n: "Session 01", primary: true,  focus: "Hand + eyes", items: ["Index-and-insert", "Eyes-on-the-mag"] },
+        { n: "Session 02", primary: true,  focus: "Hand + eyes", items: ["Index-and-insert", "Reload + 1"] },
+        { n: "Session 03", primary: true,  focus: "Hand + eyes", items: ["Index-and-insert", "Eyes-on-the-mag"] },
+        { n: "Session 04", primary: false, focus: "As on a stage",   items: ["Position-to-position reload"] },
+        { n: "Session 05", primary: false, focus: "Against the clock",        items: ["Reload + 1", "Reload on a tightening clock"] }
       ],
       note: "10-15 min/session. A fumbled rep doesn't count; reset and run it again. <b>Spend ~70% of the time on Index-and-insert</b>: taking the magazine and watching it in is where reloads are lost."
     },
@@ -74,7 +74,7 @@ registerPack({
       items: [
         {
           primary: true, span: true,
-          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Index &middot; vision" }],
+          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Hand &middot; eyes" }],
           title: "Index-and-insert",
           why: "Both faults in one short piece: the hand takes the magazine the same way, and the eyes stay on the magwell until it is in.",
           steps: [
@@ -109,7 +109,7 @@ registerPack({
           label: "Index-and-insert"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Vision" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Eyes" }],
           title: "Eyes-on-the-mag",
           why: "The eyes want to go back to the target before the magazine is in. Here they stay on the magwell until it is.",
           steps: [
@@ -163,7 +163,7 @@ registerPack({
           label: "Reload + 1"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Movement &middot; stage" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Movement" }],
           title: "Position-to-position reload",
           why: "In a match you reload <em>while</em> you move. Done on the way out and in, the reload costs no time of its own.",
           steps: [
@@ -196,7 +196,7 @@ registerPack({
           label: "Position-to-position reload"
         },
         {
-          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Pressure &middot; coordination" }],
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Against the clock" }],
           title: "Reload on a tightening clock",
           why: "Late in a stage the eyes leave the magwell a little earlier each time. This finds the fastest par at which they still stay.",
           steps: [
@@ -234,14 +234,14 @@ registerPack({
     evidence: {
       lane: "WHY IT WORKS",
       title: "The science, mapped to the drills",
-      intro: "Most reload advice is practitioner consensus. These are the places the program leans on motor-learning research.",
+      intro: "Most advice on reloads is what good shooters agree on. These are the places where the program also rests on research about how people learn movements.",
       items: [
-        { map: "Index-and-insert &middot; magwell as target", h: "Fitts' law: small targets cost time", body: "Aiming time grows with distance and falls with target width. The magwell is small; a repeatable <em>index</em> cuts the effective distance to it." },
-        { map: "Eyes-on-the-mag &middot; vision leads",       h: "Eyes precede the hands",            body: "In skilled aiming and interception, the gaze fixes on the target before the hand arrives, and the hand is guided into the fixation." },
-        { map: "Index-and-insert &middot; random delay",      h: "Variable practice transfers better", body: "Varied reps tend to lower performance on the day and improve retention and transfer, compared with blocked repetition: the contextual-interference effect." },
-        { map: "Par timer &middot; log",                       h: "Measure to learn",                  body: "Feedback on the result drives motor learning. A par time measures each rep; a log turns a hunch about progress into data." }
+        { map: "Index-and-insert", h: "Small targets take time", body: "Small things far away take longer to hit (Fitts' law). The magwell is small. The same hold on the magazine every time helps." },
+        { map: "Eyes-on-the-mag",       h: "The eyes get there first",            body: "When skilled people reach for or catch something, they look at the place before the hand arrives, and the hand follows the eyes." },
+        { map: "Index-and-insert &middot; random delay",      h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
+        { map: "Par timer &middot; log",                       h: "Measure to learn",                  body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." }
       ],
-      caveat: "<b>Honest limit.</b> Fitts' law and the eye-leads-hand finding hold up across simple aiming tasks; neither has been measured in pistol reloads at IPSC speeds. Your own timer and targets settle it."
+      caveat: "<b>Honest limit.</b> Both findings about aiming hold in simple tasks. Nobody has measured them in reloads at match speed. Your own timer and targets decide."
     },
     references: {
       lane: "SOURCES",
@@ -250,27 +250,27 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger, Kim and Park. Stoeger teaches the reload as eye to the magwell and a carrier index off the support hand; Park's mechanics recur in class. Much is paywalled; the free videos are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills, the format used here; its first drills put a reload between two strings of shots. <em>That Shooting Show</em> returns to slide-lock vs in-battery reloads across episodes.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
-            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski on vision: the reload, like the draw, finds the mag with the eye first; the hand is sent to where the eye already is.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
-            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Analytical reload mechanics: the carrier index, the look-in, and the firm commit. Channel videos free; the deep work is in PSTG classes.", links: [] }
+            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger teaches the reload as eyes to the magwell and the same hold on the magazine. Park's technique comes back in the classes. Much of it costs money; the free videos are a good start.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
+            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of dry-fire drills with par times, the format used here. Its first drills put a reload between two strings. The podcast <em>That Shooting Show</em> often comes back to reloads.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
+            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski on the eyes: in the reload, as in the draw, you look first and the hand goes where you look.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
+            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Takes the reload apart: how the hand takes the magazine, when the eyes go to the magwell, and the firm push at the end. Free videos; the deeper material is in PSTG classes.", links: [] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "Plain-language coverage of the grip and support-hand reference points that drive a clean magwell insertion under speed.", links: [{ label: "charliedeltaacademy.com", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
-            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "Decades of practitioner discussion on reloads across divisions and platforms, and the foundational book Practical Shooting: Beyond Fundamentals.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
-            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic gold medallist. Its rehearsal-as-practice lineage underwrites the look-in as one moment of deliberate attention rather than a hand-speed exercise. A book, no link.", links: [] }
+            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "Explains in plain words how the grip and the support hand find the same place, which is what gets the magazine in cleanly at speed.", links: [{ label: "charliedeltaacademy.com", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
+            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "A forum with decades of talk about reloads in all divisions, and the book <em>Practical Shooting: Beyond Fundamentals</em>.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
+            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic champion in rifle shooting. The background to the look-in as one moment of full attention, and not a question of fast hands. A book, no link.", links: [] }
           ]
         },
         {
           tier: "Science (peer-reviewed)",
           items: [
-            { src: "Fitts (1954) - The information capacity of the human motor system", grade: "Foundational paper", body: "The original aiming-time law: movement time scales with log<sub>2</sub>(2A/W). The magwell is small (W); a poor carrier index inflates effective distance (A).", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/13174710/" }] },
-            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Random or varied practice improves retention and transfer versus blocked repetition; the effect is clearer in the lab than in complex applied tasks.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
-            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Motor skills are largely task-specific; transfer to untrained variations is real but suboptimal. Grounds the dry-vs-live split for the reload.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
-            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard reference for the principles above: practice schedule, specificity, feedback, eye-hand coordination. A book, no link.", links: [] }
+            { src: "Fitts (1954) - The information capacity of the human motor system", grade: "Foundational paper", body: "The original study: the time to hit a target grows with the distance and shrinks with its size. The magwell is a small target, so the hand needs a good start.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/13174710/" }] },
+            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. The effect is clearer in the lab than in real sport.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
+            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Skill in a movement mostly stays with that movement. Some of it carries over to variants you have not practised, but not all. The reason live fire still has a job here.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
+            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard textbook on how practice should be planned, what carries over, how you learn from results, and how eye and hand work together. A book, no link.", links: [] }
           ]
         }
       ]

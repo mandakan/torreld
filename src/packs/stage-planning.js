@@ -59,11 +59,11 @@ registerPack({
       lane: "5 SESSIONS",
       title: "The week",
       sessions: [
-        { n: "Session 01", primary: true,  focus: "Encoding + vision",     items: ["Chunk-and-anchor", "Eye walk-through"] },
-        { n: "Session 02", primary: true,  focus: "Encoding + throughput", items: ["Chunk-and-anchor", "Position-snapshot recall"] },
-        { n: "Session 03", primary: true,  focus: "Encoding + imagery",    items: ["Chunk-and-anchor", "PETTLEP rehearsal"] },
-        { n: "Session 04", primary: false, focus: "Planning-only mode",    items: ["Eye walk-through", "PETTLEP rehearsal"] },
-        { n: "Session 05", primary: false, focus: "Pressure",              items: ["Chunk-and-anchor", "Re-plan under change"] }
+        { n: "Session 01", primary: true,  focus: "Plan + eyes",     items: ["Chunk-and-anchor", "Eye walk-through"] },
+        { n: "Session 02", primary: true,  focus: "Plan + memory", items: ["Chunk-and-anchor", "Position-snapshot recall"] },
+        { n: "Session 03", primary: true,  focus: "Plan + rehearsal",    items: ["Chunk-and-anchor", "PETTLEP rehearsal"] },
+        { n: "Session 04", primary: false, focus: "Planning only",    items: ["Eye walk-through", "PETTLEP rehearsal"] },
+        { n: "Session 05", primary: false, focus: "A change of plan",              items: ["Chunk-and-anchor", "Re-plan under change"] }
       ],
       note: "10-15 min/session. A part you can't say out loud cleanly doesn't count; run it again. <b>Spend ~70% of the time on Chunk-and-anchor</b>. Keep printed briefings from past matches and <em>change stage each rep</em>: on a stage you know, you remember it instead of planning it."
     },
@@ -74,7 +74,7 @@ registerPack({
       items: [
         {
           primary: true, span: true,
-          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Encoding &middot; vision" }],
+          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "The plan" }],
           title: "Chunk-and-anchor",
           why: "A chunk is one position with everything you do there. The anchor is something you will see on the stage that brings it back.",
           steps: [
@@ -112,7 +112,7 @@ registerPack({
           label: "Chunk-and-anchor"
         },
         {
-          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Vision &middot; crowded walk-through" }],
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Eyes" }],
           title: "Eye walk-through",
           why: "At a busy match you spend half the walk-through outside the bay. Your eyes can still go through the stage, one target at a time.",
           steps: [
@@ -146,7 +146,7 @@ registerPack({
           label: "Eye walk-through"
         },
         {
-          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Imagery &middot; integration" }],
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "In your head" }],
           title: "PETTLEP rehearsal",
           why: "PETTLEP is rehearsing in your head as close to the real thing as you can. It adds a small-to-moderate gain to physical practice.",
           steps: [
@@ -185,7 +185,7 @@ registerPack({
           label: "PETTLEP rehearsal"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Encoding throughput" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Memory" }],
           title: "Position-snapshot recall",
           why: "You glimpse a position past two squad-mates and have to plan it from memory. This trains making a part of the plan from a 5-second look.",
           steps: [
@@ -224,7 +224,7 @@ registerPack({
           label: "Position-snapshot recall"
         },
         {
-          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Pressure &middot; adaptation" }],
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "A change of plan" }],
           title: "Re-plan under change",
           why: "What you took for hard cover turns out to be a no-shoot. The plan has to take the change <em>without losing the rest</em>.",
           steps: [
@@ -266,15 +266,15 @@ registerPack({
     evidence: {
       lane: "WHY IT WORKS",
       title: "The science, mapped to the drills",
-      intro: "Stage planning sits where perception, memory and motor control meet, and almost none of it has been studied in dynamic pistol. The mapping below draws on the nearest research.",
+      intro: "To plan a stage you see, remember and move. Hardly any of it has been studied in practical shooting, so the research below comes from nearby fields.",
       items: [
-        { map: "Chunk-and-anchor &middot; Position-snapshot recall", h: "Experts encode in named chunks", body: "Working memory holds about seven independent items. Experts bind complex configurations into named <em>chunks</em> (Chase &amp; Simon, chess); a stage as 4-6 named positions fits." },
-        { map: "Eye walk-through &middot; vision-first planning",   h: "Pre-action gaze organises the plan",     body: "In aiming tasks, elite performers hold a longer pre-action fixation (the 'quiet eye'), which appears to organise the motor plan and reduce variability." },
-        { map: "PETTLEP rehearsal &middot; real-time imagery",       h: "Mental practice counts as practice",     body: "PETTLEP-style imagery (Physical, Environment, Task, Timing, Learning, Emotion, Perspective) gives a measurable post-acquisition gain in meta-analysis (SMD around 0.4)." },
-        { map: "Chunk-and-anchor &middot; random delay, varied stages", h: "Variable practice transfers better",  body: "Varied practice lowers practice-day performance and improves retention and transfer (contextual interference). Ten reps of one stage teach that stage; rotating teaches encoding." },
-        { map: "Match-day cueing &middot; don't think mechanics on the buzzer", h: "Encode in dry fire, trust on the buzzer", body: "Skilled performers who turn attention to the mechanics of an autonomous skill under pressure break down (re-investment, an explanation for much choking)." }
+        { map: "Chunk-and-anchor &middot; Position-snapshot recall", h: "Experts remember in chunks", body: "Chess masters remember groups of pieces as one. Do the same with a stage: split it into four to six positions." },
+        { map: "Eye walk-through",   h: "Look first, then act",     body: "The best aimers look longer at the target before they act (the 'quiet eye'). It seems to help them plan the movement." },
+        { map: "PETTLEP rehearsal",       h: "Practice in your head counts",     body: "Many studies together show a small to medium gain. PETTLEP says to make it like the real thing: place, position, speed and feeling." },
+        { map: "Chunk-and-anchor &middot; a new stage each rep", h: "Change makes it stick",  body: "Ten reps of one stage teach you that stage. With a new stage each time you do worse today, but learn how to plan." },
+        { map: "On match day", h: "Plan before, trust it after the beep", body: "People who start to think about how they move, in a skill they already know, often get worse under pressure." }
       ],
-      caveat: "<b>Honest limit.</b> Chunking work comes mostly from chess and pattern-recognition, quiet eye and PETTLEP from biathlon, basketball and other aiming sports, re-investment from lab and golf. Stage planning has near-zero direct study. Your match results decide."
+      caveat: "<b>Honest limit.</b> The research comes from chess, other aiming sports, golf and the lab. Hardly anyone has studied how shooters plan a stage. Your match results decide."
     },
     references: {
       lane: "SOURCES",
@@ -283,28 +283,28 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Stoeger, Hwansik Kim and Joel Park. Stage planning is a recurring class topic and runs through Stoeger's published books (Practical Pistol, Skills &amp; Drills). Much is paywalled; the free class videos are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Steve Anderson",                     grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills, the format used here. The podcast <em>That Shooting Show</em> returns to stage planning and visualization repeatedly.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
-            { src: "Hwansik Kim",                        grade: "Top GM",           body: "Analytical breakdowns of stage planning: chunking the stage by position, anchoring the eye, programming the entry and exit. Channel videos free; deeper work inside PSTG classes.", links: [] },
-            { src: "Joel Park",                          grade: "Top GM",           body: "Practical Shooting Made Easy spends substantial space on planning and visualization frameworks for IPSC/USPSA stages. Book, no single link.", links: [] }
+            { src: "Practical Shooting Training Group", grade: "World champ / GM", body: "Stage planning comes back in their classes and in Stoeger's books, such as <em>Practical Pistol</em> and <em>Skills &amp; Drills</em>. Much of it costs money; the free videos are a good start.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
+            { src: "Steve Anderson",                     grade: "USPSA GM",         body: "<em>Refinement and Repetition</em> is a book of dry-fire drills with par times, the format used here. The podcast <em>That Shooting Show</em> often comes back to stage planning and practice in your head.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
+            { src: "Hwansik Kim",                        grade: "Top GM",           body: "Takes stage planning apart: one position at a time, what to look at, and how you enter and leave. Free videos; the deeper material is in PSTG classes.", links: [] },
+            { src: "Joel Park",                          grade: "Top GM",           body: "<em>Practical Shooting Made Easy</em> gives a lot of room to planning IPSC and USPSA stages and going through them in your head. A book, no link.", links: [] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "Practical Shooting: Beyond Fundamentals is the foundational text on visualization and being 'in the moment' on stage; the forum carries decades of practitioner discussion on planning under squad and walk-through constraints.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
-            { src: "Lanny Bassham - With Winning in Mind",      grade: "Olympic champion",  body: "Mental management from an Olympic gold-medal shooter; the lineage behind the 'visualize the plan, then trust the program' mindset taught across practical-shooting coaching. Book, no single link.", links: [] }
+            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "<em>Practical Shooting: Beyond Fundamentals</em> is a classic on seeing the stage in your head and staying in the moment. The forum has decades of talk about planning when time is short.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
+            { src: "Lanny Bassham - With Winning in Mind",      grade: "Olympic champion",  body: "By an Olympic champion in rifle shooting. The background to a common piece of advice: go through the plan in your head, then trust it. A book, no link.", links: [] }
           ]
         },
         {
           tier: "Science (peer-reviewed)",
           items: [
-            { src: "Chase &amp; Simon (1973) - Perception in chess",                 grade: "Foundational paper", body: "The original demonstration that expert memory for complex configurations is organised as <em>chunks</em>, recalled by name and far exceeding the working-memory limit on independent items. Grounds Chunk-and-anchor.", links: [{ label: "doi.org", url: "https://doi.org/10.1016/0010-0285(73)90004-2" }] },
-            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "Elite performers show a longer pre-action fixation on the target (the 'quiet eye'), which appears to organise the motor plan and reduce variability. Grounding for the eye walk-through.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
-            { src: "Mental practice - meta-analysis",                              grade: "Meta-analysis",      body: "Mental rehearsal yields a measurable post-acquisition gain (SMD around 0.4). PETTLEP framing (Holmes &amp; Collins 2001) pushes for full-sensory, real-time, in-position imagery, which the PETTLEP rehearsal drill puts into practice.", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
-            { src: "Masters (1992) - Knowledge, knerves and know-how",             grade: "Foundational paper", body: "Re-direction of attention to the mechanics of an autonomous skill under pressure breaks performance down (re-investment). The argument for building the encoding in dry fire and trusting it on the buzzer.", links: [{ label: "doi.org", url: "https://doi.org/10.1111/j.2044-8295.1992.tb02446.x" }] },
-            { src: "Contextual interference - meta-analysis",                      grade: "Meta-analysis",      body: "Random and varied practice improves retention and transfer versus blocked repetition; the effect is clearer in the lab than in complex applied tasks. Grounds the random delay and the rule to rotate stages each rep.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
-            { src: "Schmidt &amp; Lee - Motor Learning and Performance",            grade: "Textbook",           body: "Standard reference for the practice-schedule, specificity, feedback and imagery principles above. Book, no single link.", links: [] }
+            { src: "Chase &amp; Simon (1973) - Perception in chess",                 grade: "Foundational paper", body: "The original study: chess masters remember whole groups of pieces as one thing, and so far more than others can. The reason for Chunk-and-anchor.", links: [{ label: "doi.org", url: "https://doi.org/10.1016/0010-0285(73)90004-2" }] },
+            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason for the Eye walk-through.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
+            { src: "Mental practice - meta-analysis",                              grade: "Meta-analysis",      body: "Practising in your head gives a small to medium gain (0.4 standard deviations). PETTLEP (Holmes &amp; Collins 2001) adds that it should be like the real thing in position, speed and feeling.", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
+            { src: "Masters (1992) - Knowledge, knerves and know-how",             grade: "Foundational paper", body: "People who start to think about how they move, in a skill they already know, get worse under pressure. The reason to plan before the beep and trust the plan after it.", links: [{ label: "doi.org", url: "https://doi.org/10.1111/j.2044-8295.1992.tb02446.x" }] },
+            { src: "Contextual interference - meta-analysis",                      grade: "Meta-analysis",      body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. Clearer in the lab than in real sport. The reason to change stage every rep.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
+            { src: "Schmidt &amp; Lee - Motor Learning and Performance",            grade: "Textbook",           body: "The standard textbook on how practice should be planned, what carries over, how you learn from results, and practice in your head. A book, no link.", links: [] }
           ]
         }
       ]

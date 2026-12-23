@@ -58,10 +58,10 @@ registerPack({
       lane: "5 SESSIONS",
       title: "The week",
       sessions: [
-        { n: "Session 01", primary: true,  focus: "Grip + index",   items: ["Move-and-regrip", "Eyes-closed index"] },
-        { n: "Session 02", primary: true,  focus: "Grip + index",   items: ["Move-and-regrip", "Grip reference"] },
-        { n: "Session 03", primary: true,  focus: "Grip + index",   items: ["Move-and-regrip", "Eyes-closed index"] },
-        { n: "Session 04", primary: false, focus: "Presentation",   items: ["Target-focused presentation"] },
+        { n: "Session 01", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Eyes-closed index"] },
+        { n: "Session 02", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Grip reference"] },
+        { n: "Session 03", primary: true,  focus: "Grip",   items: ["Move-and-regrip", "Eyes-closed index"] },
+        { n: "Session 04", primary: false, focus: "Bringing the gun up",   items: ["Target-focused presentation"] },
         { n: "Session 05", primary: false, focus: "Movement",       items: ["Move-and-regrip", "Grip under load"] }
       ],
       note: "10-15 min/session. A rep where the support hand landed wrong doesn't count. <b>Spend ~70% of the time on Move-and-regrip</b>: that is where the grip fails. With no gun to hand, run <a href=\"?pack=grip-conditioning\">Grip conditioning</a>."
@@ -106,7 +106,7 @@ registerPack({
           label: "Move-and-regrip"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Index" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "No looking" }],
           title: "Eyes-closed index",
           why: "With your eyes closed you cannot correct the gun on the way up. Open them, and the dot shows where the grip alone put it.",
           steps: [
@@ -145,7 +145,7 @@ registerPack({
           label: "Eyes-closed index"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Index &middot; presentation" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Gun to the eye" }],
           title: "Target-focused presentation",
           why: "Keep your eyes on the target and bring the gun up to them, and the dot appears where you look. Searching the glass makes you late.",
           steps: [
@@ -220,7 +220,7 @@ registerPack({
           label: "Grip reference"
         },
         {
-          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Grip &middot; endurance" }],
+          chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Tired grip" }],
           title: "Grip under load",
           why: "Late in a stage the forearm is tired, the heart rate up, and the support hand lets go first. Here you meet that at home.",
           steps: [
@@ -257,16 +257,16 @@ registerPack({
     evidence: {
       lane: "WHY IT WORKS",
       title: "The science, mapped to the drills",
-      intro: "Most shooting advice is practitioner consensus. These are the places the program leans on motor-learning research.",
+      intro: "Most shooting advice is what good shooters agree on. These are the places where the program also rests on research about how people learn movements.",
       items: [
-        { map: "Move-and-regrip &middot; random delay", h: "Variable practice transfers better", body: "Varied reps tend to lower performance on the day and improve retention and transfer, compared with blocked repetition: the contextual-interference effect." },
-        { map: "Dry vs live split",                     h: "You train what's present",          body: "Motor skill is largely task- and effector-specific. Dry fire trains what is present; recoil and follow-up need a shot." },
-        { map: "Eyes-closed index &middot; visualisation", h: "Mental rehearsal counts",         body: "Mental practice produces a small-to-moderate measurable gain in meta-analysis (SMD around 0.4). Rehearsing the index and the plan in your head is real practice." },
-        { map: "Target-focused presentation &middot; vision-first", h: "Vision leads the hand",  body: "Elite aimers fixate the target longer before acting ('quiet eye'), and cueing on the <em>effect</em> (target, dot) beats body-part cues for learning and performance." },
-        { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "Feedback on the result drives motor learning. A par time measures each rep; a log turns a hunch about progress into data." },
-        { map: "Reading the result &middot; consistency before bias", h: "Read repeatability, then direction", body: "Read only a repeatable rep: fix scatter first, then a consistent miss points at one cause. Read between sessions, not rep by rep." }
+        { map: "Move-and-regrip &middot; random delay", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
+        { map: "Dry fire and live fire",                     h: "You learn what you practise",          body: "Skill in a movement mostly stays with that movement. Dry fire trains what is there; recoil and the next shot take live rounds." },
+        { map: "Eyes-closed index &middot; practice in your head", h: "Practice in your head counts",         body: "Many studies together show a small to medium gain from practising in your head. Going through the grip that way is real practice." },
+        { map: "Target-focused presentation", h: "The eyes go first",  body: "The best aimers look longer at the target before they act. Thinking of the target also works better than thinking of your hands." },
+        { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." },
+        { map: "Reading the result", h: "First the same, then right", body: "If the dot lands somewhere new each time, fix that first. A miss that repeats points to one cause: look for it between sessions." }
       ],
-      caveat: "<b>Honest limit.</b> The variable-practice advantage holds in the lab but is less consistent in complex, real-world tasks, and almost none of it is measured in dynamic pistol shooting. Your own timer and targets settle it."
+      caveat: "<b>Honest limit.</b> The gain from changing the task is clear in the lab, less so in real sport, and hardly studied in practical shooting. Your own timer and targets decide."
     },
     references: {
       lane: "SOURCES",
@@ -275,29 +275,29 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger's <em>Dryfire Reloaded</em> codifies the par-time grip-and-presentation cycle used here; class videos return to the 'no-friction' grip. Joel Park's grip-pressure articles: firing hand light, support hand crushing. Much is paywalled; the free clips are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Park - grip pressure, part 1", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-1/" }, { label: "part 2", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-2/" }] },
-            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski's system for presentation: the draw delivers the dot to the eye rather than leaving you to hunt for it in the glass.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
-            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills, the format used here. <em>That Shooting Show</em> returns to grip mechanics and dot-find on presentation across episodes.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
-            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Analytical recoil management broken into grip, joints and stance: why locking the wrists, elbows and shoulders often matters more than raw crush.", links: [{ label: "No-friction grip (YouTube)", url: "https://www.youtube.com/watch?v=qYxjwAx2MD4" }, { label: "hkimshooting.com - blog", url: "https://www.hkimshooting.com/blog-1" }] }
+            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger's <em>Dryfire Reloaded</em> uses the same cycle: grip and gun up, against a par time. Joel Park's articles: firing hand light, support hand hard. Much of it costs money; the free videos are a good start.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }, { label: "Park - grip pressure, part 1", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-1/" }, { label: "part 2", url: "https://benstoegerproshop.com/blog/grip-pressure-and-fitting-your-gun-to-your-hands-part-2/" }] },
+            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski teaches a draw that brings the dot to your eye, so you don't have to search for it in the window.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
+            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of dry-fire drills with par times, the format used here. The podcast <em>That Shooting Show</em> often comes back to the grip and to finding the dot.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
+            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Takes recoil apart into grip, joints and stance, and explains why locked wrists, elbows and shoulders often matter more than a hard squeeze.", links: [{ label: "No-friction grip (YouTube)", url: "https://www.youtube.com/watch?v=qYxjwAx2MD4" }, { label: "hkimshooting.com - blog", url: "https://www.hkimshooting.com/blog-1" }] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "The grip &rarr; index link, and why tactile reference points make a grip repeatable. Grounds the palm-gap and featureless-reference reads.", links: [{ label: "charliedeltaacademy.com - Grip", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
-            { src: "Griffith Shooting Solutions",             grade: "Explainer",          body: "A red-dot diagnostic: where the dot sits on presentation separates a trajectory error (dot low, gun not driven up to the eye line) from a support-side error (dot off to that side). Grounds the dot reads.", links: [{ label: "griffithshootingsolutions.com - RDS diagnostics", url: "https://www.griffithshootingsolutions.com/post/red-dot-pistol-diagnostics" }] },
-            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic gold medallist: the mental-management lineage behind the match-mode mindset, and the visualization basis of the eyes-closed index drill. A book, no link.", links: [] }
+            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "How the grip decides where the gun points, and why places you can feel make it repeatable. The source for the gap under the palm and the thumb with nothing to feel.", links: [{ label: "charliedeltaacademy.com - Grip", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
+            { src: "Griffith Shooting Solutions",             grade: "Explainer",          body: "How to read a red dot: a low dot means the gun stopped too early, a dot to the side points to the support hand. The source for what the dot tells you here.", links: [{ label: "griffithshootingsolutions.com - RDS diagnostics", url: "https://www.griffithshootingsolutions.com/post/red-dot-pistol-diagnostics" }] },
+            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic champion in rifle shooting. The background to practising in your head, which the eyes-closed drill builds on. A book, no link.", links: [] }
           ]
         },
         {
           tier: "Science (peer-reviewed)",
           items: [
-            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Random or varied practice improves retention and transfer versus blocked repetition; the effect is clearer in the lab than in complex applied tasks.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }, { label: "nature.com (2024)", url: "https://www.nature.com/articles/s41598-024-65753-3" }] },
-            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Motor skills are largely task-specific; transfer to untrained variations is real but suboptimal. Grounds the dry-vs-live split.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
-            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "Elite performers show a longer final fixation on the target before initiating movement (the 'quiet eye'), which appears to organise the motor plan and reduce variability. Grounds the vision-first steps.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
-            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "External focus of attention (cueing on the movement effect: target, dot trajectory) consistently produces faster learning and better performance than internal focus (cueing on body parts). Replicated across hundreds of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
-            { src: "Mental practice - meta-analysis",       grade: "Meta-analysis",  body: "Mental rehearsal yields a measurable post-acquisition gain (SMD around 0.4).", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
-            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard reference for the principles above: practice schedule, specificity, feedback. A book, no link.", links: [] }
+            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. The effect is clearer in the lab than in real sport.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }, { label: "nature.com (2024)", url: "https://www.nature.com/articles/s41598-024-65753-3" }] },
+            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Skill in a movement mostly stays with that movement. Some of it carries over to variants you have not practised, but not all. The reason dry fire and live fire have separate jobs here.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
+            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason the steps start with the eyes.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
+            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the target, the path of the dot) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
+            { src: "Mental practice - meta-analysis",       grade: "Meta-analysis",  body: "Practising in your head gives a small to medium gain that can be measured (0.4 standard deviations).", links: [{ label: "ncbi.nlm.nih.gov/pmc", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4714441/" }] },
+            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard textbook on how practice should be planned, what carries over, and how you learn from results. A book, no link.", links: [] }
           ]
         }
       ]

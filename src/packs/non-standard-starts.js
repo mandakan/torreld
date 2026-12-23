@@ -67,9 +67,9 @@ registerPack({
       lane: "3 SESSIONS",
       title: "The week",
       sessions: [
-        { n: "Session 01", primary: true,  focus: "Steel + start", items: ["One-handed steel", "Empty-chamber draw"] },
+        { n: "Session 01", primary: true,  focus: "One hand + draw", items: ["One-handed steel", "Empty-chamber draw"] },
         { n: "Session 02", primary: true,  focus: "Steel + start", items: ["One-handed steel", "Table start"] },
-        { n: "Session 03", primary: true,  focus: "Steel + starts", items: ["One-handed steel", "Empty-chamber draw", "Table start"] }
+        { n: "Session 03", primary: true,  focus: "One hand + starts", items: ["One-handed steel", "Empty-chamber draw", "Table start"] }
       ],
       note: "10-15 min/session. A rep where you can't say where the shot went doesn't count. Run two or three sessions a week and keep the rest on <b>Grip-first</b> and <b>Reloads</b>, which this builds on. <b>Spend ~70% of the time on One-handed steel</b>."
     },
@@ -201,12 +201,12 @@ registerPack({
     evidence: {
       lane: "WHY IT WORKS",
       title: "The science, mapped to the drills",
-      intro: "Most of this is practitioner consensus. The motor-learning research it leans on is mapped below.",
+      intro: "Most of this is what good shooters agree on. Below is the research on how people learn movements that it also rests on.",
       items: [
-        { map: "Every drill &middot; the exact start", h: "You train what's present",           body: "Motor skill is largely task-specific; transfer to untrained variations is real but suboptimal. Rehearsing the actual start transfers better than a generic draw." },
-        { map: "One-handed steel &middot; eyes on the point", h: "Vision leads the hand",         body: "Elite performers fix the eye on an exact target point before moving (the 'quiet eye'); cueing on the effect beats cueing on body parts." },
-        { map: "Random delay &middot; interleaved starts", h: "Variable practice transfers better", body: "Varied practice tends to lower practice-day performance but improve retention and transfer to the unpredictable match, versus blocked repetition (contextual interference)." },
-        { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "Feedback on the result drives motor learning. A par time measures the rep, and a log turns a hunch about progress into data." }
+        { map: "Every drill &middot; the exact start", h: "You learn what you practise",           body: "Skill in a movement mostly stays with that movement. Practising the start you will meet helps more than practising an ordinary draw." },
+        { map: "One-handed steel &middot; eyes on the point", h: "The eyes go first",         body: "The best aimers look at an exact point before they move. Thinking of the target also works better than thinking of your hands." },
+        { map: "Random delay &middot; a new start each rep", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
+        { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." }
       ],
       caveat: "<b>Honest limit.</b> The science mostly comes from labs and other sports; your timer settles it. Stage 3's briefing leaves open whether the string must be <em>held</em>; One-handed steel assumes it must. Confirm at the walkthrough."
     },
@@ -217,28 +217,28 @@ registerPack({
         {
           tier: "Elite practitioners",
           items: [
-            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Stoeger, Hwansik Kim and Joel Park. Their classes treat the non-standard start and strong-hand platform as vision-and-index problems: eye to the point, the gun follows. Much is paywalled; the free class videos are the value.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
-            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski's system for presentation under a dot: the draw delivers the dot to the eye, so you never hunt for it in the glass. A compromised or one-handed start demands the same.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
-            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of par-time dry-fire drills, the format used here. <em>That Shooting Show</em> returns to start positions and steel discipline across episodes.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
-            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Analytical grip and recoil mechanics broken into grip, joints and stance - why a locked platform holds a steel array better than raw crush, and how much less the support hand does than shooters assume.", links: [{ label: "No-friction grip (YouTube)", url: "https://www.youtube.com/watch?v=qYxjwAx2MD4" }] }
+            { src: "Practical Shooting Training Group", grade: "World champ / GM",      body: "Their classes treat an unusual start, or one-handed shooting, as a question of where you look: eyes to the point, and the gun follows. Much of it costs money; the free videos are a good start.", links: [{ label: "practicalshootingtraininggroup.com", url: "https://www.practicalshootingtraininggroup.com" }] },
+            { src: "Modern Samurai Project",             grade: "Red-dot specialist",    body: "Scott Jedlinski teaches a draw that brings the dot to your eye, so you don't have to search for it. That matters as much when the start is awkward or one-handed.", links: [{ label: "modernsamuraiproject.com", url: "https://www.modernsamuraiproject.com" }] },
+            { src: "Steve Anderson",                     grade: "USPSA GM",              body: "<em>Refinement and Repetition</em> is a book of dry-fire drills with par times, the format used here. The podcast <em>That Shooting Show</em> often comes back to start positions and steel.", links: [{ label: "andersonshooting.com", url: "https://www.andersonshooting.com/product-page/refinement-and-repetition" }] },
+            { src: "Hwansik Kim",                        grade: "Top GM",                body: "Takes grip and recoil apart into grip, joints and stance: why locked joints hold the gun on a row of steel better than a hard squeeze.", links: [{ label: "No-friction grip (YouTube)", url: "https://www.youtube.com/watch?v=qYxjwAx2MD4" }] }
           ]
         },
         {
           tier: "Coaching reference",
           items: [
-            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "Decades of practitioner discussion on start positions, steel discipline and platform under different divisions, plus the foundational book Practical Shooting: Beyond Fundamentals.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
-            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "Plain-language coverage of the grip and support-hand reference points that drive a repeatable platform, and why it degrades when the start denies a clean build.", links: [{ label: "charliedeltaacademy.com - Grip", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
-            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "<em>With Winning in Mind</em> from an Olympic gold-medal shooter - the mental-management lineage behind rehearsing the stage plan (the load sequence, the no-shoot, the swinger) before you walk it. Book, no single link.", links: [] }
+            { src: "Brian Enos - forum + Practical Shooting", grade: "Community + book", body: "A forum with decades of talk about start positions and steel in all divisions, and the book <em>Practical Shooting: Beyond Fundamentals</em>.", links: [{ label: "brianenos.com", url: "https://www.brianenos.com/" }] },
+            { src: "Charlie Delta Academy",                   grade: "Explainer",          body: "Explains in plain words how the hands find the same grip every time, and why that gets harder when the start is in the way.", links: [{ label: "charliedeltaacademy.com - Grip", url: "https://charliedeltaacademy.com/blogs/tips-techniques/fundamentals-part-ii-grip" }] },
+            { src: "Lanny Bassham - With Winning in Mind", grade: "Olympic champion", body: "By an Olympic champion in rifle shooting. The background to going through the plan in your head before you shoot: the loading, the no-shoot, the swinger. A book, no link.", links: [] }
           ]
         },
         {
           tier: "Science (peer-reviewed)",
           items: [
-            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Motor skills are largely task-specific; transfer to untrained variations is real but suboptimal. Grounds training the exact match start rather than a generic draw.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
-            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "Elite performers show a longer final fixation on the target before initiating movement (the 'quiet eye'), which appears to organise the motor plan and reduce variability. Direct grounding for the eyes-on-the-point steps.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
-            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "External focus of attention (cueing on the movement effect - the steel, the dot's path) consistently produces faster learning and better performance than internal focus (cueing on body parts). Replicated across hundreds of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
-            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Random / varied practice improves retention and transfer versus blocked repetition; effect is clearer in the lab than in complex applied tasks.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
-            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard reference for the principles above (practice schedule, specificity, feedback). Book, no single link.", links: [] }
+            { src: "Specificity &amp; variability of practice",   grade: "Review",         body: "Skill in a movement mostly stays with that movement. Some of it carries over to variants you have not practised, but not all. The reason to practise the exact start.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/2094928/" }] },
+            { src: "Vickers (1996) - Visual control when aiming at a far target", grade: "Foundational paper", body: "The best performers look longer at the target before they move (the 'quiet eye'). It seems to help them plan the movement and repeat it. The reason for looking at one exact point.", links: [{ label: "pubmed.ncbi.nlm.nih.gov", url: "https://pubmed.ncbi.nlm.nih.gov/8934848/" }] },
+            { src: "Wulf (2013) - Attentional focus and motor learning", grade: "15-year review", body: "Thinking of what the movement should do (the steel, the path of the dot) gives faster learning and better results than thinking of body parts. Shown in a large number of studies.", links: [{ label: "doi.org", url: "https://doi.org/10.1080/1750984X.2012.723728" }] },
+            { src: "Contextual interference - meta-analysis", grade: "Meta-analysis", body: "Changing the task between reps gives better memory and better results on new tasks than repeating the same one. The effect is clearer in the lab than in real sport.", links: [{ label: "frontiersin.org (2024)", url: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2024.1377122/full" }] },
+            { src: "Schmidt &amp; Lee - Motor Learning and Performance", grade: "Textbook", body: "The standard textbook on how practice should be planned, what carries over, and how you learn from results. A book, no link.", links: [] }
           ]
         }
       ]
