@@ -5,7 +5,7 @@
  *
  * - A page is asked for from the network first, so a deploy shows at once, and
  *   each answer is kept. With no answer in WAIT ms, or no network, the kept one
- *   is shown.
+ *   is shown. The front page, the manifest and the icons are kept from the start.
  * - Every program's address serves the same app, so an address never opened
  *   gets the kept front page, and a drill's address goes to its program.
  * - Only this site's own pages, icons and manifest pass through here. The share
@@ -14,11 +14,15 @@
 var CACHE = "torreld-v1";
 var WAIT = 3000;
 var ASSET = /^\/(manifest\.webmanifest|icon-\d+\.png|apple-touch-icon\.png|favicon\.(png|svg))$/;
+var OWN = ["/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/favicon.svg"];
 var DRILL = /^\/p\/([a-z0-9-]+)\/([a-z0-9-]+)\/?$/;
 
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(cache){
-    return cache.add(new Request("/", { cache: "reload" }));
+    /* The front page must be kept. The manifest and the icons are kept if they are there. */
+    return cache.add(new Request("/", { cache: "reload" })).then(function(){
+      return Promise.all(OWN.map(function(path){ return cache.add(path).catch(function(){}); }));
+    });
   }).then(function(){ return self.skipWaiting(); }));
 });
 

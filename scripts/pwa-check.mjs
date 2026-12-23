@@ -5,7 +5,7 @@
 //     The manifest names the site's own icons and starts at the front page.
 //   - With the network gone: the front page, a lesson and a program opened
 //     before all load. A program never opened loads too, and a drill's address
-//     lands on its card.
+//     lands on its card. The manifest is kept too.
 //   - With the network back, a page is asked for again, so a deploy shows.
 //   - Opened as a file there is no manifest, no service worker and no request.
 //
@@ -97,6 +97,9 @@ try {
     await page.waitForSelector(`#drill-${drill.split('/')[1]}`, { timeout: 8000 }).catch(() => fail(name, 'a drill\'s address does not reach its card with no network'));
     if (!page.url().endsWith(`/p/draw/#drill-${drill.split('/')[1]}`)) fail(name, `a drill's address ended at ${page.url()}`);
     if ((await active()) !== 'draw') fail(name, 'a drill\'s address did not open its program');
+
+    const kept = await page.evaluate(() => fetch('/manifest.webmanifest').then((r) => r.ok && r.json()).then((m) => m && m.name).catch(() => null));
+    if (kept !== 'TORRELD') fail(name, 'the manifest is not kept for a time with no network');
 
     // The network is back: the page is asked for again.
     down = false;
