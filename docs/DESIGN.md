@@ -37,7 +37,7 @@ Shape: a single flame path filled with a bottom-to-top linear gradient (`#ff5a12
 
 The locked SVG source lives in two places:
 - The `FAVICON_SVG` constant in `build.py` (single-line, inlined as a `data:` URI into `dist/index.html` and written to `dist/favicon.svg`)
-- `src/framework/og-template.svg` (the definitions; `build.py` places it, small beside the wordmark on program and drill cards, large on the site's own)
+- `src/framework/og-template.svg` (the definitions; `build.py` places it, small at the top of program and drill cards, large above the wordmark on the site's own)
 
 OG card color tokens: void background `#0a0d0e`, amber rule `#ffb02e` (8px horizontal bar at the top), type set in DejaVu Sans / DejaVu Sans Mono for deterministic rasterization across environments.
 

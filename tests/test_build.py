@@ -1,4 +1,6 @@
+import html
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -87,22 +89,52 @@ class TestShareImages(unittest.TestCase):
     def test_drill_shows_the_par_as_the_timer_does(self):
         out = build.og_drill("Stage planning", "A & <b>", {"mode": "circuit", "par": "3", "reps": "4"})
         self.assertIn(">3.00<", out)
-        self.assertIn(">4 reps<", out)
+        self.assertIn(">seconds par, 4 reps<", out)
         self.assertIn("A &amp; &lt;b&gt;", out)
 
     def test_a_single_rep_is_not_a_set(self):
         out = build.og_drill("Draw", "Draw", {"mode": "par", "par": "1.2", "reps": "1"})
         self.assertNotIn("reps", out)
 
-    def test_long_names_shrink(self):
-        self.assertEqual(build._fit("Draw", 104), 104)
-        self.assertLess(build._fit("Reload on a tightening clock", 104), 60)
+    def test_every_picture_stays_inside_the_middle_square(self):
+        # A chat app shows only that square: x 285 to 915 of 1200.
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        packs = os.path.join(root, "src", "packs")
+        pictures = {"default": build.og_default()}
+        for name in os.listdir(packs):
+            with open(os.path.join(packs, name), encoding="utf-8") as fh:
+                text = fh.read()
+            meta = build.extract_pack_meta(text, name[:-3])
+            pictures[name] = build.og_pack(meta["name"], meta["symptom"])
+            for d in build.extract_drills(text):
+                pictures[name + d["slug"]] = build.og_drill(meta["name"], d["title"], d["timer"])
+        self.assertGreater(len(pictures), 60)
+        for name, svg in pictures.items():
+            # Rows by height: none may reach into the next, nor into the flame.
+            y, scale = re.search(r"translate\([\d.]+ ([\d.]+)\) scale\(([\d.]+)\)", svg).groups()
+            below = float(y) + 100 * float(scale)
+            rows = {(float(re.search(r' y="([\d.]+)"', t).group(1)),
+                     float(re.search(r'font-size="([\d.]+)"', t).group(1)))
+                    for t in re.findall(r"<text [^>]*>", svg)}
+            for base, size in sorted(rows):
+                self.assertGreaterEqual(base - size * 0.76, below, name)
+                below = base + size * 0.2
+            for attrs, body in re.findall(r"<text ([^>]*)>(.*?)</text>", svg):
+                self.assertIn('text-anchor="middle"', attrs)
+                size = float(re.search(r'font-size="([\d.]+)"', attrs).group(1))
+                space = float((re.search(r'letter-spacing="([\d.]+)"', attrs) or [0, 0])[1])
+                n = len(html.unescape(re.sub(r"<[^>]+>", "", body)))
+                # Average advance of the faces: mono 0.602, bold 0.67, regular 0.56.
+                wide = 0.602 if "Mono" in attrs else 0.67 if 'weight="700"' in attrs else 0.56
+                self.assertLessEqual(n * (size * wide + space), 630, name + ": " + body)
+                self.assertLess(float(re.search(r' y="([\d.]+)"', attrs).group(1)), 610, name)
 
 
 class TestDrillPage(unittest.TestCase):
     def setUp(self):
         drill = build.extract_drills(PACK)[0]
-        self.html = build.render_stub("stage-planning", "Stage planning", drill, "https://torreld.urdr.dev")
+        self.html = build.render_stub("stage-planning", "Stage planning", drill, "https://torreld.urdr.dev",
+                                      "https://torreld.urdr.dev/og/stage-planning/chunk-and-anchor.png")
 
     def test_its_own_address_and_image(self):
         for tag in ('<link rel="canonical" href="https://torreld.urdr.dev/p/stage-planning/chunk-and-anchor/">',
@@ -148,13 +180,15 @@ class TestFaviconAndHead(unittest.TestCase):
         self.assertIn("%3C", uri)
 
     def test_render_head_has_icon_and_default_og(self):
-        head = build.render_head("data:image/svg+xml,FAKE", "https://torreld.urdr.dev")
+        head = build.render_head("data:image/svg+xml,FAKE", "https://torreld.urdr.dev",
+                                 "https://torreld.urdr.dev/og/default.png")
         self.assertIn('rel="icon" type="image/svg+xml" href="data:image/svg+xml,FAKE"', head)
         self.assertIn('<meta property="og:image" content="https://torreld.urdr.dev/og/default.png">', head)
         self.assertIn('name="twitter:card" content="summary_large_image"', head)
 
     def test_render_head_for_a_program(self):
         head = build.render_head("x", "https://torreld.urdr.dev",
+                                 "https://torreld.urdr.dev/og/reloads.png",
                                  {"id": "reloads", "title": "Reloads & more", "description": "d"})
         self.assertIn('<link rel="canonical" href="https://torreld.urdr.dev/p/reloads/">', head)
         self.assertIn('content="https://torreld.urdr.dev/og/reloads.png"', head)
@@ -212,7 +246,7 @@ class TestBuildIntegration(unittest.TestCase):
     def test_stub_has_absolute_og_image(self):
         html = self._read("p", "reloads", "index.html")
         self.assertIn(
-            '<meta property="og:image" content="https://torreld.urdr.dev/og/reloads.png">',
+            '<meta property="og:image" content="https://torreld.urdr.dev/og/reloads.png?v=',
             html,
         )
 
@@ -298,7 +332,7 @@ class TestBuildIntegration(unittest.TestCase):
     def test_stub_has_absolute_og_image(self):
         html = self._read("p", "reloads", "index.html")
         self.assertIn(
-            '<meta property="og:image" content="https://torreld.urdr.dev/og/reloads.png">',
+            '<meta property="og:image" content="https://torreld.urdr.dev/og/reloads.png?v=',
             html,
         )
 

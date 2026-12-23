@@ -35,7 +35,7 @@ for dir in "${packs[@]}"; do
   for drill in "$dir"*/; do
     path="$pid/$(basename "$drill")"
     grep -q "https://torreld.urdr.dev/og/" "$drill/index.html" || err "$path missing absolute og:image"
-    img=$(grep -o 'property="og:image" content="[^"]*"' "$drill/index.html" | sed 's/.*urdr.dev//; s/"$//')
+    img=$(grep -o 'property="og:image" content="[^"]*"' "$drill/index.html" | sed 's/.*urdr.dev//; s/[?"].*$//')
     [ -s "$DIST$img" ] || err "missing $DIST$img, the image of $path"
   done
 done

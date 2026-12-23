@@ -44,7 +44,7 @@ for (const f of readdirSync(join(DIST, 'p'), { recursive: true }).filter((x) => 
   const at = `${SITE}/p/${String(f).replace(/index\.html$/, '')}`;
   if (tag(html, 'og:url') === at && seen.has(tag(html, 'og:image'))) fail(at, 'shares its image with another page');
   seen.set(tag(html, 'og:image'), at);
-  const svg = join(DIST, tag(html, 'og:image').replace(SITE, '').replace(/png$/, 'svg'));
+  const svg = join(DIST, tag(html, 'og:image').replace(SITE, '').replace(/png\?v=[0-9a-f]{8}$/, 'svg'));
   if (!existsSync(svg)) fail(at, 'names an image that is not there');
   if (!tag(html, 'og:title') || !tag(html, 'og:description')) fail(at, 'has no title or description');
 }

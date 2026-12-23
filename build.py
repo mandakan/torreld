@@ -139,70 +139,83 @@ def extract_drills(text: str) -> list:
     return drills
 
 
-# ---- Share images. Sizes are estimates of the DejaVu faces the build machine
-# draws with; the factors are wide enough that no text reaches the edge.
+# ---- Share images. Many chat apps cut the middle square out of the 1200x630
+# picture, so everything sits centred inside it (SAFE wide). Sizes are estimates
+# of the DejaVu faces the build machine draws with; tests hold them to the square.
 _SANS = 'font-family="DejaVu Sans, Helvetica, sans-serif"'
 _MONO = 'font-family="DejaVu Sans Mono, monospace"'
-_WIDTH = 1040
+_MID = 600
+SAFE = 580
 
 
-def _text(x, y, s, size, fill, family=_SANS, weight=400, extra="") -> str:
-    return (f'<text x="{x}" y="{y}" {family} font-size="{size}" font-weight="{weight}" '
-            f'fill="{fill}"{extra}>{escape_xml(s)}</text>')
+def _text(y, s, size, fill, family=_SANS, weight=400, extra="") -> str:
+    return (f'<text x="{_MID}" y="{y}" text-anchor="middle" {family} font-size="{size}" '
+            f'font-weight="{weight}" fill="{fill}"{extra}>{escape_xml(s)}</text>')
 
 
-def _fit(s: str, largest: int, width: int = _WIDTH, factor: float = 0.7) -> int:
-    """The largest font size, up to `largest`, at which s fits the width."""
-    return min(largest, int(width / (factor * max(1, len(s)))))
+def _rows(s: str, size: int, factor: float) -> list:
+    return textwrap.wrap(s, int(SAFE / (size * factor)), break_on_hyphens=False,
+                         break_long_words=False)
 
 
-def _paragraph(x, y, s, size, fill, width=_WIDTH, factor=0.58) -> str:
-    rows = textwrap.wrap(s, int(width / (size * factor)), break_on_hyphens=False)
-    return "".join(_text(x, round(y + i * size * 1.28), r, size, fill)
+def _title(s: str, middle: int, one: int, two: int) -> str:
+    """Centred around the height `middle`: one row while it stays large (up to
+    `one`), otherwise two rows of even length (up to `two`)."""
+    rows = [s]
+    size = min(one, int(SAFE / (len(s) * 0.7)))
+    if size < 56 and " " in s:
+        words = s.split(" ")
+        rows = min(([" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))),
+                   key=lambda r: max(map(len, r)))
+        size = min(two, int(SAFE / (max(map(len, rows)) * 0.7)))
+    first = middle + size * 0.36 - (len(rows) - 1) * size * 0.56
+    return "".join(_text(round(first + i * size * 1.12), r, size, "#dce3e5", weight=700)
                    for i, r in enumerate(rows))
 
 
-def _flame(x, y, scale) -> str:
-    return (f'<g transform="translate({x} {y}) scale({scale})">'
+def _paragraph(y, s, size, fill) -> str:
+    return "".join(_text(round(y + i * size * 1.3), r, size, fill)
+                   for i, r in enumerate(_rows(s, size, 0.58)))
+
+
+def _flame(y, scale) -> str:
+    return (f'<g transform="translate({_MID - 48 * scale} {y}) scale({scale})">'
             '<rect width="100" height="100" fill="url(#f)" mask="url(#t)"/></g>')
 
 
-def _wordmark(x, y) -> str:
-    return (f'<text x="{x}" y="{y}" {_MONO} font-size="34" letter-spacing="8" font-weight="700">'
+def _wordmark(y, size=34) -> str:
+    # The spacing after the last letter would pull the word off centre.
+    return (f'<text x="{_MID + size * 0.12}" y="{y}" text-anchor="middle" {_MONO} font-size="{size}" '
+            f'letter-spacing="{size * 0.24}" font-weight="700">'
             '<tspan fill="#ffb02e">TORR</tspan><tspan fill="#dce3e5">ELD</tspan></text>')
 
 
 def _eyebrow(y, s) -> str:
-    return _text(82, y, s.upper(), 26, "#ffb02e", _MONO, 700, ' letter-spacing="5"')
+    return _text(y, s.upper(), 26, "#ffb02e", _MONO, 700, ' letter-spacing="4"')
 
 
 def og_default() -> str:
-    return (_flame(885, 145, 3.4) + _wordmark(80, 150)
-            + _text(80, 340, "Dry fire", 104, "#dce3e5", weight=700)
-            + _text(80, 420, "Drills with a shot timer", 44, "#b9c3c6"))
+    return (_flame(50, 3.2) + _wordmark(462, 84)
+            + _text(540, "Dry fire with a shot timer", 38, "#b9c3c6"))
 
 
 def og_pack(name: str, symptom: str) -> str:
-    return (_flame(62, 48, 0.95) + _wordmark(168, 112)
-            + _text(80, 290, name, _fit(name, 104), "#dce3e5", weight=700)
-            + _eyebrow(380, "Run this if")
-            + _paragraph(80, 444, symptom, 46, "#b9c3c6"))
+    return (_flame(36, 1.3) + _title(name, 254, 92, 64)
+            + _eyebrow(368, "Run this if")
+            + _paragraph(424, symptom, 38, "#b9c3c6"))
 
 
 def og_drill(pack_name: str, title: str, timer: dict) -> str:
     """The par as the timer shows it, with the reps when the drill has a set."""
     par = f"{float(timer['par']):.2f}"
-    x = 68 + round(190 * 0.602 * len(par)) + 36
-    read = _text(68, 540, par, 190, "#ffb02e", _MONO, 700)
+    size = min(220, int(SAFE / (0.602 * len(par))))
+    read = _text(494, par, size, "#ffb02e", _MONO, 700)
     glow = read.replace("<text", '<text filter="url(#g)" opacity=".55"', 1)
-    circuit = timer.get("mode") == "circuit"
-    out = (_flame(62, 48, 0.95) + _wordmark(168, 112) + _eyebrow(218, pack_name)
-           + _text(80, 320, title, _fit(title, 100), "#dce3e5", weight=700)
-           + glow + read
-           + _text(x, 470 if circuit else 500, "seconds par", 38, "#b9c3c6", _MONO))
-    if circuit:
-        out += _text(x, 526, timer["reps"] + " reps", 38, "#b9c3c6", _MONO)
-    return out
+    under = "seconds par"
+    if timer.get("mode") == "circuit":
+        under += ", " + timer["reps"] + " reps"
+    return (_flame(24, 0.8) + _eyebrow(146, pack_name) + _title(title, 236, 84, 60)
+            + glow + read + _text(572, under, 34, "#b9c3c6", _MONO))
 
 
 def favicon_data_uri(svg: str) -> str:
@@ -230,7 +243,12 @@ def _social(title: str, desc: str, url: str, img: str) -> str:
     )
 
 
-def render_head(favicon_uri: str, origin: str, meta: "dict | None" = None) -> str:
+def image_url(origin: str, path: str, svg: str) -> str:
+    """The version makes a chat app that kept an older picture fetch the new one."""
+    return origin + "/og/" + path + ".png?v=" + hashlib.sha256(svg.encode()).hexdigest()[:8]
+
+
+def render_head(favicon_uri: str, origin: str, img: str, meta: "dict | None" = None) -> str:
     """Head of the app: the site's own, or a program's when meta is given."""
     icons = (
         '<link rel="icon" type="image/svg+xml" href="' + favicon_uri + '">\n'
@@ -241,13 +259,13 @@ def render_head(favicon_uri: str, origin: str, meta: "dict | None" = None) -> st
     )
     if meta is None:
         return icons + _social("TORRELD - dry-fire training", escape_xml(SITE_DESCRIPTION),
-                               origin + "/", origin + "/og/default.png")
+                               origin + "/", img)
     pid = escape_xml(meta["id"])
     return icons + _social(escape_xml(meta["title"]), escape_xml(meta["description"]),
-                           origin + "/p/" + pid + "/", origin + "/og/" + pid + ".png")
+                           origin + "/p/" + pid + "/", img)
 
 
-def render_stub(pack_id: str, pack_name: str, drill: dict, origin: str) -> str:
+def render_stub(pack_id: str, pack_name: str, drill: dict, origin: str, img: str) -> str:
     """A drill's address: its own preview, then on to its card in the program."""
     path = pack_id + "/" + drill["slug"]
     title = escape_xml(drill["title"] + " - " + pack_name)
@@ -262,7 +280,7 @@ def render_stub(pack_id: str, pack_name: str, drill: dict, origin: str) -> str:
         '<title>' + title + ' - TORRELD</title>\n'
         '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
         + _social(title, escape_xml(drill["why"]), origin + "/p/" + path + "/",
-                  origin + "/og/" + path + ".png") + '\n'
+                  img) + '\n'
         # Ids and slugs are [a-z0-9-] only, so they are safe inside the string.
         '<script>location.replace("' + to + '" + location.search + "' + anchor + '");</script>\n'
         '</head>\n'
@@ -419,7 +437,15 @@ def main() -> int:
         .replace("<!-- INJECT:FRAMEWORK -->", framework)
     )
     icon = favicon_data_uri(FAVICON_SVG)
-    out = base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN))
+
+    og_template = read(SRC / "framework" / "og-template.svg")
+    images = {}
+
+    def picture(path: str, body: str) -> str:
+        images[path] = og_template.replace("{{BODY}}", body)
+        return image_url(SITE_ORIGIN, path, images[path])
+
+    out = base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN, picture("default", og_default())))
 
     blocks = re.findall(r"<script>(.*?)</script>", out, re.S)
     if len(blocks) != 1 or "<script" in out.replace("<script>", "", 1):
@@ -436,7 +462,6 @@ def main() -> int:
     (DIST / "index.html").write_text(out, encoding="utf-8")
 
     # ---- favicon + OG + per-pack share stubs ----
-    og_template = read(SRC / "framework" / "og-template.svg")
     og_dir = DIST / "og"
     for old in (og_dir, DIST / "p"):   # no page left behind by a renamed drill
         shutil.rmtree(old, ignore_errors=True)
@@ -446,7 +471,6 @@ def main() -> int:
     rasterize(DIST / "favicon.svg", DIST / "apple-touch-icon.png", 180, 180,
               background="#0a0d0e")
 
-    images = {"default": og_default()}
     title_tag = re.search(r"<title>.*?</title>", base).group(0)
 
     def emit(path: str, page: str):
@@ -459,16 +483,16 @@ def main() -> int:
         stem = pathlib.Path(p).stem
         meta = extract_pack_meta(read(pathlib.Path(p)), stem)
         name = plain_text(meta["name"])
-        images[stem] = og_pack(name, meta["symptom"])
+        img = picture(stem, og_pack(name, meta["symptom"]))
         # A program's address serves the app itself: a reload stays in place
         # and a copied address carries the program's own preview.
         emit(stem, with_policy(
-            base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN, meta))
+            base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN, img, meta))
             .replace(title_tag, "<title>" + meta["document_title"] + "</title>", 1)))
         for d in drills[stem]:
             path = stem + "/" + d["slug"]
-            images[path] = og_drill(name, d["title"], d["timer"])
-            by_path[path] = render_stub(stem, name, d, SITE_ORIGIN)
+            img = picture(path, og_drill(name, d["title"], d["timer"]))
+            by_path[path] = render_stub(stem, name, d, SITE_ORIGIN, img)
             emit(path, by_path[path])
     for old, new in links.items():
         if new:
@@ -477,7 +501,7 @@ def main() -> int:
     def draw(item):
         svg_path = og_dir / (item[0] + ".svg")
         svg_path.parent.mkdir(parents=True, exist_ok=True)
-        svg_path.write_text(og_template.replace("{{BODY}}", item[1]), encoding="utf-8")
+        svg_path.write_text(item[1], encoding="utf-8")
         rasterize(svg_path, svg_path.with_suffix(".png"), 1200, 630)
 
     with ThreadPoolExecutor(4) as pool:

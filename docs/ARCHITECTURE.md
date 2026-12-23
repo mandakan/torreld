@@ -71,7 +71,7 @@ On the site a program lives at `/p/<id>/` and a drill at `/p/<id>/<drill>/`. A c
 1. `extract_pack_meta` reads each pack's `name`, `documentTitle`, `symptom` and optional `share` block by first-match regex, and `extract_drills` finds every drill by its `timer` and `label`. `scripts/share-check.mjs` compares what they found with what the packs register.
 2. `dist/p/<id>/index.html` is the app with that program's head. It is not a redirect, so a reload keeps its history entry and place, and an address copied from the bar has the right preview.
 3. `dist/p/<id>/<drill>/index.html` (`render_stub`) holds the drill's preview and goes on to `/p/<id>/#drill-<drill>`. A server never sees the part after `#`, which is why a drill needs an address of its own. The card it lands on links to the safety steps above it.
-4. `og_default`, `og_pack` and `og_drill` draw the body of `src/framework/og-template.svg`: a drill shows its par as the timer does, a program its `symptom`. `rsvg-convert` turns each into a 1200x630 PNG when present.
+4. `og_default`, `og_pack` and `og_drill` draw the body of `src/framework/og-template.svg`: a drill shows its par as the timer does, a program its `symptom`. Many chat apps show only the middle square (630 of the 1200 wide), so everything is centred inside it; a test holds every picture to that and to rows that do not touch. `rsvg-convert` turns each into a 1200x630 PNG when present. The address ends in `?v=` and a hash of the drawing, so an app that kept an older picture fetches the new one.
 5. `src/share-links.txt` lists every address that has been live. `check_links` stops the build when one would break.
 
 The Share button (`share.js`) opens the phone's own share sheet, and copies the link on a computer. TV mode hides it.
