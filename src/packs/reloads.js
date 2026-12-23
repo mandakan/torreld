@@ -86,22 +86,22 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Seats land differently rep to rep and the times bounce.",
-              cause: "The carrier index isn't repeatable yet, so there's no base to speed up.",
-              fix: "Regress to <strong>Eyes-on-the-mag</strong> to rebuild the look-in, then re-add the index.",
+              sign: "The magazine goes in differently each rep, and your times jump up and down.",
+              cause: "The hand does not take the magazine the same way yet, so there is nothing steady to speed up.",
+              fix: "Go back to <strong>Eyes-on-the-mag</strong> until the look-in holds. Then return here and add the index.",
               regressTo: "Eyes-on-the-mag"
             },
             biases: [
               {
-                sign: "Mag fumbles or misses the seat.",
-                cause: "Gripping the base pad and pushing, instead of indexing off the front of the mag.",
-                fix: "Index finger flat on the front edge of the mag, thumb on its body, until you feel the toe land square against the back wall.",
+                sign: "You fumble the magazine, or it misses the magwell.",
+                cause: "The hand holds the bottom of the magazine and pushes, with no finger along the front to steer it.",
+                fix: "Index finger flat along the front of the magazine, thumb on its side. Check: you feel its top meet the back wall of the magwell.",
                 ref: "Charlie Delta Academy"
               },
               {
-                sign: "Mag hits the front strap or the side of the well.",
-                cause: "Arriving off-angle: the mag reaches the well before the eye does.",
-                fix: "Look into the well first; send the mag toe to the back wall."
+                sign: "The magazine hits the front or the side of the magwell.",
+                cause: "It gets there at an angle, before your eyes do.",
+                fix: "Look into the magwell first, then send the top of the magazine to the back wall. Five in a row without touching the edge."
               }
             ]
           },
@@ -120,15 +120,15 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The look-in is hit or miss: some reps you catch the well, some you don't.",
-              cause: "You're running faster than the eye can settle on the magwell.",
-              fix: "No drill sits below this one. Halve the speed, and add pace back only after 10 straight reps where you feel the seat with the eye still on the well."
+              sign: "On some reps you see the magazine go in, on others you don't.",
+              cause: "The hands go faster than your eyes can settle on the magwell.",
+              fix: "Halve the speed. Go faster again after ten reps in a row where you felt the magazine lock in while you were still looking at the magwell."
             },
             biases: [
               {
-                sign: "Eyes snap to the target before the mag is committed.",
-                cause: "Vision releases the well early, so the hand finishes without a target.",
-                fix: "Release the eye to the aim point only after you feel the seat."
+                sign: "Your eyes go back to the target before the magazine is in.",
+                cause: "The eyes leave early, so the hand has to finish without them.",
+                fix: "Look up only when you have felt the magazine lock in. Check: five reps in a row where you saw it go all the way in."
               }
             ]
           },
@@ -146,16 +146,16 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Seat, press-out and shot land in a different order each time.",
-              cause: "The isolated index and look-in haven't fused; under the shot they come apart.",
-              fix: "Regress to <strong>Index-and-insert</strong> to groove the eye and the index before adding the shot.",
+              sign: "Magazine, way back up and press follow each other on some reps and collide on others.",
+              cause: "The parts work one by one, but not yet together with a shot at the end.",
+              fix: "Go back to <strong>Index-and-insert</strong> until ten reps in a row count. Then add the shot again.",
               regressTo: "Index-and-insert"
             },
             biases: [
               {
-                sign: "Eyes jump to the target ahead of the seat.",
-                cause: "First-shot urgency pulls vision off the well early.",
-                fix: "Let the dot move to the target only after you feel the seat."
+                sign: "Your eyes go to the target before the magazine is in.",
+                cause: "You are in a hurry to shoot, and the eyes leave the magwell first.",
+                fix: "Look up only when you have felt the magazine lock in. The gun follows your eyes to the mark."
               }
             ]
           },
@@ -174,21 +174,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Sometimes the seat lands before the foot, sometimes after.",
-              cause: "The reload isn't repeatable enough to overlap the movement; it breaks when the body moves.",
-              fix: "Regress to <strong>Reload + 1</strong> to rebuild the static seat before adding movement.",
+              sign: "Sometimes the magazine is in before your foot lands, sometimes after.",
+              cause: "The reload is not steady enough yet to do while the feet move.",
+              fix: "Go back to <strong>Reload + 1</strong> and stand still until ten reps in a row count. Then add the steps again.",
               regressTo: "Reload + 1"
             },
             biases: [
               {
-                sign: "Eyes go to the next position before the mag is seated.",
-                cause: "Vision leads the feet instead of finishing the well.",
-                fix: "Release the eye to the next aim point only after you feel the seat."
+                sign: "Your eyes go to the next spot before the magazine is in.",
+                cause: "The feet are on their way, and the eyes follow them.",
+                fix: "Keep your eyes on the magwell until you feel the magazine lock in. Then look at the next mark."
               },
               {
-                sign: "The seat lands after the foot; the reload is paid for twice.",
-                cause: "The insert started late: the mag didn't move as you left the position.",
-                fix: "Start the mag toward the well as you leave; seat it before the foot arrives."
+                sign: "The magazine goes in after your foot has landed, every time.",
+                cause: "The hand starts too late: you had left before it went for the magazine.",
+                fix: "Reach for the magazine as you leave. It should be in before your foot lands, five reps in a row."
               }
             ]
           },
@@ -207,21 +207,21 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "As the par tightens, the look-in passes and fails at random; no stable ceiling.",
-              cause: "The look-in and the index aren't grooved enough to hold under speed.",
-              fix: "Regress to <strong>Reload + 1</strong> to re-groove the sequence, then bring the clock back.",
+              sign: "As the par gets shorter, the look-in holds on some reps and fails on others, at random.",
+              cause: "The look-in and the index are not steady enough yet for this speed.",
+              fix: "Go back to <strong>Reload + 1</strong> until ten reps in a row count, then start the clock again from par 2.0.",
               regressTo: "Reload + 1"
             },
             biases: [
               {
-                sign: "The eye releases the well early under the clock.",
-                cause: "Speed pressure pulls vision off the magwell before contact.",
-                fix: "Keep the eye on the well to the seat; if it can't hold, back the par off one step."
+                sign: "When the clock gets tight, your eyes leave the magwell early.",
+                cause: "The hurry pulls your eyes to the target before the magazine is in.",
+                fix: "Keep your eyes on the magwell until you feel the magazine lock in. If you can't, make the par 0.1&nbsp;s longer."
               },
               {
-                sign: "The mag drifts into the front or side of the well as pace climbs.",
-                cause: "The index loosens under speed and the mag arrives off-angle.",
-                fix: "Index the front edge of the mag, not the base pad, and send the toe to the back wall.",
+                sign: "As you go faster, the magazine hits the front or the side of the magwell.",
+                cause: "The hand takes the magazine less carefully, so it arrives at an angle.",
+                fix: "Take the magazine with the index finger along the front, not by the bottom. Send its top to the back wall of the magwell.",
                 ref: "Charlie Delta Academy"
               }
             ]

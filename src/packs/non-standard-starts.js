@@ -92,25 +92,25 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "Each rep the dot lands on a new part of the first plate; hits scatter instead of clustering.",
-              cause: "No repeatable one-handed base: stance and grip change each rep, so there's nothing for the dot to arrive into.",
-              fix: "No drill sits below this one. Halve the speed and rebuild one clean platform at a time until the dot lands on the same point rep after rep."
+              sign: "The dot lands on a new part of the first steel each rep.",
+              cause: "You sit and hold the gun a little differently each time, so the gun has no fixed place to arrive.",
+              fix: "Halve the speed. Sit the same way and take the same grip, until the dot lands on the same point five reps in a row."
             },
             biases: [
               {
-                sign: "The dot settles low on the plate every rep; you dip your head or eyes to find it.",
-                cause: "The gun stops short of the eye line, so the dot shows low. A trajectory error, not a grip tell.",
-                fix: "Drive the gun up until the dot drops into view on the point. Eyes stay on the plate; bring the dot to them."
+                sign: "The dot stops low every rep, and you lower your head to find it.",
+                cause: "The gun stops before it is all the way up in line with your eye. The grip is fine.",
+                fix: "Bring the gun up until the dot is on the point. Your head and eyes stay where they are."
               },
               {
-                sign: "The gun arrives and the eyes hunt the dot in the glass before the shot breaks.",
-                cause: "Vision isn't leading - the eyes search the optic instead of holding the target.",
-                fix: "Lock the eye on one exact point on the plate <em>before</em> the gun moves; hold it through the shot. A flick into the glass: the rep doesn't count."
+                sign: "The gun is up, and you search the window for the dot before you press.",
+                cause: "Your eyes went to the sight and left the steel.",
+                fix: "Look at one exact point on the steel <em>before</em> the gun moves, and until you have pressed. A glance at the sight: the rep doesn't count."
               },
               {
-                sign: "The eyes leave for the next plate before this shot breaks; steel gets chased, not called.",
-                cause: "Vision runs ahead of the platform, so the gun is still settling when you break.",
-                fix: "Hold the eye on the point until the hit is called, then send the eye to the next point and let the gun follow it."
+                sign: "Your eyes go to the next steel before you have pressed on this one.",
+                cause: "The eyes are ahead of the gun, so you press while it is still moving.",
+                fix: "Stay with your eyes on the point until you can say where the shot went. Then look at the next steel and let the gun follow."
               }
             ]
           },
@@ -130,26 +130,26 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The draw-and-rack differs every rep: a new hand path, a new rack timing, the dot somewhere new.",
-              cause: "No repeatable firing grip for the draw to deliver into, so each rep improvises.",
-              fix: "Regress to <strong>One-handed steel</strong> to groove the strong-hand platform the draw has to arrive into, then rebuild the draw onto it.",
+              sign: "Every draw is different: the path of the hand, the moment you rack, where the dot lands.",
+              cause: "The firing grip changes each rep, so nothing after it can repeat.",
+              fix: "Go back to <strong>One-handed steel</strong> until the dot lands on the same point with one hand. Then add the draw and the rack.",
               regressTo: "One-handed steel (Stage 3)"
             },
             biases: [
               {
-                sign: "Rep after rep you move just before the beep; the foot leaves the mark early.",
-                cause: "You're reacting to the expected buzzer, not the buzzer.",
-                fix: "Hold on the mark, eyes on the first target, until the beep. Let the sound start the draw."
+                sign: "You move just before the beep, and the foot leaves the mark early.",
+                cause: "You guess when the beep will come and start on the guess.",
+                fix: "Stand still with your eyes on the first target until you hear the beep. Five starts in a row after the sound, then speed again."
               },
               {
-                sign: "The firing grip shifts during the overhand rack and gets fixed on the way up, every rep.",
-                cause: "The firing grip isn't set before the rack, so the support-hand rack disrupts it.",
-                fix: "Set the firing grip first, then rack and send the gun to the eye line as one motion. Cue the gun's path to the target."
+                sign: "The firing hand shifts when you rack, and you fix the grip on the way up.",
+                cause: "The firing grip was not finished before the support hand took the slide.",
+                fix: "Take the full firing grip first. Then rack and bring the gun up in one motion. Check: no change to the grip in five reps."
               },
               {
-                sign: "The dot arrives low after the rack, the same amount every rep.",
-                cause: "The gun stops short of the eye line coming out of the rack.",
-                fix: "Drive the gun up until the dot drops into view on the target. Eyes stay on the target; bring the dot to them."
+                sign: "The dot stops low after the rack, about as much every rep.",
+                cause: "The gun stops before it is all the way up in line with your eye.",
+                fix: "Continue up after the rack until the dot is on the target. Your eyes stay on the target the whole way."
               }
             ]
           },
@@ -170,26 +170,26 @@ registerPack({
           ],
           read: {
             gate: {
-              sign: "The pick-up-load-grip flow differs every rep: grip built in a new order, the dot somewhere new.",
-              cause: "The flow isn't grooved onto a repeatable firing grip, so each rep re-solves the load.",
-              fix: "Regress to <strong>One-handed steel</strong> to build a firing grip you can recreate blind, then layer the load onto it.",
+              sign: "Every start is different: the order you pick up, load and grip, and where the dot lands.",
+              cause: "The firing grip changes each rep, so you have to solve the loading again every time.",
+              fix: "Go back to <strong>One-handed steel</strong> until your hand finds the same firing grip without looking. Then add the table and the loading.",
               regressTo: "One-handed steel (Stage 3)"
             },
             biases: [
               {
-                sign: "The eyes ride the gun up from the table instead of already being on the target.",
-                cause: "Vision follows the hands through the load and never gets back downrange first.",
-                fix: "Lock the eyes on the first target before the hands move; back on it the instant the grip is set. Followed the gun off the table? The rep doesn't count."
+                sign: "Your eyes follow the gun up from the table.",
+                cause: "The eyes went down to the hands and stayed with them.",
+                fix: "Look at the first target before your hands move, and again as soon as the grip is right. Eyes that follow the gun up: the rep doesn't count."
               },
               {
-                sign: "The grip comes off the table loose and gets re-gripped on presentation, rep after rep.",
-                cause: "The firing grip is built only well enough to lift the gun, not to its reference.",
-                fix: "Build the grip to the same contact <em>during</em> the load, reference set before the gun leaves the table."
+                sign: "The grip is loose when the gun leaves the table, and you change it on the way up.",
+                cause: "You took hold only well enough to lift the gun.",
+                fix: "Take the full firing grip <em>while</em> you load. It should be finished before the gun leaves the table."
               },
               {
-                sign: "The dot arrives low or off the point on presentation, consistently.",
-                cause: "The gun is driven up out of the load without settling to the eye line.",
-                fix: "Present until the dot drops into view on the target. Drive the dot to the eye; don't lift and hope."
+                sign: "The dot stops low, or beside the point, every time.",
+                cause: "The gun goes up in a hurry after loading and stops before it is in line with your eye.",
+                fix: "Bring the gun up until the dot is on the target. Your head stays still, and the gun comes to your eye."
               }
             ]
           },
