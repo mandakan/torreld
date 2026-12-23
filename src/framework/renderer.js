@@ -615,9 +615,12 @@
     var first = up ? nextCard(up)
       : ran ? '<p class="top-pick"><a class="btn-go top-go" href="?tab=programs" data-tab="programs">Pick a program</a></p>'
       : known ? "" : startCard();
+    /* The list is also a tab; this is the way to it where the eye already is. */
+    var all = ran && !up ? "" : '<p class="top-all"><a href="?tab=programs" data-tab="programs">All programs' +
+      '<span aria-hidden="true"> &rsaquo;</span></a></p>';
     return { hero: ran ? '<h1 class="sr-only">Train</h1><p class="hero-week">' + weekText(Date.now()) + '</p>'
                        : '<h1>Dry fire, with a shot timer</h1>',
-      app: '<section class="landing">' + first + find + renderSafety() +
+      app: '<section class="landing">' + first + all + find + renderSafety() +
         '<div class="hero-device">' + (T.sync ? T.sync.buttonHtml() : "") +
           (T.pwa ? T.pwa.slotHtml() : "") + '</div></section>' };
   }
