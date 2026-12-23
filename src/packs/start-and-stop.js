@@ -4,6 +4,11 @@
  *
  * Doses (reps, rests, sessions a week) are TORRELD's own cautious starting
  * values. No cited study tested this week.
+ *
+ * Par times of Go and stop and Out and back: speed and braking measured over
+ * 5 m (doi 10.5114/jhk/189659) carried over to 3 m, slower for amateurs, plus
+ * about 0.6 s to react and to stand still. Go and stop comes to 2.1 s for the
+ * athletes, 2.4 to 2.7 s for amateurs, and up to 3.2 s at half speed.
  */
 registerPack({
   id: "start-and-stop",
@@ -82,7 +87,7 @@ registerPack({
               }
             ]
           },
-          timer: { mode: "circuit", par: "3.0", dmin: "1.5", dmax: "3.5", reps: "6", rest: "20", floor: "2.0" },
+          timer: { mode: "circuit", par: "3.5", dmin: "1.5", dmax: "3.5", reps: "6", rest: "20", floor: "2.2" },
           label: "Go and stop"
         },
         {
@@ -111,7 +116,7 @@ registerPack({
               }
             ]
           },
-          timer: { mode: "circuit", par: "4.5", dmin: "1.5", dmax: "3.5", reps: "6", rest: "25", floor: "3.2" },
+          timer: { mode: "circuit", par: "5.5", dmin: "1.5", dmax: "3.5", reps: "6", rest: "25", floor: "3.6" },
           label: "Out and back"
         },
         {
@@ -192,7 +197,7 @@ registerPack({
         { map: "Split squat",                       h: "One leg or two works", body: "A review found both make athletes faster, with neither ahead. One leg is chosen here because it needs no barbell." },
         { map: "Start against a pull",              h: "A small extra", body: "Across 66 studies, pulling a load gave a small gain in acceleration, only a little more than ordinary sprints. So it is optional." }
       ],
-      caveat: "<b>Honest limit.</b> We found no study that links leg training to practical shooting scores. Coaches recommend it from experience. Reps, rests and sessions a week are our own cautious starting values."
+      caveat: "<b>Honest limit.</b> We found no study that links leg training to practical shooting scores. Coaches recommend it from experience. Par times, reps, rests and sessions a week are our own estimates."
     },
     references: {
       lane: "SOURCES",
@@ -209,6 +214,7 @@ registerPack({
           tier: "Science (peer-reviewed)",
           items: [
             { src: "Horizontal deceleration - review",              grade: "Review",        body: "What braking asks of the legs: high forces early in each step, up to 2.7 times those of the first steps of a sprint. Legs that can't take them brake worse and risk injury.", links: [{ label: "doi.org (2022)", url: "https://doi.org/10.1007/s40279-022-01693-0" }] },
+            { src: "Five metres, then stop",                       grade: "Test study",    body: "18 male college athletes sprinted five metres and stopped. They reached 5.3&nbsp;m/s and stopped in three metres and one second. Two par times here start from that, with slower legs.", links: [{ label: "doi.org (2025)", url: "https://doi.org/10.5114/jhk/189659" }] },
             { src: "Braking drills in youth handball",             grade: "Controlled trial", body: "39 boys, eight weeks. Those who added braking drills to handball training improved more in turning speed, jumping and repeated sprints.", links: [{ label: "doi.org (2024)", url: "https://doi.org/10.1080/02640414.2024.2356440" }] },
             { src: "Braking drills in youth tennis",               grade: "Small trial",   body: "23 players aged about 13, six weeks. Braking drills in place of some tennis training gave larger gains in sprint and turning speed.", links: [{ label: "doi.org (2026)", url: "https://doi.org/10.5114/biolsport.2026.159558" }] },
             { src: "Jump training in adult women athletes",         grade: "Meta-analysis", body: "Medium gains in sprints over 10, 20 and 30&nbsp;m and a large gain in turning speed.", links: [{ label: "doi.org (2025)", url: "https://doi.org/10.3389/fphys.2025.1633089" }] },

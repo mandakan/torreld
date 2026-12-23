@@ -137,6 +137,9 @@ notes and links. This file is the consolidated list.
   https://www.forcescience.com/2021/09/new-study-grip-strength-and-shooting-performance/
 - Horizontal deceleration review (braking forces against those of a sprint
   start). https://doi.org/10.1007/s40279-022-01693-0
+- Sprinting 5, 10 and 20 m and stopping, tested twice (2025): speed, distance and
+  time to stop. The par times of Go and stop and Out and back are estimated from
+  it. https://doi.org/10.5114/jhk/189659
 - Braking drills in youth handball (2024) and youth tennis (2026).
   https://doi.org/10.1080/02640414.2024.2356440 ,
   https://doi.org/10.5114/biolsport.2026.159558
