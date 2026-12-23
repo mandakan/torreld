@@ -331,6 +331,12 @@ for (const name of engines) {
     if (t1.len !== t0.len + 1) fail(where, 'a tab from Train added no history entry');
     if (t1.focus !== 'programs') fail(where, `the tab pressed lost the focus (${t1.focus})`);
     if (!(await p2.locator('.pcard[data-pack]').count())) fail(where, 'Programs lists no program');
+    // Each row says what the program trains, and then the fault, labelled.
+    const bare = await p2.evaluate(() => [...document.querySelectorAll('.pcard[data-pack]')].filter((a) => {
+      const line = a.querySelector('.pcard-line'), when = a.querySelector('.pcard-if');
+      return !line || !when || !/^Run this if: \S/.test(when.textContent) || !(line.compareDocumentPosition(when) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }).map((a) => a.getAttribute('data-pack')));
+    if (bare.length) fail(where, `rows without what they train and then "Run this if": ${bare.join(', ')}`);
     await p2.locator('#tabs a[data-tab="match"]').click();
     t1 = await tabNow();
     if (t1.tab !== 'match' || t1.len !== t0.len + 1) fail(where, `Programs to Match is not one entry (${JSON.stringify(t1)})`);

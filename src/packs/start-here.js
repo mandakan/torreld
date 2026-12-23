@@ -24,6 +24,7 @@ registerPack({
   documentTitle: "TORRELD - Start here: dry-fire fundamentals",
   kind: "fundamental",
   order: 0,
+  trains: "Practice the four base skills for a week: press, presentation, transition, reload.",
   symptom: "You are new to structured dry fire, or you don't know your fault yet.",
   share: {
     title: "Start here",

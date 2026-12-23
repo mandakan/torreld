@@ -10,6 +10,7 @@ registerPack({
   kind: "fundamental",
   order: 60,
   matchOnly: true,
+  trains: "Press with either hand alone, and switch hands.",
   symptom: "A stage says firing hand only or support hand only, and your sights fall apart.",
   share: {
     title: "One hand",

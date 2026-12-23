@@ -8,6 +8,7 @@ registerPack({
   documentTitle: "TORRELD - Draw dry-fire",
   kind: "fundamental",
   order: 20,
+  trains: "Get your grip in the holster and the sights on the mark.",
   symptom: "Your first shot is late, or you fix your grip after the gun is out.",
   share: {
     title: "Draw",

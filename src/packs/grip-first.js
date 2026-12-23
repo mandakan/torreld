@@ -19,6 +19,7 @@ registerPack({
   name: "Grip-first",
   documentTitle: "TORRELD - Grip-first dry-fire",
   kind: "protocol",
+  trains: "Train a support-hand grip that stays in place when you move.",
   symptom: "The sights aren't where you expect after you move.",
   share: {
     title: "Grip-first dry-fire",

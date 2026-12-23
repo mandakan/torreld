@@ -31,6 +31,7 @@ const SAFETY_ROOM = [
 // Words in a field, tags and entities not counted. A budget is a ceiling,
 // not a target: most strings should sit well under it.
 const BUDGETS = [
+  [/^trains$/, 14],
   [/^symptom$/, 16],
   [/^share\.tagline$/, 8],
   [/^share\.description$/, 16],

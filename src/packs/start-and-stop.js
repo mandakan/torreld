@@ -18,6 +18,7 @@ registerPack({
   order: 60,
   noGun: true,
   matchOnly: true,
+  trains: "Train your legs for quicker first steps and a stop that holds.",
   symptom: "You are slow off the spot and need extra steps to stop.",
   share: {
     title: "Start and stop",

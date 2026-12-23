@@ -10,6 +10,7 @@ registerPack({
   kind: "fundamental",
   order: 50,
   matchOnly: true,
+  trains: "Leave one position on the shot and arrive at the next one aimed.",
   symptom: "You stop at a position and only then start to aim.",
   share: {
     title: "Movement",

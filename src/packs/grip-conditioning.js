@@ -20,6 +20,7 @@ registerPack({
   documentTitle: "TORRELD - Off-range grip conditioning",
   kind: "supplement",
   noGun: true,
+  trains: "Train your hands and forearms for a grip that lasts the whole stage.",
   symptom: "Grip is right on the first array and gone by the last.",
   share: {
     title: "Off-range grip conditioning",

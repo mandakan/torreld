@@ -386,12 +386,10 @@ body.is-landing:not(.is-test):not(.is-calc) .tabs{
   transition:transform var(--dur-quick) var(--ease-enter),color var(--dur-quick) var(--ease-enter);
 }
 .pcard:hover .pcard-arrow{color:var(--amber);transform:translateX(3px)}
-.pcard-symptom{
-  grid-column:1 / -1;
-  color:#c3cccf;
-  font-size:14px;
-  line-height:1.45;
-}
+.pcard-line,.pcard-if{grid-column:1 / -1;line-height:1.45}
+.pcard-line{color:var(--text);font-size:15px}
+.pcard-if{color:var(--muted);font-size:14px}
+.pcard-if b{color:var(--amber-soft);font-weight:600}
 
 /* On the landing there is no drill to time and no pack to leave. */
 body.is-landing{padding-bottom:0}
