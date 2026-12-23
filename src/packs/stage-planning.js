@@ -23,8 +23,8 @@ registerPack({
   symptom: "Your plan evaporates at the buzzer, or you rebuild it mid-stage.",
   share: {
     title: "Stage-planning dry-fire",
-    tagline: "Named, anchored chunks that survive the buzzer",
-    description: "Dry-fire drills to encode a stage in named chunks you can hold and patch under change.",
+    tagline: "A stage plan you can hold on to",
+    description: "Dry-fire drills for turning a stage into a few parts you remember under pressure.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -38,21 +38,21 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire protocol &middot; dynamic pistol shooting",
       title: ["Stage", "in chunks."],
-      lede: "Walk-throughs run 2-5 minutes and 5-12 shooters, L1 club to L3 national, share the bay, so half the time you plan from outside the lane. Plans that survive the buzzer are a few <strong>named, anchored chunks</strong> you encode fast, hold and patch under change.",
+      lede: "You walk the stage, it makes sense, and at the buzzer half of it is gone. A walk-through is 2-5 minutes shared with 5-12 others. A plan lasts better as <strong>a few named parts</strong>, each tied to something you can see.",
       readout: { num: "10.00", label: "par &middot; seconds per chunk" }
     },
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the program",
-      intro: "Stages fall apart when the plan was <em>taken in as one impression</em> instead of indexed chunks; impressions collapse first under the buzzer. The walk-through is too short to plan from scratch, so encoding must be automatic <em>before</em> match day.",
+      intro: "A stage remembered as one picture falls apart at the first mistake. Split by position, one part can fail without taking the rest with it. The walk-through is too short to learn how, so you practise at home.",
       chain: [
-        { root: true, tag: "Root",      title: "Encoding",  body: "No chunking scheme: without entry, anchored engagement, reload spot and exit per position, the plan can't be held under pressure." },
-        {              tag: "Symptom",   title: "Recall",    body: "Order forgotten at the start, reload spot missed, wrong foot at entry, targets that 'weren't there in walk-through.' ~80% from poor encoding." },
-        {              tag: "Secondary", title: "Re-plan",   body: "Can't patch the plan when the stage looks different on the line. Improves once one chunk swaps out without losing the rest." }
+        { root: true, tag: "Root",      title: "Splitting the stage", body: "The stage was never split. Each position needs a way in, targets, a reload spot and a way out." },
+        {              tag: "Symptom",   title: "Remembering it", body: "You forget the order, miss the reload, or meet a target that 'wasn't there in the walk-through'." },
+        {              tag: "Secondary", title: "Changing it", body: "The stage looks different from the line and you redo the whole plan. With parts, you change one." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "Encoding a stage: named positions, eyes-only walk-throughs, real-time PETTLEP imagery, re-encoding under change. A printed WSB, a sketch or a remembered stage will do; no bay needed." },
-        cant: { title: "&#10007; What it doesn't",        body: "Match-day perception: each match's stage still has to be walked. With the encoding automatic, your walk-through time goes to <em>perceiving</em> the stage instead of building a plan." }
+        can:  { title: "&#10003; What dry fire gives",   body: "Splitting a stage, walking it with your eyes, running it in your head, and changing it late. A written stage briefing or a sketch will do." },
+        cant: { title: "&#10007; What it doesn't",        body: "Seeing the real stage. When the splitting goes by itself, the walk-through is free for <em>looking</em>." }
       }
     },
     program: {
@@ -65,7 +65,7 @@ registerPack({
         { n: "Session 04", primary: false, focus: "Planning-only mode",    items: ["Eye walk-through", "PETTLEP rehearsal"] },
         { n: "Session 05", primary: false, focus: "Pressure",              items: ["Chunk-and-anchor", "Re-plan under change"] }
       ],
-      note: "10-15 min/session. A chunk you can't say cleanly doesn't count; reset and run it again. <b>Spend ~70% of the time on Chunk-and-anchor:</b> it attacks the root fault. Keep printed diagrams or WSBs from past matches and <em>rotate the stage each rep;</em> identical reps lose the contextual-interference benefit."
+      note: "10-15 min/session. A part you can't say out loud cleanly doesn't count; run it again. <b>Spend ~70% of the time on Chunk-and-anchor</b>. Keep printed briefings from past matches and <em>change stage each rep</em>: on a stage you know, you remember it instead of planning it."
     },
     drills: {
       lane: "ARM",
@@ -76,7 +76,7 @@ registerPack({
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Encoding &middot; vision" }],
           title: "Chunk-and-anchor",
-          why: "A plan survives the buzzer only when the stage is already split into named, anchored chunks before you reach the line.",
+          why: "A chunk is one position with everything you do there. The anchor is something you will see on the stage that brings it back.",
           steps: [
             "Pick a stage diagram (printed WSB, a stage you have video of, or sketched from memory). Decide position order before the beep.",
             "On the beep, say <em>one</em> position as four slots: ENTRY cue, ENGAGEMENT (target order, one named anchor each: 'T1 head-box, T2 right of T1'), RELOAD (where, or 'no reload here'), EXIT cue.",
@@ -114,7 +114,7 @@ registerPack({
         {
           chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Vision &middot; crowded walk-through" }],
           title: "Eye walk-through",
-          why: "Half the walk-throughs in a busy match keep you out of the bay. Eyes-only is then the most efficient way to plan, a multi-target quiet-eye exercise.",
+          why: "At a busy match you spend half the walk-through outside the bay. Your eyes can still go through the stage, one target at a time.",
           steps: [
             "Stand at the start position or anywhere outside the bay with the targets in view. Build the plan in mind first.",
             "On the beep, lock the eye for ~1&nbsp;s on each aim point in engagement order, one position per rep. At a reload, look at the magwell before the next target.",
@@ -148,7 +148,7 @@ registerPack({
         {
           chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Imagery &middot; integration" }],
           title: "PETTLEP rehearsal",
-          why: "Imagery runs the motor program without rounds: a small-to-moderate gain on top of physical practice, and the only rehearsal once the squad leaves the bay.",
+          why: "PETTLEP is rehearsing in your head as close to the real thing as you can. It adds a small-to-moderate gain to physical practice.",
           steps: [
             "Stand as you'd enter the position, gun mounted or holstered as it starts, eyes on the entry cue.",
             "On the beep, run the position in real time, eyes closed: <em>see</em> the dot land on each target in order, <em>hear</em> the splits, <em>feel</em> the foot move on exit.",
@@ -187,7 +187,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Encoding throughput" }],
           title: "Position-snapshot recall",
-          why: "Most walk-through time is waiting: you glimpse a position past two squad-mates and plan from memory. Trains how fast a 5-second look becomes a chunked plan.",
+          why: "You glimpse a position past two squad-mates and have to plan it from memory. This trains making a part of the plan from a 5-second look.",
           steps: [
             "Pre-rep: look at one position on a stage diagram for 5&nbsp;seconds, then turn it face-down. Don't verbalize yet.",
             "On the beep, say the entry cue, the engagement order with one named anchor per target, the reload spot (or <em>'no reload'</em>) and the exit cue.",
@@ -226,7 +226,7 @@ registerPack({
         {
           chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Pressure &middot; adaptation" }],
           title: "Re-plan under change",
-          why: "Walk-throughs show what you missed, like a no-shoot you read as hard cover. The plan has to take a new chunk <em>without losing the rest.</em>",
+          why: "What you took for hard cover turns out to be a no-shoot. The plan has to take the change <em>without losing the rest</em>.",
           steps: [
             "Hold a built plan in memory (use a stage you encoded earlier in the session).",
             "Say (or read from a written prompt) a forced change: <em>'T3 is now a hard no-shoot,'</em> <em>'Engage T4 from P3, not P2,'</em> <em>'Reload after T2 instead of on the transition.'</em>",
