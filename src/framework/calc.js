@@ -81,7 +81,7 @@
           field("calcCost", "cost", "Time it costs (s)") +
         '</div>' +
         '<p class="calc-verdict" id="calcVerdict" role="status"></p>' +
-        '<p class="as-leave"><a class="as-link" href="?calc=1" data-calc-open>Read the rules of thumb</a></p>' +
+        '<p class="as-leave"><a class="as-link" href="?calc=1" data-calc-open>Read how it works</a></p>' +
       '</div>' +
     '</div></section>';
     paint();

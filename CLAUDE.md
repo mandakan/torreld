@@ -61,9 +61,10 @@ Every word a shooter reads: pack text, the landing page, the timer, buttons, mes
 - **A button is a verb.**
 - **Reasons have their own fields.** A drill's `why` is one or two sentences. Steps instruct; they do not argue.
 - **Cut, then read it as the shooter.** Delete what the text survives without, then check they still know what to do. Cutting an instruction is as wrong as padding it. **A safety step is never cut or softened.**
+- **A lesson may reason.** Stage math (`src/framework/stage.js`) teaches, so the rules above on reasons and on instructing do not bind it. These do: begin in a situation with a choice, and show what the choice gave before the rule it leads to. One thought a paragraph, 50 words at most. Change one thing between two examples. No sentence that tells the reader what they just saw, that something is simple, or that they were right or wrong. The rules of thumb come last, with a link to them at the top.
 - **Every claim is true and sourced as before.** A copy pass changes wording, never what a source is said to have found.
 
-`node scripts/copy-lint.mjs` runs in CI and before deploy: banned padding words and characters fail in every pack, and each field has a word budget (a ceiling, not a target). A string that holds a safety rule and cannot fit is listed in the script with its own ceiling; that list is for safety rules only. The lint cannot tell whether a sentence is needed, so read the pack against the rule before opening a pull request.
+`node scripts/copy-lint.mjs` runs in CI and before deploy: banned padding words and characters fail in every pack and in the views' own strings, and each pack field has a word budget (a ceiling, not a target). A string that holds a safety rule and cannot fit is listed in the script with its own ceiling; that list is for safety rules only. The lint cannot tell whether a sentence is needed, so read the pack against the rule before opening a pull request.
 
 ## Writing style (pack copy and these docs)
 

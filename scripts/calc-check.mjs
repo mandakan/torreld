@@ -1,6 +1,8 @@
 // Stage math, in a real browser, by taps on a 360 x 640 phone.
 //
-//   - In from the landing to the reading (?calc=1): the slider, the places
+//   - In from the landing to the lesson: each choice opens its answer in
+//     place, the page does not move, and no paragraph runs over 50 words.
+//   - The lesson (?calc=1): the slider, the places
 //     and the power factor move the limits. On to the calculator
 //     (?numbers=1); Back goes the same way out.
 //   - The numbers: the hit factor, a row a choice, the power factor, the
@@ -61,7 +63,26 @@ for (const name of engines) {
   if (!/[?&]calc=1/.test(page.url())) fail(name, 'stage math has no address of its own');
   await look(page, `${name} stage math`);
 
-  // The reading: limits for a miss, a D and a C.
+  // The scenes: no answer before the choice, and then the one for it.
+  if (await page.locator('.st-answer:visible').count()) fail(name, 'an answer shows before the choice');
+  const ids = await page.evaluate(() => [...document.querySelectorAll('[data-st-answer]')].map((e) => e.getAttribute('data-st-answer')));
+  await expect(name, 'the scenes', ids.join(' '), 'd c fast bonus');
+  for (const id of ids) {
+    await page.locator(`[data-st-pick="${id}:no"]`).scrollIntoViewIfNeeded();
+    const y = await page.evaluate(() => window.scrollY);
+    await tap(page, `[data-st-pick="${id}:no"]`);
+    if (!(await page.isVisible(`[data-st-answer="${id}"] [data-st-if="no"]`))) fail(name, `Go on shows nothing in "${id}"`);
+    await tap(page, `[data-st-pick="${id}:yes"]`);
+    if (!(await page.isVisible(`[data-st-answer="${id}"] [data-st-if="yes"]`))) fail(name, `Fire shows nothing in "${id}"`);
+    if (await page.isVisible(`[data-st-answer="${id}"] [data-st-if="no"]`)) fail(name, `both answers show in "${id}"`);
+    if (Math.abs((await page.evaluate(() => window.scrollY)) - y) > 1) fail(name, `the page moved on a choice in "${id}"`);
+  }
+  for (const t of await page.locator('.st .calc-p').allTextContents()) {
+    if (t.trim().split(/\s+/).length > 50) fail(name, `a paragraph over 50 words: "${t.slice(0, 60)}"`);
+  }
+  await look(page, `${name} every choice made`);
+
+  // The limits for a miss, a D and a C.
   const limits = () => page.locator('#stLimits td').allTextContents().then((l) => l.join(' '));
   await expect(name, 'the limits, minor at 0.3 s', await limits(), '50.0 13.3 6.7');
   await tap(page, '[data-st-pf="major"]');
