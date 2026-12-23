@@ -3,7 +3,7 @@
 // with Edit timer open, at a phone and a desktop viewport, plus the checks axe
 // cannot make: reflow at 320 px, text spacing, focus into and out of the
 // sheet, the spoken timer state, the armed sheet fitting a 360 x 640 phone,
-// Back and Forward, and dragging the sheet.
+// Back and Forward, dragging the sheet, and the screen kept on while a set runs.
 //
 //   node scripts/a11y.mjs [--engine chromium|webkit|both]
 //
@@ -153,6 +153,52 @@ for (const name of engines) {
     const spoken = await page.locator('#timerLive').textContent();
     if (!/go|stand by/i.test(spoken || '')) fail(`${name} ${vp.name}`, `timer state not spoken (live region says "${spoken}")`);
     await page.evaluate(() => { const g = document.getElementById('go'); if (/stop/i.test(g.textContent)) g.click(); });
+    await ctx.close();
+  }
+
+  // ----- The screen stays on while a set runs, and may sleep again after it:
+  //       a stand-in counts the locks held, since no engine here has a screen.
+  {
+    const where = `${name} screen lock`;
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => fail(where, `page error: ${e.message}`));
+    await page.addInitScript(() => {
+      window.locks = [];
+      const request = async () => {
+        const w = new EventTarget();
+        w.release = async () => { window.locks = window.locks.filter((l) => l !== w); w.dispatchEvent(new Event('release')); };
+        window.locks.push(w);
+        return w;
+      };
+      Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request } });
+    });
+    await page.goto(`${base}?pack=${packIds[0]}`);
+    await page.locator('button[data-label]').first().click();
+    const go = () => page.evaluate(() => document.getElementById('go').click());
+    const held = async () => { await page.waitForTimeout(50); return page.evaluate(() => window.locks.length); };
+    const set = (d, p) => page.evaluate(([dd, pp]) => {
+      for (const id of ['fDmin', 'fDmax']) document.getElementById(id).value = dd;
+      document.getElementById('fPar').value = pp;
+      document.getElementById('fReps').value = 1;
+    }, [d, p]);
+    await set(5, 1);
+    if (await held()) fail(where, 'held before the timer runs');
+    await go();
+    if ((await held()) !== 1) fail(where, 'not held while the timer waits for the beep');
+    // The browser drops it when the page is hidden; coming back asks again.
+    await page.evaluate(() => window.locks[0] && window.locks[0].release());
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    if ((await held()) !== 1) fail(where, 'not taken back when the page is shown again');
+    await go();
+    if (await held()) fail(where, 'still held after Stop');
+    await go();
+    await go();
+    if (await held()) fail(where, 'still held after a quick Start and Stop');
+    await set(0, 0.3);
+    await go();
+    await page.waitForTimeout(700);
+    if (await held()) fail(where, 'still held when the set is done');
     await ctx.close();
   }
 
