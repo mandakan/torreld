@@ -289,6 +289,19 @@ Full build/deploy detail in [`docs/BUILD.md`](../../../docs/BUILD.md). Branching
 
 ---
 
+## Text that explains
+
+The lede, the diagnosis and each drill's `why` explain; steps instruct. For the text that explains:
+
+- **Start in what the shooter sees or feels,** then the cause. "The first shot is late" before "the grip was fixed on the way out".
+- **One thought a sentence, in whole sentences.** No strings of nouns, no notes to self.
+- **A term is explained where it first stands, or replaced.** WSB, PETTLEP, index, platform and contextual interference are not known to a new shooter.
+- **No figure without a source.** A share such as "~80% of it" is a claim like any other.
+- **No sentence that says something is simple, that repeats the one before, or that tells readers what they just saw.**
+- **An idea that needs working out gets a lesson, not a longer field.** Stage math (`src/framework/stage.js`) is the mould; its rule is "A lesson may reason" in CLAUDE.md, "Copy".
+
+Take the data shape from `grip-first.js` and the voice from `trigger-control.js` or `draw.js`.
+
 ## Copy check - before the pull request
 
 Read CLAUDE.md "Copy: a hard rule" and go through every string of the pack against it: one plain sentence per thing the shooter needs, nothing said twice, no reassurance, no selling. Then run `node scripts/copy-lint.mjs`; it must pass. A field over its word budget is cut, not excused. Never cut or soften a safety step to fit: if a safety rule cannot fit its field, give that one string its own ceiling in the script's `SAFETY_ROOM` and say so in the pull request.
