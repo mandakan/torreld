@@ -29,7 +29,7 @@ DIST = ROOT / "dist"
 SHELL = SRC / "framework" / "shell.html"
 STYLES = SRC / "framework" / "styles.css"
 FRAMEWORK_ORDER = ["progress.js", "log.js", "assess-core.js", "guess-core.js",
-                   "calc-core.js", "plan-core.js", "sync-blob.js", "timer.js", "share.js", "renderer.js",
+                   "calc-core.js", "level-core.js", "plan-core.js", "sync-blob.js", "timer.js", "share.js", "renderer.js",
                    "assess.js", "guess.js", "lesson.js", "stage.js", "calc.js", "plan.js",
                    "switcher.js", "sync.js", "tv.js"]
 VENDOR_SYNC = ["sync-client.js", "sync-engine.js", "sync-player-id.js",

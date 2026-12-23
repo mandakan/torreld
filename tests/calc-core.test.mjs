@@ -79,13 +79,11 @@ test('under the limit the hit factor rises, over it the hit factor falls', () =>
   }
 });
 
-test('the hit factor a make-up pays under, at the estimated times', () => {
+test('the hit factor a make-up pays under', () => {
   const at = (g, c) => C.paysUnder(g, c).toFixed(1);
-  assert.equal(at(2, C.COSTS.on), '6.7');       // C, minor
-  assert.equal(at(1, C.COSTS.on), '3.3');       // C, major
-  assert.equal(at(4, C.COSTS.on), '13.3');      // D, minor
-  assert.equal(at(3, C.COSTS.on), '10.0');      // D, major
-  assert.equal(at(15, C.COSTS.position), '5.0'); // a miss, back to the position
+  assert.equal(at(2, 0.3), '6.7');   // C, minor
+  assert.equal(at(4, 0.8), '5.0');   // D, minor
+  assert.equal(at(15, 3), '5.0');    // a miss
   assert.equal(C.paysUnder(10, 0), 0);
 });
 

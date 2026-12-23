@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const window = { TORRELD: {} };
-for (const f of ['calc-core.js', 'plan-core.js']) {
+for (const f of ['calc-core.js', 'level-core.js', 'plan-core.js']) {
   vm.runInNewContext(readFileSync(new URL(`../src/framework/${f}`, import.meta.url), 'utf8'), { window, Math, Array, Object });
 }
 const P = window.TORRELD.planCore;

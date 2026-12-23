@@ -66,7 +66,7 @@ for (const name of engines) {
   // The scenes: no answer before the choice, and then the one for it.
   if (await page.locator('.st-answer:visible').count()) fail(name, 'an answer shows before the choice');
   const ids = await page.evaluate(() => [...document.querySelectorAll('[data-st-answer]')].map((e) => e.getAttribute('data-st-answer')));
-  await expect(name, 'the scenes', ids.join(' '), 'd c fast bonus');
+  await expect(name, 'the scenes', ids.join(' '), 'd c slow bonus');
   for (const id of ids) {
     await page.locator(`[data-st-pick="${id}:no"]`).scrollIntoViewIfNeeded();
     const y = await page.evaluate(() => window.scrollY);
@@ -84,20 +84,30 @@ for (const name of engines) {
 
   // The limits for a miss, a D and a C.
   const limits = () => page.locator('#stLimits td').allTextContents().then((l) => l.join(' '));
-  await expect(name, 'the limits, minor at 0.3 s', await limits(), '50.0 13.3 6.7');
+  await expect(name, 'the limits, minor at 0.7 s', await limits(), '21.4 5.7 2.9');
   await tap(page, '[data-st-pf="major"]');
-  await expect(name, 'the limits, major at 0.3 s', await limits(), '50.0 10.0 3.3');
-  await tap(page, '[data-st-place="position"]');
-  await expect(name, 'the limits, major at 3 s', await limits(), '5.0 1.0 0.3');
-  await expect(name, 'the slider', await page.inputValue('#stCost'), '3');
+  await expect(name, 'the limits, major at 0.7 s', await limits(), '21.4 4.3 1.4');
+  await tap(page, '[data-st-place="run"]');
+  await expect(name, 'the limits, major at 3.8 s', await limits(), '3.9 0.8 0.3');
+  await expect(name, 'the slider', await page.inputValue('#stCost'), '3.8');
   await look(page, `${name} back to the position`);
   await page.focus('#stCost');
   await page.keyboard.press('ArrowLeft');
-  await expect(name, 'the time after an arrow key', await text(page, '#stCostV'), '2.9 s');
-  if (await page.locator('[data-st-place][aria-pressed="true"]').count()) fail(name, 'a place is still chosen at 2.9 s');
+  await expect(name, 'the time after an arrow key', await text(page, '#stCostV'), '3.7 s');
+  if (await page.locator('[data-st-place][aria-pressed="true"]').count()) fail(name, 'a place is still chosen at 3.7 s');
   await tap(page, '[data-st-pf="minor"]');
-  await tap(page, '[data-st-place="target"]');
-  await expect(name, 'the limits, minor at 0.8 s', await limits(), '18.8 5.0 2.5');
+  await tap(page, '[data-st-place="back"]');
+  await expect(name, 'the limits, minor at 1.1 s', await limits(), '13.6 3.6 1.8');
+
+  // The levels: the numbers and the place follow, and the choices stay open.
+  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '1.9'], ['strong', '16.7 4.4 2.2', '2.5'], ['pro', '25.0 6.7 3.3', '2.6']]) {
+    await tap(page, `[data-level="${lv}"]`);
+    await expect(name, `the limits back at the target, ${lv}`, await limits(), lim);
+    if (!(await text(page, '[data-st-answer="c"]')).includes(`The shot costs ${cost} points here`)) fail(name, `the C scene does not follow level ${lv}`);
+    if ((await page.locator('.st-answer:visible').count()) !== 4) fail(name, `level ${lv} closed an answer`);
+    if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
+    await look(page, `${name} level ${lv}`);
+  }
   await look(page, `${name} back to the target`);
 
   // On to the calculator.

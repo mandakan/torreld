@@ -4,6 +4,7 @@
  */
 (function(){
   var T = window.TORRELD;
+  var V = T.levelCore;
 
   function chrome(title){
     document.body.classList.add("is-landing", "is-calc");
@@ -71,5 +72,27 @@
     });
   }
 
-  T.lesson = { chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
+  /* ----- The level the numbers are for, shared by the lessons ----- */
+  function share(){ return V.now.share + " of the best hit factor in your division, as a mean over a match."; }
+  function levels(){
+    return '<div class="as-opt"><span class="as-opt-l" id="lvName">Your level</span>' +
+      '<div class="st-places" role="group" aria-labelledby="lvName">' + V.LEVELS.map(function(l){
+        return '<button type="button" data-level="' + l.id + '" aria-pressed="' + (l === V.now) + '">' + l.name + '</button>';
+      }).join("") + '</div>' +
+      '<p class="as-note" id="lvShare" aria-live="polite">' + share() + '</p></div>';
+  }
+  /* A level picked. The lesson then draws its own numbers again. */
+  function pickLevel(b){
+    V.now = V.level(b.getAttribute("data-level"));
+    Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    });
+    document.getElementById("lvShare").textContent = share();
+    return V.now;
+  }
+  function link(url, t){ return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; }
+  var TABLE_URL = "https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/";
+  var MATCHES = "107 Production Optics shooters in two Swedish level III matches in 2026. Only six of them were over 80%.";
+
+  T.lesson = { levels: levels, pickLevel: pickLevel, link: link, TABLE_URL: TABLE_URL, MATCHES: MATCHES, chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
 })();

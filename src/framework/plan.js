@@ -16,7 +16,7 @@
 
   var active = false;
   var picked = {};
-  var lv = P.level("club");       /* the level the numbers are for */
+  var lv = T.levelCore.now;       /* the level the numbers are for */
 
   function one(n){ return n.toFixed(1); }
   var WORDS = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -144,22 +144,13 @@
       '</ul>';
   }
 
-  function levels(){
-    return '<div class="as-opt"><span class="as-opt-l" id="pl-lv">Your level</span>' +
-      '<div class="st-places" role="group" aria-labelledby="pl-lv">' + P.LEVELS.map(function(l){
-        return '<button type="button" data-pl-level="' + l.id + '" aria-pressed="' + (l === lv) + '">' + l.name + '</button>';
-      }).join("") + '</div>' +
-      '<p class="as-note" id="plShare" aria-live="polite">' + share() + '</p></div>';
-  }
-  function share(){ return lv.share + " of the best hit factor in your division, as a mean over a match."; }
-
   function times(){
-    function a(url, t){ return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; }
+    var a = L.link;
     return h("Where the times come from", "pl-times") +
       L.table("Seconds at four levels", ["Level", "A stop", "T4 from P1", "Reload, running", "Reload, standing"],
         P.LEVELS.map(function(l){ return [l.name, one(l.stop), "+" + one(l.far), "+" + one(l.moving), one(l.standing)]; })) +
-      p("<b>Points and time for the stage:</b> 107 Production Optics shooters in two Swedish level III matches in 2026. Only six of them were over 80%.") +
-      p("<b>Reload, standing:</b> " + a("https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/", "a table by the instructor Greg Hamilton") +
+      p("<b>Points and time for the stage:</b> " + L.MATCHES) +
+      p("<b>Reload, standing:</b> " + a(L.TABLE_URL, "a table by the instructor Greg Hamilton") +
         " from the 1990s, less the change of target you would have made anyway.") +
       p("<b>A stop:</b> one second of running and the time to get the gun up, from the same table. " +
         "College-aged men and women lost 0.7&nbsp;s " + a("https://doi.org/10.3390/sports7020045", "when they had to turn in a short run") + ". We found no one who has timed a stop on a stage.") +
@@ -170,11 +161,12 @@
   function body(){ return where() + past() + reload() + remember() + change() + short(); }
 
   function render(){
+    lv = T.levelCore.now;
     document.getElementById("app").innerHTML = '<section class="assess calc st">' +
       '<h1 class="as-h" id="pl-h">Plan a stage</h1>' +
       p("You have seen the stage once. Where do you shoot what, and will you remember it at the beep?") +
       '<p class="st-skip"><a href="#st-short">Go to the short version</a></p>' +
-      levels() + '<div id="plBody">' + body() + '</div>' +
+      L.levels() + '<div id="plBody">' + body() + '</div>' +
       h("Your own stage") +
       p("Take a stage from your last match and draw it. Was there a stop you could have left out?") +
       p("The drills in Stage planning train the rest: splitting the plan, going through it in your head and changing it late.") +
@@ -188,13 +180,9 @@
     if(!active || !e.target.closest) return;
     var b = e.target.closest("[data-st-pick]");
     if(b){ L.pick(picked, b); return; }
-    b = e.target.closest("[data-pl-level]");
+    b = e.target.closest("[data-level]");
     if(!b) return;
-    lv = P.level(b.getAttribute("data-pl-level"));
-    Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function(x){
-      x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    });
-    document.getElementById("plShare").textContent = share();
+    lv = L.pickLevel(b);
     document.getElementById("plBody").innerHTML = body();
   }
 
