@@ -1476,7 +1476,9 @@ section[tabindex="-1"]:focus{outline:none}
 .hero-sync:hover{border-color:var(--amber)}
 .hero-sync:active{transform:scale(.97)}
 .hero-sync:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.hero-week + .hero-sync{display:block}
+.hero-device{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+.hero-install{display:contents}
+.hero-install-how{flex-basis:100%;margin-top:10px;font-size:15px;color:var(--text)}
 dialog.sync{
   width:min(420px, calc(100vw - 2 * var(--gutter)));
   max-height:calc(100dvh - 2 * var(--gutter));

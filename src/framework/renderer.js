@@ -540,7 +540,8 @@
       '<div class="hero-count">' + n + ' program' + (n === 1 ? "" : "s") + '</div>' +
       (T.assess ? T.assess.heroHtml() : "") +
       (T.stage ? T.stage.heroHtml() : "") +
-      landingWeek() + (T.sync ? T.sync.buttonHtml() : "") + '</div>';
+      landingWeek() + '<div class="hero-device">' + (T.sync ? T.sync.buttonHtml() : "") +
+        (T.pwa ? T.pwa.slotHtml() : "") + '</div></div>';
 
     var groups = KIND_GROUPS.map(function(g){
       var packs = T.packs.filter(function(p){ return packKind(p) === g.kind; }).sort(byOrder);
