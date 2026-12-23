@@ -187,7 +187,7 @@
   function levelTable(){
     return table("Pays under hit factor, minor", ["Level", "Your stages", "C, still there", "D, still there", "Miss, run back"],
       V.LEVELS.map(function(l){
-        return [l.name, one(l.slow) + "-" + one(l.fast), one(C.paysUnder(gain("c", "minor"), l.on)), one(C.paysUnder(gain("d", "minor"), l.on)), one(C.paysUnder(gain("miss", "minor"), l.run))];
+        return [l.name, '<span class="st-range">' + one(l.slow) + "-" + one(l.fast) + '</span>', one(C.paysUnder(gain("c", "minor"), l.on)), one(C.paysUnder(gain("d", "minor"), l.on)), one(C.paysUnder(gain("miss", "minor"), l.run))];
       }));
   }
 

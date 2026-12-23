@@ -37,7 +37,7 @@ Install locally:
 
 ```sh
 python3 -m unittest discover -s tests -t .
-node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs tests/calc-core.test.mjs tests/plan-core.test.mjs   # framework logic (the session log, joining two saves, the test, the guess, stage math, plan a stage)
+node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs tests/calc-core.test.mjs tests/level-core.test.mjs tests/plan-core.test.mjs   # framework logic (the session log, joining two saves, the test, the guess, stage math, the levels, plan a stage)
 node scripts/sync-check.mjs         # sync in a browser against a stand-in service (needs playwright, axe-core; port 8000)
 node scripts/assess-check.mjs       # the test by taps on a phone screen, in both engines (needs playwright, axe-core)
 node scripts/guess-check.mjs        # the guess by taps on a phone screen, in both engines (needs playwright, axe-core)

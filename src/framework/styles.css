@@ -1800,6 +1800,7 @@ body.is-calc .hero:empty{display:none}
 .ch-not{stroke:var(--muted2);stroke-width:1.5;stroke-dasharray:4 4}
 .ch-cost{stroke:var(--amber);stroke-width:2.5;stroke-linecap:round}
 .ch-area{fill:var(--go);opacity:.14}
+.st-range{white-space:nowrap}
 .ch-band{fill:var(--amber);opacity:.14}
 .ch-edge{fill:none;stroke:var(--go);stroke-width:2.5}
 .ch-dot{fill:var(--text);stroke:var(--void);stroke-width:2}
