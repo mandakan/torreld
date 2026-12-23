@@ -100,6 +100,10 @@ notes and links. This file is the consolidated list.
   Shooting" (Shooting Sports USA, 2023): exercises for action shooters. Used by
   Start and stop.
   https://www.ssusa.org/content/precision-conditioning-for-improved-agility-in-action-shooting
+- Shooting Illustrated, "Front Sight vs Target Focus" (2022), and Outdoor Life, "How to
+  Shoot Iron Sights": where the eyes focus with irons. Used by Front sight presentation
+  in Grip-first. https://www.shootingillustrated.com/content/front-sight-vs-target-focus ,
+  https://www.outdoorlife.com/guns/how-to-shoot-iron-sights/
 - **Griffith Shooting Solutions** - red-dot presentation diagnostics: reading
   where the dot sits to separate a trajectory error from a support-side error.
   https://www.griffithshootingsolutions.com

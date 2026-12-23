@@ -87,6 +87,15 @@ for (const name of engines) {
       }
     }
 
+    // A session with one drill a sight: each Run button arms its own.
+    await page.goto(`${base}?pack=grip-first`);
+    for (const [sight, title] of [['dot', 'Target-focused presentation'], ['irons', 'Front sight presentation']]) {
+      await page.locator(`.day-run[data-sight="${sight}"]`).click();
+      const armed = await page.locator('.card.armed').textContent();
+      if (!armed.includes(title)) fail(`${name} ${vp.name} grip-first`, `Run, ${sight} does not arm ${title}`);
+      if (!/1 of 1/.test(await page.locator('#sessText').textContent())) fail(`${name} ${vp.name} grip-first`, `Run, ${sight} queues more than one drill`);
+    }
+
     // Run a session from the first pack that has one: scan with the session
     // strip showing, step to the end by keyboard, and check focus survives.
     for (const id of packs) {

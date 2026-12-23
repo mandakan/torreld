@@ -13,6 +13,7 @@ grip-conditioning/support-hand-crush-endurance
 grip-conditioning/wrist-lock-forearm-set
 grip-first
 grip-first/eyes-closed-index
+grip-first/front-sight-presentation
 grip-first/grip-reference
 grip-first/grip-under-load
 grip-first/move-and-regrip

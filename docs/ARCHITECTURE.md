@@ -43,7 +43,7 @@ There is no in-topbar pack switcher. Pack selection is a **landing view** (`rend
 The pack view leads with what you do and ends with why:
 
 - **Section tabs.** `renderer.js` owns four tabs (Plan, Drills, Why, Sources) shown in the top bar at every width. Evidence sits under Why. An `IntersectionObserver` marks the tab of the section on screen with `aria-current`.
-- **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" in the sheet's header, a Next drill button beside Start (and "Drill 1/2" in the compact bar). Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
+- **Run a session.** A session item whose text equals a drill's `title` links to that drill's card, and a session with at least one such item gets a Run button. Run queues the session's drills: the renderer arms the first card and calls `TORRELD.timer.setSession({ text, short, next, onNext })`, which shows "Session 01 - drill 1 of 2" in the sheet's header, a Next drill button beside Start (and "Drill 1/2" in the compact bar). An item `{ dot, irons }` names one drill for each sight: the card lists both and gets two Run buttons, and either run counts as the session. Next arms the following card; on the last drill it reads End session. Arming any card by hand ends the session.
 - **Drill cards open short.** Steps sit in a collapsed "How to run it" block, like "Reading the result". Arming a card opens its steps and scrolls the card to the top of the page's window. On a phone the timer sheet stays shut, so the drill can be read; Start in the bar opens it with the set running, and Next drill closes it and moves to the next card. End session closes it and brings the result under the plan into view. `beforeprint` opens every block.
 - **Safety routine.** `renderSafety()` is framework copy, shown above the drill cards in every pack (unless the pack sets `noGun: true`) and on the landing.
 
@@ -116,7 +116,8 @@ diagnosis:   { lane, title, intro,
                chain:[ { root?, tag, title, body } ],   // rendered with arrows between nodes
                notes:{ can:{title,body}, cant:{title,body} } }
 program:     { lane, title,
-               sessions:[ { n, primary?, focus, items:[...] } ],
+               sessions:[ { n, primary?, focus,
+                            items:[ title | { dot, irons } ] } ],  // two titles: one drill a sight
                note }
 drills:      { lane, title, intro,
                items:[ {

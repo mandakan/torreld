@@ -1,4 +1,4 @@
-/* Stage planning dry-fire - IPSC Production Optics / dynamic pistol.
+/* Stage planning dry-fire - dynamic pistol, dot or irons.
  *
  * Pack contract:
  *   id            - stable identifier used in ?pack=<id> URLs
@@ -70,7 +70,7 @@ registerPack({
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card sets up the timer. The par times are <em>starting values</em> for an intermediate Production Optics shooter; adjust them and log your own.",
+      intro: "Each card sets up the timer. The par times are <em>starting values</em> for an intermediate shooter; adjust them and log your own.",
       items: [
         {
           primary: true, span: true,
@@ -151,7 +151,7 @@ registerPack({
           why: "PETTLEP is rehearsing in your head as close to the real thing as you can. It adds a small-to-moderate gain to physical practice.",
           steps: [
             "Stand as you will when you enter the position, gun in hand or holstered as the stage has it. <em>Look at what marks your entry</em>.",
-            "On the beep, close your eyes and go through the position at match speed. <em>See</em> the dot stop on each target, <em>hear</em> the shots, <em>feel</em> your foot leave.",
+            "On the beep, close your eyes and go through the position at match speed. <em>See</em> the sights stop on each target, <em>hear</em> the shots, <em>feel</em> your foot leave.",
             "End as you see your exit mark. Every target in order, at match speed: the rep counts. One was skipped, the order was lost, or it went slowly: it doesn't.",
             "Change position and stage during the circuit. Later, run several positions in a row."
           ],
@@ -269,8 +269,8 @@ registerPack({
             "Put a mark, your first target, at eye height in your safe direction. Stand ready to start, gun holstered, with a plan you can say. The beep comes after about 45&nbsp;seconds.",
             "Press Start. Close your eyes and go through the plan <em>once</em>, at match speed, from the first target to the last.",
             "Take two breaths. Let each one out slowly, longer than you breathed in.",
-            "Say one word to yourself for the first thing you will see: 'dot', 'port edge'. Then rest your eyes on the first target and wait.",
-            "On the beep, draw and put the dot on that target. You were waiting when it came and knew what to do: the rep counts. You were still planning: it doesn't.",
+            "Say one word to yourself for the first thing you will see: 'sights', 'port edge'. Then rest your eyes on the first target and wait.",
+            "On the beep, draw and put the sights on that target. You were waiting when it came and knew what to do: the rep counts. You were still planning: it doesn't.",
             "Keep your finger straight along the frame. Before the next rep, holster slowly with your eyes on the holster."
           ],
           read: {
@@ -289,7 +289,7 @@ registerPack({
               {
                 sign: "When the beep comes you are thinking about your grip or your trigger finger.",
                 cause: "Your word was about how you move. Under pressure, that often makes a skill you already know worse.",
-                fix: "Choose a word for something you will see: the dot, a port edge, the first target.",
+                fix: "Choose a word for something you will see: the sights, a port edge, the first target.",
                 ref: "Masters (1992) - Knowledge, knerves and know-how"
               },
               {
