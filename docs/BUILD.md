@@ -37,11 +37,12 @@ Install locally:
 
 ```sh
 python3 -m unittest discover -s tests -t .
-node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs tests/calc-core.test.mjs   # framework logic (the session log, joining two saves, the test, the guess, stage math)
+node --test tests/log.test.mjs tests/sync-blob.test.mjs tests/assess-core.test.mjs tests/guess-core.test.mjs tests/calc-core.test.mjs tests/plan-core.test.mjs   # framework logic (the session log, joining two saves, the test, the guess, stage math, plan a stage)
 node scripts/sync-check.mjs         # sync in a browser against a stand-in service (needs playwright, axe-core; port 8000)
 node scripts/assess-check.mjs       # the test by taps on a phone screen, in both engines (needs playwright, axe-core)
 node scripts/guess-check.mjs        # the guess by taps on a phone screen, in both engines (needs playwright, axe-core)
 node scripts/calc-check.mjs         # stage math by taps on a phone screen, in both engines
+node scripts/plan-check.mjs         # plan a stage, the same way
 node scripts/tv-check.mjs           # TV mode with keys only, in both engines (needs playwright, axe-core)
 node scripts/copy-lint.mjs          # copy check: banned padding, word budgets per field
 node scripts/source-overlap.mjs     # by hand, needs network: pack text against the pages it cites

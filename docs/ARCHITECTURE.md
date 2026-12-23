@@ -223,6 +223,17 @@ For the walk-through at a match: is a make-up shot, or a target that may be left
 
 `scripts/calc-check.mjs` checks the limits, the numbers, Back and a reload by taps at 360 x 640 in Chromium and WebKit; `scripts/tv-check.mjs` checks arrows reach every field.
 
+## Plan a stage: one stage, five choices
+
+The lesson beside Stage math: where to shoot a target two positions can see, whether a position can be left out, where to reload, how to remember the plan, and what to do with a late change.
+
+- `src/framework/plan-core.js` is the stage and what each plan comes to, pure: eight paper targets, minor, three positions. The points come from `calc-core.js`. The seconds (`EST`: a stop, a far target, a reload on the run and one standing still) are Torreld's own estimates, the page says so, and they are written here and nowhere else. `tests/plan-core.test.mjs` holds the text's arithmetic to the hit factors.
+- `src/framework/plan.js` is the view, at `?plan=1`, with its own history entry owned by `switcher.js`. The sketch is inline SVG, drawn from the plan it shows. The choices live in memory.
+- `src/framework/lesson.js` holds what the two lessons share: the choice and its answer, tables, rules of thumb and SVG helpers.
+- It is opened from the landing's "At a match" group and from the Stage planning program, and ends with a link to that program.
+
+`scripts/plan-check.mjs` runs it by taps at 360 x 640 in Chromium and WebKit.
+
 ## TV: a remote's arrows, and a big timer
 
 `src/framework/tv.js`. On when the browser's user agent says TV (Tizen, webOS, Android TV and the like) or after a visit with `?tv=1`, which is kept in `torreld.tv`; `?tv=0` turns it off, also on a TV. Off everywhere else, so a desktop keeps its scrolling arrow keys.
