@@ -145,11 +145,8 @@ notes and links. This file is the consolidated list.
 - Greg Hamilton, Insights: handgun times by level, as printed by Joe Huffman (2009).
   Used by Plan a stage and Stage math.
   https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/
-- Results of two Swedish level III matches (Shoot'n Score It, 2026), added up by
-  level with no names. Used by Plan a stage and Stage math.
-- Force Science (2014): how long 102 police officers took to start a shot, read in
-  Police1's article and not in the study. Used by Stage math.
-  https://www.police1.com/use-of-force/articles/can-cops-really-avoid-extra-shots-a-realistic-research-review-eiYK9TNmPftcWwZy
+- Results of eight level III matches in Sweden, Norway and Denmark (Shoot'n Score
+  It, 2025 and 2026), added up by level with no names. Used by Plan a stage and Stage math.
 - Braking drills in youth handball (2024) and youth tennis (2026).
   https://doi.org/10.1080/02640414.2024.2356440 ,
   https://doi.org/10.5114/biolsport.2026.159558

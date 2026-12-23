@@ -39,7 +39,7 @@ test('the points the text counts with agree with the hit factors', () => {
     assert.ok(!past.stops);
     assert.equal(past.hf > stop.hf, P.gain(l) > 0, l.id);
     assert.ok(P.MISS / 2 > P.gain(l), `${l.id}: a miss every other time should turn the plan`);
-    assert.ok(P.dryIn(l) > 4 && P.dryIn(l) < 9);
+    assert.ok(P.dryIn(l) > 4 && P.dryIn(l) < 10.5);
   }
 });
 

@@ -73,7 +73,7 @@
   }
 
   /* ----- The level the numbers are for, shared by the lessons ----- */
-  function share(){ return V.now.share + " of the best hit factor in your division, as a mean over a match."; }
+  function share(){ return V.now.share + " of the best hit factor in your division, as a mean over a big match."; }
   function levels(){
     return '<div class="as-opt"><span class="as-opt-l" id="lvName">Your level</span>' +
       '<div class="st-places" role="group" aria-labelledby="lvName">' + V.LEVELS.map(function(l){
@@ -92,7 +92,8 @@
   }
   function link(url, t){ return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; }
   var TABLE_URL = "https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/";
-  var MATCHES = "107 Production Optics shooters in two Swedish level III matches in 2026. Only six of them were over 80%.";
+  var MATCHES = "402 shooters in Production, Production Optics and Optics, at eight level III matches in Sweden, Norway and Denmark in 2025 and 2026. 22 of them were over 75%.";
+  var STRENGTH = "The best at one match can be 30% behind the best at another. Shooters who were at both tell us how much, and we count everyone against the strongest match.";
 
-  T.lesson = { levels: levels, pickLevel: pickLevel, link: link, TABLE_URL: TABLE_URL, MATCHES: MATCHES, chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
+  T.lesson = { levels: levels, pickLevel: pickLevel, link: link, TABLE_URL: TABLE_URL, MATCHES: MATCHES, STRENGTH: STRENGTH, chrome: chrome, p: p, h: h, rule: rule, table: table, n1: n1, line: line, text: text, svg: svg, scene: scene, pick: pick };
 })();
