@@ -8,6 +8,7 @@ registerPack({
   documentTitle: "TORRELD - Trigger control dry-fire",
   kind: "fundamental",
   order: 10,
+  trains: "Press at match speed with the sights still.",
   symptom: "Slow shots land where you aim and fast ones don't.",
   share: {
     title: "Trigger control",

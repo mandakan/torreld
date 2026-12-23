@@ -9,6 +9,7 @@ registerPack({
   documentTitle: "TORRELD - Transitions dry-fire",
   kind: "fundamental",
   order: 30,
+  trains: "Move your eyes first and let the gun follow.",
   symptom: "The gun swings past the next target, or stops short and creeps in.",
   share: {
     title: "Transitions",

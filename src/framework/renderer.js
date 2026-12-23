@@ -531,21 +531,23 @@
     var n = Math.min(Object.keys(T.log.sessionsDone(p.id)).length, total);
     return !n || !total ? "" : n === total ? "Done" : n + " of " + total;
   }
-  /* A program as a row: its name, the line that says when to run it, and how
-     far the shooter is. The whole row is <a href="?pack=id">, so it works
+  /* A program as a row: its name, what it trains, the fault it is for, and how
+     far the shooter is. The fault is labelled: alone under the name it reads
+     as what the program leads to. The whole row is <a href="?pack=id">, so it works
      without JS and opens in a new tab; switcher.js takes the click. */
   function packRow(p){
     var st = packState(p);
     return '<a class="pcard" href="?pack=' + p.id + '" data-pack="' + p.id + '">' +
       '<span class="pcard-name">' + p.name + '</span>' +
-      (p.symptom ? '<span class="pcard-symptom">' + p.symptom + '</span>' : "") +
+      (p.trains ? '<span class="pcard-line">' + p.trains + '</span>' : "") +
+      (p.symptom ? '<span class="pcard-if"><b>Run this if:</b> ' + p.symptom + '</span>' : "") +
       (st ? '<span class="pcard-prog">' + st + '<span class="sr-only"> sessions</span></span>'
           : '<span class="pcard-arrow" aria-hidden="true">&rsaquo;</span>') +
     '</a>';
   }
   function linkRow(attr, href, name, line){
     return '<a class="pcard" href="' + href + '" ' + attr + '>' +
-      '<span class="pcard-name">' + name + '</span><span class="pcard-symptom">' + line + '</span>' +
+      '<span class="pcard-name">' + name + '</span><span class="pcard-line">' + line + '</span>' +
       '<span class="pcard-arrow" aria-hidden="true">&rsaquo;</span></a>';
   }
   function group(head, hint, rows){

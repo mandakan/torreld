@@ -20,6 +20,7 @@ registerPack({
   documentTitle: "TORRELD - Stage planning dry-fire",
   kind: "protocol",
   matchOnly: true,
+  trains: "Turn a stage into a few parts you can remember.",
   symptom: "Your plan evaporates at the buzzer, or you rebuild it mid-stage.",
   share: {
     title: "Stage-planning dry-fire",

@@ -20,6 +20,7 @@ registerPack({
   documentTitle: "TORRELD - Reloads dry-fire",
   kind: "fundamental",
   order: 40,
+  trains: "Find the magazine the same way each time and watch it into the gun.",
   symptom: "Reloads feel like a pause: you look up early and fumble the magazine into the gun.",
   share: {
     title: "Reloads dry-fire",

@@ -9,7 +9,7 @@ How TORRELD assembles, boots, and renders. Read [`../CLAUDE.md`](../CLAUDE.md) f
 `dist/index.html` is assembled from `src/` at build time. Inside the single `<script>` at runtime, the layers initialize in this order:
 
 1. **Pack registry bootstrap** - `window.TORRELD = { packs: [], activeId: null }` and the `registerPack(p)` helper.
-2. **Packs** (`src/packs/*.js`) - each file calls `registerPack({ id, name, documentTitle, kind?, symptom?, share?, data })`. The `share` block holds `{ title, tagline, description }`. The build uses it to generate per-pack OG images and share stubs; at runtime the landing picker reads `share.tagline` and `share.description` for each pack card. `data` is the PROGRAM object (see "Data model" below). `kind` ("protocol" | "overlay" | "supplement", default protocol) groups the pack on the landing picker; `symptom` is the one-sentence "run this if" line on its landing card.
+2. **Packs** (`src/packs/*.js`) - each file calls `registerPack({ id, name, documentTitle, kind?, trains?, symptom?, share?, data })`. The `share` block holds `{ title, tagline, description }`. The build uses it to generate per-pack OG images and share stubs; at runtime the landing picker reads `share.tagline` and `share.description` for each pack card. `data` is the PROGRAM object (see "Data model" below). `kind` ("protocol" | "overlay" | "supplement", default protocol) groups the pack on the landing picker; `symptom` is the one-sentence "run this if" line on its landing card.
 3. **Framework** (`src/framework/progress.js`, `log.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.log`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.openPack`, `TORRELD.goHome`, and `TORRELD.boot`.
 4. **Boot** - `TORRELD.boot()` picks the initial view from the address: a valid `?pack=<id>` (or `/p/<id>/` on the site) enters that pack, a view's own parameter enters that view, and anything else shows the **top level** at the tab the address names (Train when it names none). It then wires the timer.
 
@@ -22,7 +22,7 @@ Page section order (pack view): top bar (brand-home and the section tabs) → he
 There is no in-topbar pack switcher. With no pack active the page shows the **top level** (`renderer.renderLanding(tab)`), three views with a tab each: on a phone a bar fixed at the bottom (`#tabs`, outside the top bar because the top bar's backdrop filter would hold a fixed child), on a wide screen the same three links in the top bar (`#topnav`, where a pack puts its section tabs).
 
 - **Train** (the bare address) answers what to do now. First a card: the next session of the program run last (`TORRELD.log.last()`, first session not yet run; when that program is done, the fundamental after it) with a Run button that opens the program and presses that session's own Run; on a first visit, Start here; nothing when a test or a guess has named a program. Under it a link, "All programs", to the Programs tab. Then "Find your fault" or its last result, the dry-fire safety routine in full, and Sync and Install.
-- **Programs** (`?tab=programs`) lists every registered pack as a row: name, its `symptom` line, and how many sessions are run. Rows are grouped by `kind` in fixed order - Fundamentals, Fault programs (`protocol`), Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing. Within a group, packs sort by their optional `order` (lower first), then by registration order.
+- **Programs** (`?tab=programs`) lists every registered pack as a row: name, what it trains (`trains`), its `symptom` line after "Run this if:", and how many sessions are run. Rows are grouped by `kind` in fixed order - Fundamentals, Fault programs (`protocol`), Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing. Within a group, packs sort by their optional `order` (lower first), then by registration order.
 - **Match** (`?tab=match`) holds what is read at a match (Plan a stage, Stage math, Deep dive), the drill for the minute before the start, and the programs that train for a match. The drill and the programs are named by id in `renderer.js` (`MATCH_DRILL`, `MATCH_PACKS`).
 
 No pack is remembered between visits: a bare visit always shows Train, and Train's card is how a program under way is taken up again. Deep links, bookmarks, and the per-pack share stubs all name the pack in the address, which always enters the pack directly.
@@ -99,7 +99,8 @@ name:          string   // short label shown on the landing card and brand-home 
 kind?:         string   // "fundamental" | "protocol" | "overlay" | "supplement"; landing group (default protocol)
 order?:        number   // sort position within its landing group, lower first (default 50)
 noGun?:        boolean  // true for a pack trained without a gun; hides the safety routine
-symptom?:      string   // one "run this if" sentence on the landing card; the user's fault, not the pack.
+trains?:       string   // one sentence on the program row, a verb first: what the shooter does in the program
+symptom?:      string   // one sentence after "Run this if:" on the program row; the user's fault, not the pack.
                         // Also the pack's statement in the guess, answered rarely, sometimes or often
 matchOnly?:    boolean  // the symptom shows only in a match: not asked of a shooter who shoots none
 documentTitle: string   // applied to <title> when this pack is active

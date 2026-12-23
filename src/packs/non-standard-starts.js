@@ -28,6 +28,7 @@ registerPack({
   documentTitle: "TORRELD - Non-standard starts dry-fire",
   kind: "overlay",
   matchOnly: true,
+  trains: "Start with an empty chamber, from a table or with one hand.",
   symptom: "An empty chamber, a table start or a busy support hand spoils your first shots.",
   share: {
     title: "Non-standard starts dry-fire",
