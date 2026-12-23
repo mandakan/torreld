@@ -24,7 +24,7 @@
        switcher.js intercepts the click. The chevron marks it as tappable so it
        does not lean on the weak logo-as-home convention alone. */
     document.getElementById("brand").innerHTML =
-      '<a class="brand-home" href="./" aria-label="TORRELD, all programs">' +
+      '<a class="brand-home" href="' + (T.share.served ? "/" : "./") + '" aria-label="TORRELD, all programs">' +
         '<span class="brand-chevron" aria-hidden="true">&#8249;</span>' +
         '<span class="brand-word"><b>' + P.brand.pre + '</b>' + P.brand.post + '</span>' +
       '</a>';
@@ -82,13 +82,19 @@
       '</ol></div>';
   }
 
+  function nameOf(id){
+    var p = T.packs.find(function(x){ return x.id === id; });
+    return p ? p.name : "";
+  }
+
   function renderHero(P){
     document.getElementById("hero").innerHTML =
       '<div class="wrap"><p class="eyebrow">' + P.hero.eyebrow + '</p>' +
       '<h1>' + P.hero.title[0] + '<br><span class="dim">' + P.hero.title[1] + '</span></h1>' +
       '<p class="lede">' + P.hero.lede + '</p>' +
       '<div class="hero-readout"><span class="num">' + P.hero.readout.num +
-      '</span><span class="lab">' + P.hero.readout.label + '</span></div></div>';
+      '</span><span class="lab">' + P.hero.readout.label + '</span></div>' +
+      '<div class="hero-share">' + T.share.button(T.activeId, nameOf(T.activeId)) + '</div></div>';
   }
 
   function renderDiagnosis(d){
@@ -204,7 +210,8 @@
           '<div class="read-body"><ol>' + steps + '</ol></div></details>' +
         renderRead(c.read) +
         '<div class="spec">' + spec + '</div>' +
-        '<div class="arm">' + btn + '</div></div>';
+        '<div class="card-acts"><div class="arm">' + btn + '</div>' +
+          T.share.button(T.activeId + "/" + slug(c.label), c.title) + '</div></div>';
     }).join("");
     return '<section id="drills">' + head(dr.lane, dr.title) +
       '<p class="intro">' + dr.intro + '</p>' +

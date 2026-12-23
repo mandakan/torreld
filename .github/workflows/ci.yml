@@ -104,6 +104,9 @@ jobs:
       - name: Stage math check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/calc-check.mjs
 
+      - name: Share links check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/share-check.mjs
+
   screenshots:
     runs-on: ubuntu-latest
     needs: verify

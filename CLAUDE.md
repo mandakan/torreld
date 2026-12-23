@@ -145,7 +145,7 @@ dist/                Generated artifacts (gitignored)
   favicon.png        32x32 rasterized (requires rsvg-convert)
   apple-touch-icon.png  180x180 rasterized (requires rsvg-convert)
   og/                OG card images; SVG always written, PNG when rsvg-convert present
-  p/<id>/index.html  Per-pack share stubs; redirect to /?pack=<id>
+  p/<id>/index.html  The app at a program's own address; p/<id>/<drill>/ goes on to a drill
 ```
 
 ---

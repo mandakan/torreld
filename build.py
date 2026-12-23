@@ -13,12 +13,15 @@ from __future__ import annotations
 import base64
 import glob
 import hashlib
+import html
 import pathlib
 import re
 import shutil
 import subprocess
 import sys
+import textwrap
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -26,7 +29,7 @@ DIST = ROOT / "dist"
 SHELL = SRC / "framework" / "shell.html"
 STYLES = SRC / "framework" / "styles.css"
 FRAMEWORK_ORDER = ["progress.js", "log.js", "assess-core.js", "guess-core.js",
-                   "calc-core.js", "sync-blob.js", "timer.js", "renderer.js",
+                   "calc-core.js", "sync-blob.js", "timer.js", "share.js", "renderer.js",
                    "assess.js", "guess.js", "stage.js", "calc.js",
                    "switcher.js", "sync.js", "tv.js"]
 VENDOR_SYNC = ["sync-client.js", "sync-engine.js", "sync-player-id.js",
@@ -35,11 +38,10 @@ SYNC_HOSTS = "https://sync.gelopard.com https://sync-staging.gelopard.com"
 PACK_GLOB = str(SRC / "packs" / "*.js")
 
 SITE_ORIGIN = "https://torreld.urdr.dev"
-SITE_TITLE = "TORRELD"
-SITE_TAGLINE = "Dry-fire training packs"
 SITE_DESCRIPTION = (
-    "Par-time-driven dry-fire training packs. Mobile-first, offline, no accounts."
+    "Dry-fire programs for practical shooting, with a shot timer. Free, no account."
 )
+LINKS = SRC / "share-links.txt"
 
 FAVICON_SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
@@ -102,70 +104,155 @@ def extract_pack_meta(text: str, stem: str) -> dict:
         "name": name,
         "title": s_title or name,
         "tagline": s_tagline or "",
+        "symptom": plain_text(_field(text, "symptom") or ""),
         "description": s_desc or SITE_DESCRIPTION,
         "document_title": _field(text, "documentTitle") or (name + " - TORRELD"),
     }
 
 
-def _title_font_size(title: str) -> int:
-    """Pick a title size that fits the ~860px of card width left of the flame.
-
-    The OG template renders the title at x=80 with the flame starting near
-    x=980, so a long title at a fixed 96px would overrun the flame. Scale the
-    size down by title length (estimating ~0.6*size average glyph advance for
-    the bold sans stack) and clamp to a readable band.
-    """
-    if not title:
-        return 96
-    return max(40, min(96, int(860 / (0.6 * len(title)))))
+def plain_text(s: str) -> str:
+    """Pack copy as text: string escapes, tags and entities resolved."""
+    s = s.replace('\\"', '"')
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 
 
-def render_og_svg(template: str, title: str, tagline: str) -> str:
-    t = truncate(title, 30)
-    return (
-        template.replace("{{TITLE}}", escape_xml(t))
-        .replace("{{TITLESIZE}}", str(_title_font_size(t)))
-        .replace("{{TAGLINE}}", escape_xml(truncate(tagline, 48)))
-    )
+def slug(s: str) -> str:
+    """The same slug as renderer.js, so an address and a card id agree."""
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def extract_drills(text: str) -> list:
+    """Every drill of a pack: its label, slug, title, why and timer."""
+    drills, start = [], 0
+    for m in re.finditer(r'\btimer:\s*\{([^}]*)\}\s*,\s*label:\s*"((?:[^"\\]|\\.)*)"', text):
+        chunk = text[start:m.start()]
+        start = m.end()
+        titles = re.findall(r'\btitle:\s*"((?:[^"\\]|\\.)*)"', chunk)
+        why = _field(chunk[chunk.rfind("title:"):], "why") if titles else None
+        drills.append({
+            "label": m.group(2),
+            "slug": slug(m.group(2)),
+            "title": plain_text(titles[-1] if titles else m.group(2)),
+            "why": plain_text(why or ""),
+            "timer": dict(re.findall(r'(\w+):\s*"([^"]*)"', m.group(1))),
+        })
+    return drills
+
+
+# ---- Share images. Sizes are estimates of the DejaVu faces the build machine
+# draws with; the factors are wide enough that no text reaches the edge.
+_SANS = 'font-family="DejaVu Sans, Helvetica, sans-serif"'
+_MONO = 'font-family="DejaVu Sans Mono, monospace"'
+_WIDTH = 1040
+
+
+def _text(x, y, s, size, fill, family=_SANS, weight=400, extra="") -> str:
+    return (f'<text x="{x}" y="{y}" {family} font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill}"{extra}>{escape_xml(s)}</text>')
+
+
+def _fit(s: str, largest: int, width: int = _WIDTH, factor: float = 0.7) -> int:
+    """The largest font size, up to `largest`, at which s fits the width."""
+    return min(largest, int(width / (factor * max(1, len(s)))))
+
+
+def _paragraph(x, y, s, size, fill, width=_WIDTH, factor=0.58) -> str:
+    rows = textwrap.wrap(s, int(width / (size * factor)), break_on_hyphens=False)
+    return "".join(_text(x, round(y + i * size * 1.28), r, size, fill)
+                   for i, r in enumerate(rows))
+
+
+def _flame(x, y, scale) -> str:
+    return (f'<g transform="translate({x} {y}) scale({scale})">'
+            '<rect width="100" height="100" fill="url(#f)" mask="url(#t)"/></g>')
+
+
+def _wordmark(x, y) -> str:
+    return (f'<text x="{x}" y="{y}" {_MONO} font-size="34" letter-spacing="8" font-weight="700">'
+            '<tspan fill="#ffb02e">TORR</tspan><tspan fill="#dce3e5">ELD</tspan></text>')
+
+
+def _eyebrow(y, s) -> str:
+    return _text(82, y, s.upper(), 26, "#ffb02e", _MONO, 700, ' letter-spacing="5"')
+
+
+def og_default() -> str:
+    return (_flame(885, 145, 3.4) + _wordmark(80, 150)
+            + _text(80, 340, "Dry fire", 104, "#dce3e5", weight=700)
+            + _text(80, 420, "Drills with a shot timer", 44, "#b9c3c6"))
+
+
+def og_pack(name: str, symptom: str) -> str:
+    return (_flame(62, 48, 0.95) + _wordmark(168, 112)
+            + _text(80, 290, name, _fit(name, 104), "#dce3e5", weight=700)
+            + _eyebrow(380, "Run this if")
+            + _paragraph(80, 444, symptom, 46, "#b9c3c6"))
+
+
+def og_drill(pack_name: str, title: str, timer: dict) -> str:
+    """The par as the timer shows it, with the reps when the drill has a set."""
+    par = f"{float(timer['par']):.2f}"
+    x = 68 + round(190 * 0.602 * len(par)) + 36
+    read = _text(68, 540, par, 190, "#ffb02e", _MONO, 700)
+    glow = read.replace("<text", '<text filter="url(#g)" opacity=".55"', 1)
+    circuit = timer.get("mode") == "circuit"
+    out = (_flame(62, 48, 0.95) + _wordmark(168, 112) + _eyebrow(218, pack_name)
+           + _text(80, 320, title, _fit(title, 100), "#dce3e5", weight=700)
+           + glow + read
+           + _text(x, 470 if circuit else 500, "seconds par", 38, "#b9c3c6", _MONO))
+    if circuit:
+        out += _text(x, 526, timer["reps"] + " reps", 38, "#b9c3c6", _MONO)
+    return out
 
 
 def favicon_data_uri(svg: str) -> str:
     return "data:image/svg+xml," + urllib.parse.quote(svg, safe="")
 
 
-def render_head(favicon_uri: str, origin: str) -> str:
-    img = origin + "/og/default.png"
-    desc = escape_xml(SITE_DESCRIPTION)
+def _social(title: str, desc: str, url: str, img: str) -> str:
+    """The tags a link preview reads. Every value is escaped by the caller."""
     return (
+        '<meta name="description" content="' + desc + '">\n'
+        '<link rel="canonical" href="' + url + '">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:site_name" content="TORRELD">\n'
+        '<meta property="og:title" content="' + title + '">\n'
+        '<meta property="og:description" content="' + desc + '">\n'
+        '<meta property="og:url" content="' + url + '">\n'
+        '<meta property="og:image" content="' + img + '">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:alt" content="' + title + '">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="' + title + '">\n'
+        '<meta name="twitter:description" content="' + desc + '">\n'
+        '<meta name="twitter:image" content="' + img + '">'
+    )
+
+
+def render_head(favicon_uri: str, origin: str, meta: "dict | None" = None) -> str:
+    """Head of the app: the site's own, or a program's when meta is given."""
+    icons = (
         '<link rel="icon" type="image/svg+xml" href="' + favicon_uri + '">\n'
         # apple-touch-icon is a live-site-only asset (site-relative path); it will
         # not load under file://, which is harmless -- the inline data: favicon
         # covers offline use.
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
-        '<meta name="description" content="' + desc + '">\n'
-        '<meta property="og:type" content="website">\n'
-        '<meta property="og:site_name" content="TORRELD">\n'
-        '<meta property="og:title" content="TORRELD - dry-fire training">\n'
-        '<meta property="og:description" content="' + desc + '">\n'
-        '<meta property="og:url" content="' + origin + '/">\n'
-        '<meta property="og:image" content="' + img + '">\n'
-        '<meta property="og:image:width" content="1200">\n'
-        '<meta property="og:image:height" content="630">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:image" content="' + img + '">'
     )
+    if meta is None:
+        return icons + _social("TORRELD - dry-fire training", escape_xml(SITE_DESCRIPTION),
+                               origin + "/", origin + "/og/default.png")
+    pid = escape_xml(meta["id"])
+    return icons + _social(escape_xml(meta["title"]), escape_xml(meta["description"]),
+                           origin + "/p/" + pid + "/", origin + "/og/" + pid + ".png")
 
 
-def render_stub(meta: dict, origin: str) -> str:
-    pid = meta["id"]
-    # pid_attr is the HTML-attribute-safe form (defense-in-depth: no-op for valid
-    # [a-z0-9-] slugs, but guards against a hypothetical id containing " or &).
-    pid_attr = escape_xml(pid)
-    title = escape_xml(meta["title"])
-    desc = escape_xml(meta["description"])
-    app_url = origin + "/?pack=" + pid_attr
-    stub_url = origin + "/p/" + pid_attr
-    img = origin + "/og/" + pid_attr + ".png"
+def render_stub(pack_id: str, pack_name: str, drill: dict, origin: str) -> str:
+    """A drill's address: its own preview, then on to its card in the program."""
+    path = pack_id + "/" + drill["slug"]
+    title = escape_xml(drill["title"] + " - " + pack_name)
+    to = "/p/" + pack_id + "/"
+    anchor = "#drill-" + drill["slug"]
     return (
         '<!doctype html>\n'
         '<html lang="en">\n'
@@ -173,33 +260,54 @@ def render_stub(meta: dict, origin: str) -> str:
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<title>' + title + ' - TORRELD</title>\n'
-        '<meta name="description" content="' + desc + '">\n'
-        '<link rel="canonical" href="' + app_url + '">\n'
         '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
-        '<link rel="icon" type="image/png" href="/favicon.png">\n'
-        '<meta property="og:type" content="website">\n'
-        '<meta property="og:site_name" content="TORRELD">\n'
-        '<meta property="og:title" content="' + title + '">\n'
-        '<meta property="og:description" content="' + desc + '">\n'
-        '<meta property="og:url" content="' + stub_url + '">\n'
-        '<meta property="og:image" content="' + img + '">\n'
-        '<meta property="og:image:width" content="1200">\n'
-        '<meta property="og:image:height" content="630">\n'
-        '<meta property="og:image:alt" content="' + title + ' - TORRELD dry-fire training">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n'
-        '<meta name="twitter:title" content="' + title + '">\n'
-        '<meta name="twitter:description" content="' + desc + '">\n'
-        '<meta name="twitter:image" content="' + img + '">\n'
-        # pid is a validated [a-z0-9-] slug (see validate_pack_id), so JS-string
-        # interpolation is safe here without HTML escaping.
-        '<script>location.replace("/?pack=' + pid + '" + location.hash);</script>\n'
+        + _social(title, escape_xml(drill["why"]), origin + "/p/" + path + "/",
+                  origin + "/og/" + path + ".png") + '\n'
+        # Ids and slugs are [a-z0-9-] only, so they are safe inside the string.
+        '<script>location.replace("' + to + '" + location.search + "' + anchor + '");</script>\n'
         '</head>\n'
         '<body>\n'
-        '<noscript><meta http-equiv="refresh" content="0;url=/?pack=' + pid_attr + '">'
-        '<p><a href="/?pack=' + pid_attr + '">Open TORRELD - ' + title + '</a></p></noscript>\n'
+        '<noscript><meta http-equiv="refresh" content="0;url=' + to + anchor + '">'
+        '<p><a href="' + to + anchor + '">' + title + '</a></p></noscript>\n'
         '</body>\n'
         '</html>\n'
     )
+
+
+# ---- Addresses that have been out in the world. A drill that is renamed or
+# removed keeps its old address by pointing it at another one.
+LINKS_NOTE = """# Every address of a program or a drill that has been live, one per line.
+# `python3 build.py --add-links` adds new ones. Never delete a line: when a
+# drill is renamed or removed, point the old address at another drill:
+#   program/old-name -> program/new-name
+"""
+
+
+def parse_links(text: str) -> dict:
+    """{address: None, or the address it now points to}"""
+    links = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            old, _, new = line.partition("->")
+            links[old.strip()] = new.strip() or None
+    return links
+
+
+def check_links(links: dict, current: set) -> list:
+    """What is wrong with the list of addresses, as messages."""
+    errors = []
+    for path in sorted(current - set(links)):
+        errors.append(f"{path} is new: run `python3 build.py --add-links`")
+    for old, new in links.items():
+        if new is None and old not in current:
+            errors.append(f"{old} is gone and people may have its link: "
+                          f"write `{old} -> program/drill` in src/share-links.txt")
+        elif new is not None and old in current:
+            errors.append(f"{old} exists but src/share-links.txt points it at {new}")
+        elif new is not None and ("/" not in old or "/" not in new or new not in current):
+            errors.append(f"{old} -> {new}: both must be program/drill, and the second must exist")
+    return errors
 
 
 _SLUG_RE = re.compile(r'^[a-z0-9][a-z0-9-]*$')
@@ -280,6 +388,19 @@ def main() -> int:
         print("no packs in src/packs/ - at least one is required", file=sys.stderr)
         return 1
 
+    drills = {pathlib.Path(p).stem: extract_drills(read(pathlib.Path(p))) for p in pack_files}
+    current = set(drills) | {f"{pid}/{d['slug']}" for pid, ds in drills.items() for d in ds}
+    links = parse_links(read(LINKS)) if LINKS.exists() else {}
+    if "--add-links" in sys.argv:
+        links.update({path: None for path in current - set(links)})
+        LINKS.write_text(LINKS_NOTE + "".join(
+            path + (f" -> {links[path]}" if links[path] else "") + "\n" for path in sorted(links)),
+            encoding="utf-8")
+    errors = check_links(links, current)
+    if errors:
+        print("\n".join("::error:: " + e for e in errors), file=sys.stderr)
+        return 1
+
     # Validate each pack's JS-registered id against its filename stem.
     for p in pack_files:
         stem = pathlib.Path(p).stem
@@ -292,20 +413,24 @@ def main() -> int:
 
     packs = "\n\n".join(read(pathlib.Path(p)) for p in pack_files)
 
-    head = render_head(favicon_data_uri(FAVICON_SVG), SITE_ORIGIN)
-    out = (
-        shell.replace("<!-- INJECT:HEAD -->", head)
-        .replace("<!-- INJECT:STYLES -->", styles)
+    base = (
+        shell.replace("<!-- INJECT:STYLES -->", styles)
         .replace("<!-- INJECT:PACKS -->", packs)
         .replace("<!-- INJECT:FRAMEWORK -->", framework)
     )
+    icon = favicon_data_uri(FAVICON_SVG)
+    out = base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN))
 
     blocks = re.findall(r"<script>(.*?)</script>", out, re.S)
     if len(blocks) != 1 or "<script" in out.replace("<script>", "", 1):
         print("expected exactly one plain <script> block", file=sys.stderr)
         return 1
     policy = '<meta http-equiv="Content-Security-Policy" content="' + csp(blocks[0]) + '">'
-    out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, 1)
+
+    def with_policy(page: str) -> str:
+        return page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + policy, 1)
+
+    out = with_policy(out)
 
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(out, encoding="utf-8")
@@ -313,34 +438,55 @@ def main() -> int:
     # ---- favicon + OG + per-pack share stubs ----
     og_template = read(SRC / "framework" / "og-template.svg")
     og_dir = DIST / "og"
-    og_dir.mkdir(exist_ok=True)
+    for old in (og_dir, DIST / "p"):   # no page left behind by a renamed drill
+        shutil.rmtree(old, ignore_errors=True)
 
     (DIST / "favicon.svg").write_text(FAVICON_SVG, encoding="utf-8")
     rasterized = rasterize(DIST / "favicon.svg", DIST / "favicon.png", 32, 32)
     rasterize(DIST / "favicon.svg", DIST / "apple-touch-icon.png", 180, 180,
               background="#0a0d0e")
 
-    def emit_og(name: str, title: str, tagline: str):
-        svg_path = og_dir / (name + ".svg")
-        svg_path.write_text(render_og_svg(og_template, title, tagline),
-                            encoding="utf-8")
-        rasterize(svg_path, og_dir / (name + ".png"), 1200, 630)
+    images = {"default": og_default()}
+    title_tag = re.search(r"<title>.*?</title>", base).group(0)
 
-    emit_og("default", SITE_TITLE, SITE_TAGLINE)
+    def emit(path: str, page: str):
+        folder = DIST / "p" / path
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(page, encoding="utf-8")
 
+    by_path = {}
     for p in pack_files:
         stem = pathlib.Path(p).stem
         meta = extract_pack_meta(read(pathlib.Path(p)), stem)
-        emit_og(stem, meta["title"], meta["tagline"])
-        stub_dir = DIST / "p" / stem
-        stub_dir.mkdir(parents=True, exist_ok=True)
-        (stub_dir / "index.html").write_text(render_stub(meta, SITE_ORIGIN),
-                                             encoding="utf-8")
+        name = plain_text(meta["name"])
+        images[stem] = og_pack(name, meta["symptom"])
+        # A program's address serves the app itself: a reload stays in place
+        # and a copied address carries the program's own preview.
+        emit(stem, with_policy(
+            base.replace("<!-- INJECT:HEAD -->", render_head(icon, SITE_ORIGIN, meta))
+            .replace(title_tag, "<title>" + meta["document_title"] + "</title>", 1)))
+        for d in drills[stem]:
+            path = stem + "/" + d["slug"]
+            images[path] = og_drill(name, d["title"], d["timer"])
+            by_path[path] = render_stub(stem, name, d, SITE_ORIGIN)
+            emit(path, by_path[path])
+    for old, new in links.items():
+        if new:
+            emit(old, by_path[new])
+
+    def draw(item):
+        svg_path = og_dir / (item[0] + ".svg")
+        svg_path.parent.mkdir(parents=True, exist_ok=True)
+        svg_path.write_text(og_template.replace("{{BODY}}", item[1]), encoding="utf-8")
+        rasterize(svg_path, svg_path.with_suffix(".png"), 1200, 630)
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(draw, images.items()))
 
     pack_names = [pathlib.Path(p).stem for p in pack_files]
     print(
         f"built {DIST/'index.html'}  ({len(out):,} bytes, "
-        f"{len(pack_files)} pack(s): {', '.join(pack_names)})"
+        f"{len(pack_files)} pack(s): {', '.join(pack_names)}; {len(by_path)} drill addresses)"
     )
     if not rasterized:
         print("note: rsvg-convert not found - wrote SVGs only, skipped PNGs "
