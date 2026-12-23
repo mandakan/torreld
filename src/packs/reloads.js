@@ -236,8 +236,8 @@ registerPack({
       title: "The science, mapped to the drills",
       intro: "Most advice on reloads is what good shooters agree on. These are the places where the program also rests on research about how people learn movements.",
       items: [
-        { map: "Index-and-insert &middot; magwell as target", h: "Small targets take time", body: "Small things far away take longer to hit (Fitts' law). The magwell is small. The same hold on the magazine every time helps." },
-        { map: "Eyes-on-the-mag &middot; vision leads",       h: "The eyes get there first",            body: "When skilled people reach for or catch something, they look at the place before the hand arrives, and the hand follows the eyes." },
+        { map: "Index-and-insert", h: "Small targets take time", body: "Small things far away take longer to hit (Fitts' law). The magwell is small. The same hold on the magazine every time helps." },
+        { map: "Eyes-on-the-mag",       h: "The eyes get there first",            body: "When skilled people reach for or catch something, they look at the place before the hand arrives, and the hand follows the eyes." },
         { map: "Index-and-insert &middot; random delay",      h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
         { map: "Par timer &middot; log",                       h: "Measure to learn",                  body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." }
       ],

@@ -269,10 +269,10 @@ registerPack({
       intro: "To plan a stage you see, remember and move. Hardly any of it has been studied in practical shooting, so the research below comes from nearby fields.",
       items: [
         { map: "Chunk-and-anchor &middot; Position-snapshot recall", h: "Experts remember in chunks", body: "Chess masters remember groups of pieces as one. Do the same with a stage: split it into four to six positions." },
-        { map: "Eye walk-through &middot; vision-first planning",   h: "Look first, then act",     body: "The best aimers look longer at the target before they act (the 'quiet eye'). It seems to help them plan the movement." },
-        { map: "PETTLEP rehearsal &middot; real-time imagery",       h: "Practice in your head counts",     body: "Many studies together show a small to medium gain. PETTLEP says to make it like the real thing: place, position, speed and feeling." },
-        { map: "Chunk-and-anchor &middot; random delay, varied stages", h: "Change makes it stick",  body: "Ten reps of one stage teach you that stage. With a new stage each time you do worse today, but learn how to plan." },
-        { map: "Match-day cueing &middot; don't think mechanics on the buzzer", h: "Plan before, trust it after the beep", body: "People who start to think about how they move, in a skill they already know, often get worse under pressure." }
+        { map: "Eye walk-through",   h: "Look first, then act",     body: "The best aimers look longer at the target before they act (the 'quiet eye'). It seems to help them plan the movement." },
+        { map: "PETTLEP rehearsal",       h: "Practice in your head counts",     body: "Many studies together show a small to medium gain. PETTLEP says to make it like the real thing: place, position, speed and feeling." },
+        { map: "Chunk-and-anchor &middot; a new stage each rep", h: "Change makes it stick",  body: "Ten reps of one stage teach you that stage. With a new stage each time you do worse today, but learn how to plan." },
+        { map: "On match day", h: "Plan before, trust it after the beep", body: "People who start to think about how they move, in a skill they already know, often get worse under pressure." }
       ],
       caveat: "<b>Honest limit.</b> The research comes from chess, other aiming sports, golf and the lab. Hardly anyone has studied how shooters plan a stage. Your match results decide."
     },

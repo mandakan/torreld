@@ -205,7 +205,7 @@ registerPack({
       items: [
         { map: "Every drill &middot; the exact start", h: "You learn what you practise",           body: "Skill in a movement mostly stays with that movement. Practising the start you will meet helps more than practising an ordinary draw." },
         { map: "One-handed steel &middot; eyes on the point", h: "The eyes go first",         body: "The best aimers look at an exact point before they move. Thinking of the target also works better than thinking of your hands." },
-        { map: "Random delay &middot; interleaved starts", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
+        { map: "Random delay &middot; a new start each rep", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
         { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." }
       ],
       caveat: "<b>Honest limit.</b> The science mostly comes from labs and other sports; your timer settles it. Stage 3's briefing leaves open whether the string must be <em>held</em>; One-handed steel assumes it must. Confirm at the walkthrough."

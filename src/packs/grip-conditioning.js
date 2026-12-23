@@ -145,11 +145,11 @@ registerPack({
       title: "The science, mapped to the drills",
       intro: "This program rests on what good shooters agree on about the grip, and on a few studies of strength and learning. They leave much open.",
       items: [
-        { map: "Crush endurance &middot; support hand", h: "The support hand does the squeezing", body: "Most top shooters agree: the firing hand stays light and works the trigger, the support hand squeezes hard. Park and Jedlinski both teach it." },
+        { map: "Support-hand crush endurance", h: "The support hand does the squeezing", body: "Most top shooters agree: the firing hand stays light and works the trigger, the support hand squeezes hard. Park and Jedlinski both teach it." },
         { map: "Wrist-lock + forearm set",              h: "Joints before squeeze",             body: "Hwansik Kim controls recoil mostly by locking wrists, elbows and shoulders, and trains that rather than a stronger squeeze." },
-        { map: "Both drills &middot; the honest limit",  h: "The gain is small", body: "Hand training adds about 4&nbsp;kg of grip strength. Little of what you gain on a gripper carries over to another hold." },
-        { map: "Why no pressure-matching drill",         h: "A light squeeze is hard to repeat", body: "People are bad at finding the same light pressure twice, and better when they squeeze hard." },
-        { map: "Placement stays with the gun",           h: "You learn what you practise",           body: "These drills make the hand stronger. Where it sits on the gun is a skill, and takes a gun to practise." }
+        { map: "Both drills",  h: "The gain is small", body: "Hand training adds about 4&nbsp;kg of grip strength. Little of what you gain on a gripper carries over to another hold." },
+        { map: "Why there is no light-squeeze drill",         h: "A light squeeze is hard to repeat", body: "People are bad at finding the same light pressure twice, and better when they squeeze hard." },
+        { map: "Why Grip-first uses the gun",           h: "You learn what you practise",           body: "These drills make the hand stronger. Where it sits on the gun is a skill, and takes a gun to practise." }
       ],
       caveat: "<b>Honest limit.</b> The studies are not on top shooters, and many are not on shooters at all. Chris Sajnog, a tactical instructor, teaches a hard squeeze with <em>both</em> hands. Your log decides.",
     },

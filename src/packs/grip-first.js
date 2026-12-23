@@ -260,11 +260,11 @@ registerPack({
       intro: "Most shooting advice is what good shooters agree on. These are the places where the program also rests on research about how people learn movements.",
       items: [
         { map: "Move-and-regrip &middot; random delay", h: "Change makes it stick", body: "Reps that change tend to go worse on the day, but you remember more later and cope better with something new." },
-        { map: "Dry vs live split",                     h: "You learn what you practise",          body: "Skill in a movement mostly stays with that movement. Dry fire trains what is there; recoil and the next shot take live rounds." },
-        { map: "Eyes-closed index &middot; visualisation", h: "Practice in your head counts",         body: "Many studies together show a small to medium gain from practising in your head. Going through the grip that way is real practice." },
-        { map: "Target-focused presentation &middot; vision-first", h: "The eyes go first",  body: "The best aimers look longer at the target before they act. Thinking of the target also works better than thinking of your hands." },
+        { map: "Dry fire and live fire",                     h: "You learn what you practise",          body: "Skill in a movement mostly stays with that movement. Dry fire trains what is there; recoil and the next shot take live rounds." },
+        { map: "Eyes-closed index &middot; practice in your head", h: "Practice in your head counts",         body: "Many studies together show a small to medium gain from practising in your head. Going through the grip that way is real practice." },
+        { map: "Target-focused presentation", h: "The eyes go first",  body: "The best aimers look longer at the target before they act. Thinking of the target also works better than thinking of your hands." },
         { map: "Par timer &middot; log",                h: "Measure to learn",                   body: "You learn from seeing the result. The par time gives one for every rep, and the log shows whether you improve." },
-        { map: "Reading the result &middot; consistency before bias", h: "First the same, then right", body: "If the dot lands somewhere new each time, fix that first. A miss that repeats points to one cause: look for it between sessions." }
+        { map: "Reading the result", h: "First the same, then right", body: "If the dot lands somewhere new each time, fix that first. A miss that repeats points to one cause: look for it between sessions." }
       ],
       caveat: "<b>Honest limit.</b> The gain from changing the task is clear in the lab, less so in real sport, and hardly studied in practical shooting. Your own timer and targets decide."
     },
