@@ -293,6 +293,7 @@
        slide from there after it. A drag has already shown the movement. */
     var slide = sheet && v !== was && !reduced() && !consoleEl.classList.contains("settle");
     var topBefore = slide ? consoleEl.getBoundingClientRect().top : 0;
+    if(v !== was) endSizing();
     if(v && !was && sheet){
       var a = document.activeElement;
       returnFocus = (a && a !== document.body) ? a : null;
@@ -408,9 +409,29 @@
   /* ----- Edit timer disclosure (phones; always open on desktop) ----- */
   function setSettings(open){
     if(!setToggle || !settingsEl) return;
+    var size = isSheet() && isOpen() && !reduced();
+    var from = size ? consoleEl.offsetHeight : 0;
+    endSizing();
     setToggle.setAttribute("aria-expanded", open ? "true" : "false");
     settingsEl.classList.toggle("open", !!open);
     if(!open) closeProgConfirm(false);
+    if(size) sizeSheet(from);
+  }
+  /* The sheet's top edge travels to its new height. */
+  var sizeTimer = 0;
+  function sizeSheet(from){
+    var to = consoleEl.offsetHeight;
+    if(Math.abs(to - from) < 1) return;
+    consoleEl.style.height = from + "px";
+    void consoleEl.offsetWidth;
+    consoleEl.classList.add("sizing");
+    consoleEl.style.height = to + "px";
+    sizeTimer = setTimeout(endSizing, surfaceMs() + 20);
+  }
+  function endSizing(){
+    clearTimeout(sizeTimer);
+    consoleEl.classList.remove("sizing");
+    consoleEl.style.height = "";
   }
 
   /* Reset progression asks once, in place. */
@@ -456,6 +477,7 @@
   function beginDrag(e){
     drag.on = true;
     clearTimeout(slideTimer);
+    endSizing();
     consoleEl.classList.remove("snapping", "closing");
     setY(0);
     try { consoleEl.setPointerCapture(drag.id); } catch(er){}

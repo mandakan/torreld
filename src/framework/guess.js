@@ -94,8 +94,10 @@
     if(!el.hasAttribute("tabindex") && !/^(BUTTON|A|INPUT)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
     try { el.focus({ preventScroll: true }); } catch(e){ el.focus(); }
   }
-  function scrollTop(){
+  /* A new page of this view: from the top, moving in like any view. */
+  function turn(){
     try { window.scrollTo({ top: 0, behavior: "instant" }); } catch(e){ window.scrollTo(0, 0); }
+    T.enterView("in");
   }
 
   /* The questions */
@@ -207,9 +209,9 @@
       persist();
       renderResult();
       focusOn("#as-h");
-      scrollTop();
+      turn();
     }
-    else if(act === "again"){ renderForm(); focusOn("#as-h"); scrollTop(); }
+    else if(act === "again"){ renderForm(); focusOn("#as-h"); turn(); }
   }
 
   /* ----- For switcher.js ----- */

@@ -71,7 +71,7 @@ TV mode (`docs/ARCHITECTURE.md`, "TV") is the desktop layout zoomed for the room
 
 ## Motion
 
-Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. That test reads only the styles; what moves without one (a page drawn in parts, a jump) is `scripts/load-check.mjs` for the load and `scripts/a11y.mjs` check 2c for scrolling. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.
+Nothing moves by accident. Every transition and animation takes its length and curve from the tokens at the top of `styles.css`, and `tests/test_motion.py` fails a raw value. That test reads only the styles; what moves without one (a page drawn in parts, a jump) is `scripts/load-check.mjs` for the load, `scripts/motion-check.mjs` for every change of view and the sheet, and `scripts/a11y.mjs` check 2c for scrolling. Motion here does three jobs and no others: it answers a touch, it shows where something came from, and it points once at a change the reader did not make.
 
 | Token | Length | Used for |
 |---|---|---|
@@ -90,20 +90,21 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | The sheet, opened or closed by a tap | Slides from where its top edge was to where it rests, 240 ms, the scrim fading with it | Same movement as a drag, so the two ways feel like one control |
 | The sheet, dragged | Follows the finger; on release it travels the rest in proportion (120 ms at least) | Direct manipulation |
 | The page loads | The empty top bar, then the whole view at once where it will stay; nothing fades, slides or changes place. `scripts/load-check.mjs` watches every frame | A page that assembles itself in view looks broken |
-| Into a program, or Forward | Page fades in and rises 12 px | Going deeper |
-| Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
+| Into a program, or Forward; the next page of the test or the guess | The new page is there at once and rises 12 px. It does not fade: the page is dark, and a fade from nothing is a blink | Going deeper |
+| Back to the landing, or the brand link | The page is there at once and comes down 12 px | Going up, the way the chevron points |
 | A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
-| Train, Programs, Match | The view fades in, 140 ms, with no movement | A tab is beside a tab, neither deeper nor up |
+| Train, Programs, Match | The view is replaced at once, with no movement | A tab is beside a tab, neither deeper nor up |
 | Arm timer, Run, Next drill | The page scrolls to the armed card, which starts under the top bar with its steps open; the bar flashes once. On a phone the sheet stays shut (Next drill closes it) | The drill is there to read before it is run, and the bar is where Start is |
 | A choice in Stage math or Plan a stage | What it gave opens in place under the buttons, 180 ms; the page does not move | The answer comes from the button |
 | Start in the phone's bar | The sheet slides up with the set already under way | The readout is read from where the shooter stands, and the result prompt has a place |
 | End session | The sheet closes and the page scrolls to the result under the plan, which takes the focus | The result is far from the last drill; it must be seen, not only spoken |
 | Opening or closing the sheet, by tap, drag, Escape or Back | The page behind does not move | The sheet is a layer over the page, not a place in it |
+| Edit timer, on a phone | The sheet's top edge travels to the new height, 240 ms, both ways; Start stands still under the thumb | The sheet is one surface, whatever its height |
 | "How to run it", Edit timer, the judge row, the reset confirm | Content fades in and drops 4 px from its control; closing is instant | What was dismissed is gone |
 | A press on Start, Next drill, the judge buttons, the switches | Scales to 97% for 80 ms | The touch landed |
 | Timer armed from a card, par changed by the progression | One glow or colour flash, 700 ms | The page changed something the reader was not looking at |
-| A link lands on a card | The card's border flashes amber once | Which card |
-| The Sync sheet opens | Fades in and rises 12 px, like a view | It is a place, not a notice |
+| A link lands on a card | The card's border flashes amber once, from outside or from a link in the app | Which card |
+| The Sync sheet opens | Fades in over the page and rises 12 px | It is a place, not a notice |
 
 Left still on purpose: the digits (they count, they do not tween), the streak and progression figures, and the Start button during a set.
 

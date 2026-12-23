@@ -302,6 +302,7 @@
       '<p class="as-leave"><button type="button" class="as-link" data-act="quit">Stop the test</button></p>'
     );
     focusOn('[data-act="next"]');
+    turn();
     say(t.name + (r.over ? ": no clean rung up to " : ": clean at ") + sec(r.par));
   }
   function next(){
@@ -313,7 +314,7 @@
     run.phase = "card";
     renderCard();
     focusOn("#as-h");
-    scrollTop();
+    turn();
   }
   function finish(){
     var at = Date.now();
@@ -324,7 +325,7 @@
     persist();
     renderResult();
     focusOn("#as-h");
-    scrollTop();
+    turn();
   }
 
   /* The result */
@@ -388,8 +389,10 @@
     var live = document.getElementById("timerLive");
     if(live) live.textContent = text;
   }
-  function scrollTop(){
+  /* A new page of this view: from the top, moving in like any view. */
+  function turn(){
     try { window.scrollTo({ top: 0, behavior: "instant" }); } catch(e){ window.scrollTo(0, 0); }
+    T.enterView("in");
   }
 
   /* ----- Clicks ----- */
@@ -417,13 +420,13 @@
       mode = "run";
       renderCard();
       focusOn("#as-h");
-      scrollTop();
+      turn();
     }
     else if(act === "go") begin();
     else if(act === "clean") judged(true);
     else if(act === "miss") judged(false);
     else if(act === "next") next();
-    else if(act === "again"){ renderSetup(); focusOn("#as-h"); scrollTop(); }
+    else if(act === "again"){ renderSetup(); focusOn("#as-h"); turn(); }
     else if(act === "quit"){ if(T.goHome) T.goHome(); }
   }
 

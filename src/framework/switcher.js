@@ -163,14 +163,22 @@
     html.style.scrollBehavior = was;
   }
 
-  /* The arriving view moves in: "in" for deeper, "back" for up or Back. */
+  /* The arriving view moves into place: "in" for deeper, "back" for up or
+     Back. It never fades: the page under it is dark, so a fade is a blink. A
+     tab beside a tab ("") does not move. */
   function enter(dir){
     ["hero", "app"].forEach(function(id){
       var el = document.getElementById(id);
       if(!el) return;
       el.removeAttribute("data-enter");
+      if(!dir) return;
       void el.offsetWidth;
       el.setAttribute("data-enter", dir);
+      if(el._enterBound) return;
+      el._enterBound = true;
+      el.addEventListener("animationend", function(e){
+        if(e.target === el) el.removeAttribute("data-enter");
+      });
     });
   }
 
@@ -268,7 +276,7 @@
     }
     T.renderLanding(tab);
     jumpTo(0);
-    enter("tab");
+    enter("");
   }
 
   function onPop(e){
@@ -286,7 +294,7 @@
     if(!key && urlTab() !== T.tab){
       T.renderLanding(urlTab());
       jumpTo(st.y || 0);
-      enter("tab");
+      enter("");
       return;
     }
     /* The same view. A step that opens or closes the sheet keeps the address
@@ -326,6 +334,9 @@
       var u = new URL(window.location.href);
       u.hash = id;
       hReplace(hState(), u.toString());
+      /* Known from here on, or the step that closes the timer sheet reads as
+         a step to this section and moves the page. */
+      lastHash = "#" + id;
     } catch(er){}
     if(ev.detail === 0){
       if(!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
@@ -366,8 +377,12 @@
       if(at && document.getElementById(at)){
         hReplace(hState(), (viewUrl(id) || "") + "#" + at);
         lastHash = "#" + at;
-        toHash();
+        /* Find the place with the page at rest, then let it move in. */
+        enter("");
         arrived();
+        toHash();
+        enter("in");
+        landed(document.getElementById(at));
       }
     });
     /* A link to a place in the page ("Source:", a drill in a session): note
@@ -400,6 +415,17 @@
       if(l && T.plan){ ev.preventDefault(); openView(PLAN); return; }
       var a = ev.target.closest && ev.target.closest('#hero a[data-pack]');
       if(a && isPack(a.getAttribute("data-pack"))){ ev.preventDefault(); openPack(a.getAttribute("data-pack")); }
+    });
+  }
+
+  /* The card a link inside the app led to flashes, as :target does for a link
+     from outside: a replaced address sets no :target. */
+  function landed(card){
+    card.classList.add("landed");
+    card.addEventListener("animationend", function done(e){
+      if(e.target !== card) return;
+      card.classList.remove("landed");
+      card.removeEventListener("animationend", done);
     });
   }
 
@@ -488,6 +514,7 @@
   T.openGuess = openGuess;
   T.openCalc = openCalc;
   T.goHome = goHome;
+  T.enterView = enter;
   /* A link code is read before boot: boot rewrites this entry's address. */
   T.boot = function(){
     try {
