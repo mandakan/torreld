@@ -79,11 +79,6 @@
     return gain * (chance === undefined ? 1 : chance) / cost;
   }
 
-  /* Seconds a make-up costs from three places, and what a disappearing
-     target costs when something else is shot while it opens. Torreld's own
-     estimates; the page says so. */
-  var COSTS = { on: 0.3, target: 0.8, position: 3, bonus: 0.6 };
-
   /* The hit factor with the choice taken. */
   function withChoice(points, time, gain, cost, chance){
     return hitFactor(points + gain * (chance === undefined ? 1 : chance), time + cost);
@@ -101,6 +96,6 @@
   T.calcCore = {
     ZONES: ZONES, MISS: MISS, HITS: HITS, PROCEDURAL: PROCEDURAL, STEEL: STEEL, CHOICES: CHOICES,
     hitFactor: hitFactor, paper: paper, gained: gained,
-    COSTS: COSTS, worthUnder: worthUnder, paysUnder: paysUnder, withChoice: withChoice, rows: rows
+    worthUnder: worthUnder, paysUnder: paysUnder, withChoice: withChoice, rows: rows
   };
 })();

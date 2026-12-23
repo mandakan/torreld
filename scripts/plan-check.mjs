@@ -73,12 +73,12 @@ for (const name of engines) {
 
   // The levels: the numbers follow, and the choices made stay open.
   for (const [lv, past] of [['new', '56 23.4 s 2.39'], ['strong', '69 13.2 s 5.23'], ['pro', '73 10.6 s 6.89']]) {
-    await page.locator(`[data-pl-level="${lv}"]`).tap();
+    await page.locator(`[data-level="${lv}"]`).tap();
     const got = (await page.locator('#plBody .st-table').first().locator('tr:last-child td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
     if (got !== past) fail(name, `running past P2 at level ${lv} reads "${got}"`);
     if ((await page.locator('.st-answer:visible').count()) !== 5) fail(name, `level ${lv} closed an answer`);
     if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
-    if ((await page.getAttribute(`[data-pl-level="${lv}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
+    if ((await page.getAttribute(`[data-level="${lv}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
   }
   if (!(await page.textContent('#plBody')).includes('was worth 3.9')) fail(name, 'the last scene does not follow the level');
   await look(page, `${name} level pro`);
@@ -107,6 +107,11 @@ for (const name of engines) {
   await page.locator('.st-answer [data-calc-open]').click();
   await page.waitForSelector('#stChart svg');
   if (await page.$('#pl-h')) fail(name, 'both lessons are on screen');
+  await page.locator('[data-level="new"]').click();
+  await page.goBack();
+  await page.waitForSelector('#pl-h');
+  if ((await page.getAttribute('[data-level="new"]', 'aria-pressed')) !== 'true') fail(name, 'the level did not follow from Stage math');
+  if (!(await page.textContent('#plBody')).includes('hit factor 2.42')) fail(name, 'the numbers did not follow the level from Stage math');
   await browser.close();
 }
 
