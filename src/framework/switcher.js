@@ -490,9 +490,16 @@
   T.goHome = goHome;
   /* A link code is read before boot: boot rewrites this entry's address. */
   T.boot = function(){
-    var code = T.sync ? T.sync.takeCode() : null;
-    boot();
-    if(T.sync) T.sync.init(code);
-    if(T.tv) T.tv.init();
+    try {
+      var code = T.sync ? T.sync.takeCode() : null;
+      boot();
+      if(T.sync) T.sync.init(code);
+      if(T.tv) T.tv.init();
+    } finally {
+      /* The view stands: show it. Its styles settle first, so nothing set up
+         on the way starts a transition. */
+      void document.body.offsetWidth;
+      document.body.classList.remove("booting");
+    }
   };
 })();

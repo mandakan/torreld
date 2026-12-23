@@ -89,6 +89,9 @@ jobs:
       - name: Accessibility check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/a11y.mjs
 
+      - name: Load check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/load-check.mjs
+
       - name: Sync check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/sync-check.mjs
 

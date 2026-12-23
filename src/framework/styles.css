@@ -102,6 +102,13 @@ h1,h2,h3,h4{font-weight:800;letter-spacing:.02em;line-height:1.1;margin:0}
 }
 .skip:focus{top:calc(var(--safe-top) + 8px); outline:2px solid var(--text); outline-offset:2px}
 
+/* ===== Load =====
+   The shell reaches the screen before the script that fills it. Until the view
+   is drawn only the empty top bar shows, and what the script sets up on the
+   way does not animate. T.boot (switcher.js) takes the class off. */
+.booting > :not(.topbar){visibility:hidden}
+.booting *{transition:none !important}
+
 /* ===== Top bar ===== */
 .topbar{
   position:sticky;
