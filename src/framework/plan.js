@@ -67,7 +67,7 @@
           p("T4 can be shot from two places. From P1 it is far away and partly covered. From P2 it is close and open. Where do you take it?") +
           sketch("The stage from above. T1 to T3 are shot from P1, T5 from P2 and T6 to T8 from P3. T4 can be shot from P1 or P2.", { t5: "P2", wall: true }) + KEY,
         yes: sum("P1", "P2") + p("You aim longer, " + one(lv.far) + "&nbsp;s more for the two shots, and get an A and a C."),
-        no: sum("P2", "P2") + p("Two A at your normal speed. The points that are missing up to " + P.ROUNDS * 5 + " went on the other targets."),
+        no: sum("P2", "P2") + p("Two A at normal speed. The points that are missing up to " + P.ROUNDS * 5 + " went on the other targets."),
         then: p(lv.points + "&nbsp;points in " + one(lv.time) + "&nbsp;s is " + one(P.rate(lv)) + "&nbsp;points a second, the <a href=\"?calc=1\" data-calc-open>hit factor</a>. " +
             one(lv.far) + "&nbsp;s is worth " + pts(lv.far * P.rate(lv)) + " here and the C loses " + P.far(lv) + ". From P1, T4 costs " + pts(P.farCost(lv)) + " more.") +
           p("Nothing is won back for them. You stop in P2 for T5 either way.") });
@@ -158,7 +158,7 @@
       p("<b>A stop:</b> one second of running and the time to get the gun up, from the same table. " +
         "College-aged men and women lost 0.7&nbsp;s " + a("https://doi.org/10.3390/sports7020045", "when they had to turn in a short run") + ". We found no one who has timed a stop on a stage.") +
       p("<b>T4 from P1 and the reload on the run:</b> our own estimates.") +
-      p("To measure your stop, run from one mark to another past a third, first straight through and then with a stop at it.");
+      p("To measure a stop, run from one mark to another past a third, first straight through and then with a stop at it.");
   }
 
   function body(){ return where() + past() + reload() + remember() + change() + short(); }
@@ -170,8 +170,8 @@
       p("You have seen the stage once. Where do you shoot what, and will you remember it at the beep?") +
       '<p class="st-skip"><a href="#st-short">Go to the short version</a></p>' +
       L.levels() + '<div id="plBody">' + body() + '</div>' +
-      h("Your own stage") +
-      p("Take a stage from your last match and draw it. Was there a stop you could have left out?") +
+      h("Another stage") +
+      p("Take a stage from a match and draw it. Is there a stop that can be left out?") +
       p("The drills in Stage planning train the rest: splitting the plan, going through it in your head and changing it late.") +
       '<div class="as-acts"><a class="btn-go as-go" href="?pack=stage-planning" data-pack="stage-planning">Open Stage planning</a></div>' +
       times() +

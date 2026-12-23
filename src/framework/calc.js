@@ -33,7 +33,7 @@
   /* ----- The view ----- */
   function chrome(){
     document.body.classList.add("is-landing", "is-calc");
-    document.title = "Your numbers - TORRELD";
+    document.title = "Calculator - TORRELD";
     document.getElementById("brand").innerHTML =
       '<a class="brand-home" href="./" aria-label="TORRELD, all programs">' +
         '<span class="brand-chevron" aria-hidden="true">&#8249;</span>' +
@@ -56,7 +56,7 @@
     document.getElementById("app").innerHTML = '<section class="assess calc"><div class="calc-grid">' +
       '<div class="calc-main">' +
         '<p class="as-count">Stage math</p>' +
-        '<h1 class="as-h" id="calc-h">Your numbers</h1>' +
+        '<h1 class="as-h" id="calc-h">Calculator</h1>' +
         '<p class="as-note">Enter what you expect on this stage.</p>' +
         '<div class="calc-fields">' +
           field("calcPoints", "points", "Points") +

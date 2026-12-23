@@ -178,12 +178,12 @@
         no: p("You keep " + ac + "&nbsp;points and " + one(on) + "&nbsp;s."),
         then: p("This stage gives " + one(slow) + "&nbsp;points a second, and " + one(on) + "&nbsp;s of it is worth " + one(cost(on, slow)) +
             ". The hits did not change. The price of the time did.") +
-          p("The third shot " + (even(left) ? "comes out even" : (left > 0 ? "wins " : "still loses ") + pts(Math.abs(left))) + " here, on one of the slowest stages you meet.") });
+          p("The third shot " + (even(left) ? "comes out even" : (left > 0 ? "wins " : "still loses ") + pts(Math.abs(left))) + " here, on one of the slowest stages at this level.") });
   }
 
   function range(l){ return one(l.slow) + " to " + one(l.fast); }
   function levelTable(){
-    return table("Pays under hit factor, " + V.group(lv.group).name, ["Level", "Your stages", "C, still there", "D, still there", "Miss, run back"],
+    return table("Pays under hit factor, " + V.group(lv.group).name, ["Level", "Stages", "C, still there", "D, still there", "Miss, run back"],
       V.levels(lv.group).map(function(l){
         return [l.name, '<span class="st-range">' + one(l.slow) + "-" + one(l.fast) + '</span>', one(C.paysUnder(gain("c", l.pf), l.on)), one(C.paysUnder(gain("d", l.pf), l.on)), one(C.paysUnder(gain("miss", l.pf), l.run))];
       }));
@@ -194,7 +194,7 @@
     return h("Where the answer turns", "st-pay") +
       p("The two stages above are two places on the chart below, at " + one(V.rate(lv)) + " and " + one(lv.points / lv.slowTime) + ". The flat lines are what a make-up gives. " +
         "The rising line is what its time costs, and where they meet the answer turns.") +
-      p("About eight in ten of your stages are in the shaded part, hit factor " + range(lv) + ".") +
+      p("For a shooter at this level about eight stages in ten are in the shaded part, hit factor " + range(lv) + ".") +
       p("A miss lies far above: it costs " + C.MISS + " and you have no A for it, so making it up gives " + gain("miss", lv.pf) + ".") +
       '<div class="as-opts">' +
         '<div class="as-opt st-cost"><label class="as-opt-l" for="stCost">Time the make-up costs</label>' +
@@ -206,7 +206,7 @@
       '</div>' +
       '<figure class="st-fig"><figcaption>Points gained and points lost</figcaption>' +
         '<ul class="st-key"><li><span class="k-pays"></span>Gain, pays</li><li><span class="k-not"></span>Gain, does not pay</li>' +
-          '<li><span class="k-cost"></span>Cost of the time</li><li><span class="k-band"></span>Your stages</li></ul>' +
+          '<li><span class="k-cost"></span>Cost of the time</li><li><span class="k-band"></span>Stages at this level</li></ul>' +
         '<div id="stChart"></div></figure>' +
       '<div id="stLimits"></div>' +
       p("Say you have already swung to the next target when you understand that the last hit was a D. Going back costs more than staying did. " +
@@ -218,7 +218,7 @@
           ? "The D pays on the slower stages at every level. On the fastest it can lose up to a point. The C pays on none of them. "
           : "The D pays on every stage in the table, at every level. The C does so only on the slower ones, if at all. ") +
         "Running back for a miss pays on a New shooter's stages and on hardly any of a Pro's.") +
-      p("Which hit factor is yours? Look in the results of your last match for a stage like this one.");
+      p("The results of a match show the hit factor on each stage. Look for a stage like this one.");
   }
 
   function leaveOne(){
@@ -251,7 +251,7 @@
     return h("The short version", "st-short") +
       '<ul class="st-rules">' +
         rule("Miss", "Make it up", "Before you leave the position. After that, only if the stage is under hit factor 4.", "yes") +
-        rule("D", "Make it up", "If you are still on the target" + (major ? " and this is not one of your fastest stages." : "."), "yes") +
+        rule("D", "Make it up", "If you are still on the target" + (major ? " and the stage is not among the fastest." : "."), "yes") +
         rule("C", "Leave it", major ? "An A gives back one point." : "Unless the stage is slow and you are sure of the A.", "no") +
         rule("Not seen", "Leave it", "You do not know what the shot would replace.", "no") +
         rule("Disappears", "Shoot it", "If you can shoot another target while it moves. If you must wait, divide " + gain("bonus", "minor") +
@@ -271,7 +271,7 @@
       p("<b>Still there, and the swing with two shots:</b> " + a(L_.TABLE_URL, "a table by the instructor Greg Hamilton") +
         " from the 1990s. It times two shots in a row. A third shot has to be decided on, and may take longer.") +
       p("<b>Target left, position left:</b> our own estimates, put together from the same table and the time a turn takes in a short run. We found no one who has timed them.") +
-      p("To measure your third shot on the range: fire two at a target, a third when you see the second hit, and read the last split.");
+      p("To measure a third shot on the range: fire two at a target, a third when you see the second hit, and read the last split.");
   }
 
   function body(){ return scenes() + lines() + leaveOne() + short(); }
@@ -284,7 +284,7 @@
       p("You see where your shots went. Shoot again, or go on?") +
       '<p class="st-skip"><a href="#st-short">Go to the short version</a></p>' +
       L_.levels() + '<div id="stBody">' + body() + '</div>' +
-      h("Your numbers") +
+      h("Another stage") +
       p("Enter a stage and see what each choice may cost.") +
       '<div class="as-acts"><a class="btn-go as-go" href="?numbers=1" data-numbers-open>Open the calculator</a></div>' +
       times() +

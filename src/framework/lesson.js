@@ -76,15 +76,15 @@
   /* ----- The group and the level the numbers are for, shared by the lessons ----- */
   function share(){
     var l = V.now;
-    return l.share + " of the best hit factor in your division, as a mean over a big match." +
+    return l.share + " of the best hit factor in the division, as a mean over a big match." +
       (l.few ? " We found too few shooters at this level in " + V.group(l.group).name + ", so we worked these numbers out from the level beside it." : "");
   }
   function levels(){
-    return '<div class="as-opts"><div class="as-opt"><span class="as-opt-l" id="lvGroup">You shoot</span>' +
+    return '<div class="as-opts"><div class="as-opt"><span class="as-opt-l" id="lvGroup">Power factor</span>' +
       '<div class="st-places" role="group" aria-labelledby="lvGroup">' + V.GROUPS.map(function(g){
         return '<button type="button" data-group="' + g.id + '" aria-pressed="' + (g.id === V.now.group) + '">' + g.name + '</button>';
       }).join("") + '</div></div>' +
-      '<div class="as-opt"><span class="as-opt-l" id="lvName">Your level</span>' +
+      '<div class="as-opt"><span class="as-opt-l" id="lvName">Level</span>' +
       '<div class="st-places" role="group" aria-labelledby="lvName">' + V.levels(V.now.group).map(function(l){
         return '<button type="button" data-level="' + l.id + '" aria-pressed="' + (l === V.now) + '">' + l.name + '</button>';
       }).join("") + '</div>' +
