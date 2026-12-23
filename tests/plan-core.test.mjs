@@ -10,32 +10,37 @@ for (const f of ['calc-core.js', 'plan-core.js']) {
   vm.runInNewContext(readFileSync(new URL(`../src/framework/${f}`, import.meta.url), 'utf8'), { window, Math, Array, Object });
 }
 const P = window.TORRELD.planCore;
-const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+const L = [...P.LEVELS];
 
-test('the first plan: every target from where it is easiest', () => {
-  const a = P.plan('P2', 'P2');
-  assert.equal(a.points, 80);
-  near(a.time, 16);
-  near(a.hf, 5);
-  assert.equal(P.ROUNDS, 16);
+test('a better level is faster at everything and scores more', () => {
+  for (let i = 1; i < L.length; i++) {
+    assert.ok(P.rate(L[i]) > P.rate(L[i - 1]) && L[i].points > L[i - 1].points);
+    for (const k of ['time', 'stop', 'far', 'moving', 'standing']) assert.ok(L[i][k] < L[i - 1][k], `${L[i].id} ${k}`);
+  }
+  assert.ok(L.every((l) => l.points <= P.ROUNDS * 5));
 });
 
-test('T4 from P1 loses while P2 is a stop anyway, and wins when it is not', () => {
-  const stop = P.plan('P2', 'P2'), far = P.plan('P1', 'P2'), past = P.plan('P1', 'P3');
-  assert.ok(far.stops && !past.stops);
-  assert.ok(far.hf < stop.hf);
-  assert.ok(past.hf > stop.hf);
+test('T4 from P1 loses at every level while P2 is a stop anyway', () => {
+  for (const l of L) {
+    const far = P.plan(l, 'P1', 'P2');
+    assert.ok(far.stops && far.hf < P.plan(l, 'P2', 'P2').hf, l.id);
+  }
+});
+
+test('running past P2 loses for the new shooter and gives more the better the level', () => {
+  assert.ok(P.gain(L[0]) < 0);
+  for (let i = 1; i < L.length; i++) assert.ok(P.gain(L[i]) > P.gain(L[i - 1]));
+  assert.ok(P.gain(L[1]) > 0 && P.gain(L[1]) < 1);
 });
 
 test('the points the text counts with agree with the hit factors', () => {
-  near(P.farCost, 4);
-  near(P.stopCost, 7.5);
-  near(P.gain, 3.5);
-  assert.equal(P.MISS, 13);
-  assert.ok(P.MISS / 4 < P.gain && P.MISS / 4 > P.gain * 0.9);   // one miss in four takes nearly all of it
-  assert.ok(P.MISS / 2 > P.gain);                                // every other time takes more
+  for (const l of L) {
+    const past = P.plan(l, 'P1', 'P3'), stop = P.plan(l, 'P2', 'P2');
+    assert.ok(!past.stops);
+    assert.equal(past.hf > stop.hf, P.gain(l) > 0, l.id);
+    assert.ok(P.MISS / 2 > P.gain(l), `${l.id}: a miss every other time should turn the plan`);
+    assert.ok(P.dryIn(l) > 4 && P.dryIn(l) < 9);
+  }
 });
 
-test('running dry one time in seven is about where the two reloads are even', () => {
-  assert.equal(Math.round(1 / P.dryShare), 7);
-});
+test('an unknown level is Club', () => assert.equal(P.level('x').id, 'club'));

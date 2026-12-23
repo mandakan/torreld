@@ -140,6 +140,13 @@ notes and links. This file is the consolidated list.
 - Sprinting 5, 10 and 20 m and stopping, tested twice (2025): speed, distance and
   time to stop. The par times of Go and stop and Out and back are estimated from
   it. https://doi.org/10.5114/jhk/189659
+- Longer and shorter turns in college students (Lockie et al., 2019): what a turn
+  costs in a short run. Used by Plan a stage. https://doi.org/10.3390/sports7020045
+- Greg Hamilton, Insights: handgun times by level, as printed by Joe Huffman (2009).
+  Used by Plan a stage.
+  https://blog.joehuffman.org/2009/08/27/by-the-numbers-the-draw-splits-and-reloads/
+- Results of two Swedish level III matches (Shoot'n Score It, 2026), added up by
+  level with no names. Used by Plan a stage.
 - Braking drills in youth handball (2024) and youth tennis (2026).
   https://doi.org/10.1080/02640414.2024.2356440 ,
   https://doi.org/10.5114/biolsport.2026.159558

@@ -3,6 +3,7 @@
 //   - In from the landing and from the Stage planning program; Back leaves the
 //     same way, and a reload keeps the view.
 //   - Each choice opens its answer in place, and the page does not move.
+//   - A level changes the numbers and leaves the choices made open.
 //   - No paragraph runs over 50 words, and no number is missing.
 //   - Every step passes axe and fits the screen with no sideways scroll.
 //
@@ -67,8 +68,20 @@ for (const name of engines) {
   const all = await page.textContent('#app');
   if (/NaN|undefined|Infinity/.test(all)) fail(name, 'a number is missing in the text');
   const sums = (await page.locator('.st-table').first().locator('td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
-  if (sums !== '80 16.0 s 5.00 78 16.4 s 4.76 78 14.9 s 5.23') fail(name, `the three plans read "${sums}"`);
+  if (sums !== '66 18.5 s 3.57 64 19.3 s 3.32 64 17.8 s 3.60') fail(name, `the three plans read "${sums}"`);
   await look(page, `${name} every choice made`);
+
+  // The levels: the numbers follow, and the choices made stay open.
+  for (const [lv, past] of [['new', '56 23.4 s 2.39'], ['strong', '69 13.2 s 5.23'], ['pro', '73 10.6 s 6.89']]) {
+    await page.locator(`[data-pl-level="${lv}"]`).tap();
+    const got = (await page.locator('#plBody .st-table').first().locator('tr:last-child td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
+    if (got !== past) fail(name, `running past P2 at level ${lv} reads "${got}"`);
+    if ((await page.locator('.st-answer:visible').count()) !== 5) fail(name, `level ${lv} closed an answer`);
+    if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
+    if ((await page.getAttribute(`[data-pl-level="${lv}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
+  }
+  if (!(await page.textContent('#plBody')).includes('was worth 3.9')) fail(name, 'the last scene does not follow the level');
+  await look(page, `${name} level pro`);
 
   // On to the program, back, and in from the program's own link.
   await page.locator('[data-pack="stage-planning"]').tap();
