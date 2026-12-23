@@ -92,6 +92,7 @@ One curve, `--ease-enter` (fast start, soft landing): everything that moves here
 | Into a program, or Forward | Page fades in and rises 12 px | Going deeper |
 | Back to the landing, or the brand link | Page fades in and comes down 12 px | Going up, the way the chevron points |
 | A section tab | The page scrolls there; the tab underline does not animate | The scroll is the motion |
+| Train, Programs, Match | The view fades in, 140 ms, with no movement | A tab is beside a tab, neither deeper nor up |
 | Arm timer, Run, Next drill | The page scrolls to the armed card, which starts under the top bar with its steps open; the bar flashes once. On a phone the sheet stays shut (Next drill closes it) | The drill is there to read before it is run, and the bar is where Start is |
 | A choice in Stage math or Plan a stage | What it gave opens in place under the buttons, 180 ms; the page does not move | The answer comes from the button |
 | Start in the phone's bar | The sheet slides up with the set already under way | The readout is read from where the shooter stands, and the result prompt has a place |
@@ -124,9 +125,9 @@ These are non-regression standards. A change that breaks one of these should not
   - ESC and the system Back dismiss the mobile timer sheet. Dragging the sheet always has the grip button's tap as its single-pointer alternative (WCAG 2.5.7).
   - When the sheet is collapsed, the panel gets `inert` so focus and screen readers skip the hidden controls.
 - **Accessibility: WCAG 2.2 AA** - `scripts/a11y.mjs` is the gate and runs on every PR in Chromium and WebKit. It covers:
-  - axe's WCAG 2.2 A and AA rules on the landing and every pack, with the timer sheet closed, open, and with Edit timer open.
+  - axe's WCAG 2.2 A and AA rules on Train, Programs, Match and every pack, with the timer sheet closed, open, and with Edit timer open.
   - At 360 x 640 the open sheet shows the readout, the status, Start/Stop and Next drill without scrolling, and every sheet control is at least 44 px.
-  - Back and Forward (landing, pack, tabs, the sheet, a resumed pack), a timer stopped when its pack is left, and dragging the sheet.
+  - Back and Forward (the three top-level tabs, pack, section tabs, the sheet, a session run from Train), a timer stopped when its pack is left, and dragging the sheet.
   - Contrast: body-size text is at least 4.5:1 on every surface. `--muted2` is the dimmest token allowed for text; `--dim` is for decoration and display-size type only.
   - Names: a control's accessible name contains its visible text, and each Arm button names its drill.
   - Timer state is spoken through the `#timerLive` status region (stand by, go, rest, done). The digit readout stays silent.

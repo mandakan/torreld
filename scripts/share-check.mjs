@@ -117,7 +117,7 @@ for (const name of engines) {
 
   // From the landing into a program, reload where one was reading, and back.
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) {} });
-  await page.goto(base);
+  await page.goto(base + '/?tab=programs');
   await page.locator(`.pcard[data-pack="${b.id}"]`).click();
   if ((await path()) !== `/p/${b.id}/`) fail(name, `opening a program gave ${await path()}`);
   await page.evaluate(() => window.scrollTo(0, 900));
@@ -127,7 +127,7 @@ for (const name of engines) {
   if (Math.abs(y - 900) > 4) fail(name, `a reload moved the page from 900 to ${y}`);
   await page.goBack();
   await page.waitForFunction(() => document.body.classList.contains('is-landing'), null, { timeout: 4000 }).catch(() => fail(name, 'Back did not reach the landing'));
-  if ((await path()) !== '/') fail(name, `the landing is at ${await path()}`);
+  if ((await path()) !== '/?tab=programs') fail(name, `Back from a program gave ${await path()}, not the list it was opened from`);
   await page.goForward();
   await page.waitForFunction((id) => window.TORRELD.activeId === id, b.id, { timeout: 4000 }).catch(() => fail(name, 'Forward did not reach the program'));
   // The other views leave the program's address behind.

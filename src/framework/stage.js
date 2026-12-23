@@ -42,16 +42,6 @@
   /* Seconds `points` are worth on a usual stage at level `l`, as printed. */
   function worth(points, l){ return n1(C.worthUnder(points, usual(l).hf)); }
 
-  /* ----- The landing: the way in ----- */
-  function heroHtml(){
-    return '<div class="hero-find hero-calc" role="group" aria-labelledby="hero-calc-h">' +
-      '<p class="hero-leak-h" id="hero-calc-h">At a match</p>' +
-      '<p class="hero-test"><a class="calc-open" href="?calc=1" data-calc-open>Stage math</a>' +
-        '<span class="hero-test-hint">When a make-up or a disappearing target pays.</span></p>' +
-      (T.plan ? T.plan.linkHtml() : "") +
-    '</div>';
-  }
-
   /* ----- The scenes ----- */
   /* The hits on a target and their sum. `out` is a hit the third replaced. */
   function hits(list, sum){
@@ -236,7 +226,7 @@
   document.addEventListener("click", onClick);
 
   T.stage = {
-    show: show, leave: leave, heroHtml: heroHtml,
+    show: show, leave: leave,
     isActive: function(){ return active; }
   };
 })();

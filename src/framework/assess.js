@@ -115,11 +115,10 @@
       if(guess) return guess;
       return '<div class="hero-find" role="group" aria-labelledby="hero-find-h">' +
         '<p class="hero-leak-h" id="hero-find-h">Find your fault</p>' +
-        '<p class="hero-test"><a class="as-open" href="?test=1" data-test-open>Test it</a>' +
-          '<span class="hero-test-hint">Dry fire, 5 or 15 minutes.</span></p>' +
-        (T.guess ? '<p class="hero-test"><a class="as-open alt" href="?guess=1" data-guess-open>Guess it</a>' +
-          '<span class="hero-test-hint">Questions, 1 minute, no gun.</span></p>' : "") +
-      '</div>';
+        '<div class="find-two">' +
+          '<a class="find-btn" href="?test=1" data-test-open><b>Test it</b><span>5 or 15 min, dry fire</span></a>' +
+          (T.guess ? '<a class="find-btn" href="?guess=1" data-guess-open><b>Guess it</b><span>1 min, no gun</span></a>' : "") +
+        '</div></div>';
     }
     var p = A.pick(t.results);
     return '<div class="hero-leak" role="group" aria-labelledby="hero-leak-h">' +

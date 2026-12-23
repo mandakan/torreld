@@ -11,28 +11,33 @@ How TORRELD assembles, boots, and renders. Read [`../CLAUDE.md`](../CLAUDE.md) f
 1. **Pack registry bootstrap** - `window.TORRELD = { packs: [], activeId: null }` and the `registerPack(p)` helper.
 2. **Packs** (`src/packs/*.js`) - each file calls `registerPack({ id, name, documentTitle, kind?, symptom?, share?, data })`. The `share` block holds `{ title, tagline, description }`. The build uses it to generate per-pack OG images and share stubs; at runtime the landing picker reads `share.tagline` and `share.description` for each pack card. `data` is the PROGRAM object (see "Data model" below). `kind` ("protocol" | "overlay" | "supplement", default protocol) groups the pack on the landing picker; `symptom` is the one-sentence "run this if" line on its landing card.
 3. **Framework** (`src/framework/progress.js`, `log.js`, `timer.js`, `renderer.js`, `switcher.js`, in that load order) - attach `TORRELD.progress`, `TORRELD.storage`, `TORRELD.log`, `TORRELD.timer`, `TORRELD.render`, `TORRELD.renderLanding`, `TORRELD.openPack`, `TORRELD.goHome`, and `TORRELD.boot`.
-4. **Boot** - `TORRELD.boot()` picks the initial view three ways: a valid `?pack=<id>` in the URL enters that pack; otherwise a remembered pack (`torreld.lastPack.v1`, read through `TORRELD.storage()`) resumes it, with the landing entry put below it in history so Back reaches the list; otherwise the **landing picker** renders. It then wires the timer.
+4. **Boot** - `TORRELD.boot()` picks the initial view from the address: a valid `?pack=<id>` (or `/p/<id>/` on the site) enters that pack, a view's own parameter enters that view, and anything else shows the **top level** at the tab the address names (Train when it names none). It then wires the timer.
 
 The timer **console markup is static HTML** in the shell (`#console`), not rendered from pack data - it's shared UI, not content. On the landing view it is hidden via `body.is-landing`.
 
 Page section order (pack view): top bar (brand-home and the section tabs) → hero → program → drills → diagnosis → evidence → references → footer → colophon (source + support links) → fixed timer console. On the landing view, `#hero` is a masthead and `#app` is the pack-card grid; the section nav and console are empty/hidden.
 
-### Landing picker and pack navigation
+### The top level and pack navigation
 
-There is no in-topbar pack switcher. Pack selection is a **landing view** (`renderer.renderLanding`): a masthead plus one card per registered pack. Cards are grouped by `kind` in fixed order - Fundamentals, Fault programs (`protocol`), Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing. Within a group, packs sort by their optional `order` (lower first), then by registration order. The landing also shows the shared dry-fire safety routine below the groups.
+There is no in-topbar pack switcher. With no pack active the page shows the **top level** (`renderer.renderLanding(tab)`), three views with a tab each: on a phone a bar fixed at the bottom (`#tabs`, outside the top bar because the top bar's backdrop filter would hold a fixed child), on a wide screen the same three links in the top bar (`#topnav`, where a pack puts its section tabs).
 
-`switcher.js` mirrors the last-entered pack to feature-detected `localStorage` under `torreld.lastPack.v1`, via the shared `TORRELD.storage()` probe that `progress.js` exposes (one storage-detection path for both features). When storage is blocked (the no-storage preview sandbox) the mirror is skipped and every bare visit shows the landing - a clean degradation. Deep links, bookmarks, and the per-pack share stubs all use `?pack=<id>`, which always enters the pack directly.
+- **Train** (the bare address) answers what to do now. First a card: the next session of the program run last (`TORRELD.log.last()`, first session not yet run; when that program is done, the fundamental after it) with a Run button that opens the program and presses that session's own Run; on a first visit, Start here; nothing when a test or a guess has named a program. Then "Find your fault" or its last result, the dry-fire safety routine in full, and Sync and Install.
+- **Programs** (`?tab=programs`) lists every registered pack as a row: name, its `symptom` line, and how many sessions are run. Rows are grouped by `kind` in fixed order - Fundamentals, Fault programs (`protocol`), Overlays, Supplements - each group with a mono heading and a one-line hint; empty groups render nothing. Within a group, packs sort by their optional `order` (lower first), then by registration order.
+- **Match** (`?tab=match`) holds what is read at a match (Plan a stage, Stage math, Deep dive), the drill for the minute before the start, and the programs that train for a match. The drill and the programs are named by id in `renderer.js` (`MATCH_DRILL`, `MATCH_PACKS`).
+
+No pack is remembered between visits: a bare visit always shows Train, and Train's card is how a program under way is taken up again. Deep links, bookmarks, and the per-pack share stubs all name the pack in the address, which always enters the pack directly.
 
 ### History: Back and Forward
 
-`switcher.js` owns the history model; every entry's state is `{v, pack, fromLanding, sheet, y}`, and every history call is guarded so the page still works without history (it only loses Back between views).
+`switcher.js` owns the history model; every entry's state is `{v, pack, fromLanding, sheet, y}`, and a top-level entry also has `{tab, fromTrain}`, and every history call is guarded so the page still works without history (it only loses Back between views).
 
-- **Push:** a landing card, and the "Next: <pack>" link after a pack's last session. The new pack opens at the top; the entry left behind keeps its scroll (`y`).
-- **Up:** the brand link goes back to the landing entry below the pack when there is one (`fromLanding`), otherwise it pushes a new landing entry. It never replaces.
+- **Push:** a program row, Run on Train, and the "Next: <pack>" link after a pack's last session. The new pack opens at the top; the entry left behind keeps its scroll (`y`).
+- **Tabs:** from Train a tab is a new entry (`fromTrain`), so Back returns to Train. Between Programs and Match the entry is replaced, and the Train tab goes back to the Train entry when there is one, so Back never walks through tabs. The tab already on screen scrolls to its top.
+- **Up:** the brand link goes back to the top-level entry below the pack when there is one (`fromLanding`), which is the tab the pack was opened from; otherwise it pushes a new Train entry. It never replaces.
 - **No entry:** the section tabs scroll to their section and replace the hash. Other in-page anchors (session items, Go to, Source) keep the browser default, so Back returns to the place the reader jumped from. `?sound=` is a preference and replaces, keeping the entry's state.
 - **Sheet:** on a phone each opening of the timer sheet pushes an entry on the same URL (`sheet:true`, see `timer.js`). Back closes the sheet first; closing it any other way steps off that entry. Forward into an old sheet entry does not reopen it.
 - **popstate** renders the view the URL names (landing or pack) at that entry's scroll and lets the timer match the sheet to the entry. Leaving a pack, by Up, Back or a pack link, stops the timer and ends a running session without recording it (`TORRELD.timer.leave`).
-- **Arrivals:** a shared `?pack=` link only adds state to its entry, so Back leaves to where the link was followed from. A bare URL that resumes the last pack has the landing entry below it.
+- **Arrivals:** a shared `?pack=` link only adds state to its entry, so Back leaves to where the link was followed from.
 
 ### Scroll is ours
 
@@ -195,7 +200,7 @@ Design and reasons: `docs/superpowers/specs/2026-12-21-fault-test-design.md`.
 - `src/framework/assess-core.js` is the rules, pure: the five tests (first par, step, floor), the ladder (`ladder`, `rep`: four clean of five pass a rung, two not clean fail it, a failed first rung walks up to three rungs slower, "over" when none holds), and the reading (`rows`, `pick`, `change`). The table of targets and how often each element comes up in a stage is here and nowhere else. `tests/assess-core.test.mjs` covers it.
 - `src/framework/assess.js` is the view and the stored list (`torreld.tests.v1`, a list that only grows). The view has its own address (`?test=1`) and history entry, owned by `switcher.js`; it is drawn into `#hero` and `#app` with the timer console hidden, like the landing. Its steps: set-up, a test's card with the rep display, the par found, the result. A run lives in memory only, so Back, the brand link or a reload drop a test under way and nothing partial is stored.
 - A rep is `TORRELD.timer.rep({par, dmin, dmax, onGo, onTick, onPar})`: the timer's beeps and random delay, drawn by the test's own readout. The drill timer and its sheet are not used, and a test changes no drill's par.
-- The landing hero shows "Find your fault" with the two ways in (Test it, Guess it), the last guess when no test has been run, or the last test result with a link to the program it names. A test result goes before a guess.
+- Train shows "Find your fault" with the two ways in (Test it, Guess it), the last guess when no test has been run, or the last test result with a link to the program it names. A test result goes before a guess.
 - Sync: the blob carries `tests`, joined by the union on id (see "Sync between devices").
 
 `scripts/assess-check.mjs` runs two short tests by taps at 360 x 640 in Chromium and WebKit.
@@ -220,7 +225,7 @@ For the walk-through at a match: is a make-up shot, or a target that may be left
 - `src/framework/level-core.js` is the four levels both lessons count with, by share of the division's best hit factor, in three groups (`GROUPS`: minor, Open major, Standard major), and the one picked (`now`). `LEVELS` is minor; the major groups move its points, times and range by measured factors. A level carries its power factor (`pf`). A level's points, times, range of stages and seconds are written here and nowhere else, with where each comes from in the file's head and on the pages ("Where the times come from"). The method, the figures as totals and the scripts are in `docs/levels/` and `scripts/levels/`, with no personal data. `tests/level-core.test.mjs` holds the numbers to those figures and what the lesson says about the levels to the numbers.
 - `src/framework/stage.js` is a lesson, at `?calc=1`. It answers in seconds: how long a make-up may take at each level, against how long it takes from where the shooter stands, so nobody needs a hit factor to use it. Four scenes put a choice and show what it gave once it is made; the choices live in memory. Then two tables, a target that may be left, and the rules of thumb, with a link to them at the top. "Why the seconds differ" comes after the rules: the hit factor, what a slow and a fast stage do to the seconds, and how to guess it before the start. A new level redraws `#stBody` and keeps the choices. Every number is computed from `calc-core.js` and `level-core.js`, on a stage worth 120 points (`levelCore.paces`), a common size at the eight matches. `answer` in `calc-core.js` calls a choice even when the printed seconds are within 6%. The writing rule is in CLAUDE.md, "Copy".
 - `src/framework/calc.js` is the deep dive, at `?numbers=1`, opened from the end of the lesson. A level and a slow, usual or fast stage fill in the points and the time, and a scenario fills in what the choice gains and takes; all four can be typed instead, with a comma too, and typing lets go of what was picked. It shows the hit factor before and after, the time each choice may take on the stage, a bar chart of the make-ups by hit factor (green pays, grey does not) with the stage marked, and the hit factor under which a disappearing target pays. The charts are inline SVG, each with its numbers in text.
-- Both have their own history entry, owned by `switcher.js`. Nothing is stored. The landing hero links to the reading only, in a group of its own, "At a match".
+- Both have their own history entry, owned by `switcher.js`. Nothing is stored. Match links to both, under "In the walk-through".
 - Not counted: a no-shoot beside the target, and a make-up that lands in a worse zone than an A (the chance covers it as no gain).
 
 `scripts/calc-check.mjs` checks the limits, the numbers, Back and a reload by taps at 360 x 640 in Chromium and WebKit; `scripts/tv-check.mjs` checks arrows reach every field.
@@ -232,7 +237,7 @@ The lesson beside Stage math: where to shoot a target two positions can see, whe
 - `src/framework/plan-core.js` is the stage and what each plan comes to, pure: eight paper targets, three positions. The points of a hit come from `calc-core.js` and the levels from `level-core.js`. `tests/plan-core.test.mjs` holds the text's arithmetic to the hit factors at every level.
 - `src/framework/plan.js` is the view, at `?plan=1`, with its own history entry owned by `switcher.js`. The sketch is inline SVG, drawn from the plan it shows. The level and the choices live in memory; a new level redraws `#plBody` and keeps the choices.
 - `src/framework/lesson.js` holds what the two lessons share: the choice and its answer, the level picker, tables, rules of thumb and SVG helpers.
-- It is opened from the landing's "At a match" group and from the Stage planning program, and ends with a link to that program.
+- It is opened from Match and from the Stage planning program, and ends with a link to that program.
 
 `scripts/plan-check.mjs` runs it by taps at 360 x 640 in Chromium and WebKit.
 

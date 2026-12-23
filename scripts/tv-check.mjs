@@ -125,6 +125,17 @@ for (const name of engines) {
   if (lost.length) fail(`${name} landing`, `not reachable by arrows: ${lost.join(', ')}`);
   await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.activeElement && document.activeElement.blur(); });
 
+  // The tabs answer Enter, and what they show is in reach of the arrows.
+  for (const tab of ['match', 'programs']) {
+    await page.focus(`#topnav a[data-tab="${tab}"]`);
+    await page.keyboard.press('Enter');
+    if ((await page.evaluate(() => window.TORRELD.tab)) !== tab) fail(name, `Enter on the ${tab} tab did not show it`);
+    await axe(page, `${name} tv ${tab}`);
+    const lostTab = await unreachable(page);
+    if (lostTab.length) fail(`${name} ${tab}`, `not reachable by arrows: ${lostTab.join(', ')}`);
+  }
+  await page.evaluate(() => { window.scrollTo({ top: 0, behavior: 'instant' }); document.activeElement && document.activeElement.blur(); });
+
   // Open a program with arrows and Enter.
   if (!(await pressUntil(page, 'ArrowDown', (a) => a && /\bpcard\b/.test(a.cls), 30))) fail(name, 'arrows never reached a program card');
   if (shots) await page.screenshot({ path: `${shots}/${name}-landing.png` });
