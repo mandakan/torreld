@@ -9,7 +9,7 @@
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, resolve, extname } from 'node:path';
 
 const pw = createRequire(import.meta.url)('playwright');
 const arg = process.argv.indexOf('--engine');
@@ -31,7 +31,8 @@ const server = createServer((req, res) => {
     res.end(readFileSync(join(file, 'index.html')));
     return;
   }
-  res.writeHead(200); res.end(readFileSync(file));
+  const type = { '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' }[extname(file)];
+  res.writeHead(200, type ? { 'content-type': type } : {}); res.end(readFileSync(file));
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;

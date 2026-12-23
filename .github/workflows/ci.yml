@@ -107,6 +107,9 @@ jobs:
       - name: Plan a stage check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/plan-check.mjs
 
+      - name: App and offline check
+        run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/pwa-check.mjs
+
       - name: Share links check
         run: NODE_PATH="$RUNNER_TEMP/a11y/node_modules" node scripts/share-check.mjs
 

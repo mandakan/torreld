@@ -236,6 +236,17 @@ The lesson beside Stage math: where to shoot a target two positions can see, whe
 
 `scripts/plan-check.mjs` runs it by taps at 360 x 640 in Chromium and WebKit.
 
+## The site as an app
+
+On a phone the site can be put on the home screen and then opens full screen, with or without a network.
+
+- `build.py` writes `dist/manifest.webmanifest` (`manifest()`), draws `icon-192.png` and `icon-512.png` from `ICON_SVG` (the flame inside the middle a launcher may crop to), and copies `src/framework/sw.js` to `dist/sw.js`. None of them is inlined: the one HTML file works without them.
+- `src/framework/pwa.js` adds the manifest link and registers the service worker, only where the site is served (`share.served`) over https or on localhost. A page opened as a file does neither. The policy `build.py` writes allows a manifest and a worker from the site's own address.
+- `src/framework/sw.js` asks the network first for a page, so a deploy shows at once, and keeps each answer. With no answer in 3 s, or no network, the kept page is shown. Every program's address serves the same app, so an address never opened gets the kept front page, and a drill's address is sent to its program. The share images and other hosts never pass through it.
+- Nothing a shooter entered is in that cache. Sessions, par times and sync are as before.
+
+`scripts/pwa-check.mjs` serves `dist/` on localhost, takes the network away and opens the front page, a lesson, two programs and a drill's address, in Chromium and WebKit.
+
 ## TV: a remote's arrows, and a big timer
 
 `src/framework/tv.js`. On when the browser's user agent says TV (Tizen, webOS, Android TV and the like) or after a visit with `?tv=1`, which is kept in `torreld.tv`; `?tv=0` turns it off, also on a TV. Off everywhere else, so a desktop keeps its scrolling arrow keys.
