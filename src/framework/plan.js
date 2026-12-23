@@ -150,6 +150,7 @@
       L.table("Seconds at four levels", ["Level", "A stop", "T4 from P1", "Reload, running", "Reload, standing"],
         P.LEVELS.map(function(l){ return [l.name, one(l.stop), "+" + one(l.far), "+" + one(l.moving), one(l.standing)]; })) +
       p("<b>Points and time for the stage:</b> " + L.MATCHES) +
+      p(L.STRENGTH) +
       p("<b>Reload, standing:</b> " + a(L.TABLE_URL, "a table by the instructor Greg Hamilton") +
         " from the 1990s, less the change of target you would have made anyway.") +
       p("<b>A stop:</b> one second of running and the time to get the gun up, from the same table. " +

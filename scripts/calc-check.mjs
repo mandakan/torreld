@@ -100,7 +100,7 @@ for (const name of engines) {
   await expect(name, 'the limits, minor at 1.1 s', await limits(), '13.6 3.6 1.8');
 
   // The levels: the numbers and the place follow, and the choices stay open.
-  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '1.9'], ['strong', '16.7 4.4 2.2', '2.5'], ['pro', '25.0 6.7 3.3', '2.6']]) {
+  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '1.9'], ['strong', '16.7 4.4 2.2', '2.9'], ['pro', '21.4 5.7 2.9', '2.4']]) {
     await tap(page, `[data-level="${lv}"]`);
     await expect(name, `the limits back at the target, ${lv}`, await limits(), lim);
     if (!(await text(page, '[data-st-answer="c"]')).includes(`The shot costs ${cost} points here`)) fail(name, `the C scene does not follow level ${lv}`);

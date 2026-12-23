@@ -68,11 +68,11 @@ for (const name of engines) {
   const all = await page.textContent('#app');
   if (/NaN|undefined|Infinity/.test(all)) fail(name, 'a number is missing in the text');
   const sums = (await page.locator('.st-table').first().locator('td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
-  if (sums !== '66 18.5 s 3.57 64 19.3 s 3.32 64 17.8 s 3.60') fail(name, `the three plans read "${sums}"`);
+  if (sums !== '67 17.8 s 3.76 65 18.6 s 3.49 65 17.1 s 3.80') fail(name, `the three plans read "${sums}"`);
   await look(page, `${name} every choice made`);
 
   // The levels: the numbers follow, and the choices made stay open.
-  for (const [lv, past] of [['new', '56 23.4 s 2.39'], ['strong', '69 13.2 s 5.23'], ['pro', '73 10.6 s 6.89']]) {
+  for (const [lv, past] of [['new', '57 23.9 s 2.38'], ['strong', '69 13.8 s 5.00'], ['pro', '71 11.4 s 6.23']]) {
     await page.locator(`[data-level="${lv}"]`).tap();
     const got = (await page.locator('#plBody .st-table').first().locator('tr:last-child td').allTextContents()).join(' ').replace(/\u00a0/g, ' ');
     if (got !== past) fail(name, `running past P2 at level ${lv} reads "${got}"`);
@@ -80,7 +80,7 @@ for (const name of engines) {
     if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
     if ((await page.getAttribute(`[data-level="${lv}"]`, 'aria-pressed')) !== 'true') fail(name, `level ${lv} is not shown as chosen`);
   }
-  if (!(await page.textContent('#plBody')).includes('was worth 3.9')) fail(name, 'the last scene does not follow the level');
+  if (!(await page.textContent('#plBody')).includes('was worth 2.8')) fail(name, 'the last scene does not follow the level');
   await look(page, `${name} level pro`);
 
   // On to the program, back, and in from the program's own link.
@@ -111,7 +111,7 @@ for (const name of engines) {
   await page.goBack();
   await page.waitForSelector('#pl-h');
   if ((await page.getAttribute('[data-level="new"]', 'aria-pressed')) !== 'true') fail(name, 'the level did not follow from Stage math');
-  if (!(await page.textContent('#plBody')).includes('hit factor 2.42')) fail(name, 'the numbers did not follow the level from Stage math');
+  if (!(await page.textContent('#plBody')).includes('hit factor 2.41')) fail(name, 'the numbers did not follow the level from Stage math');
   await browser.close();
 }
 

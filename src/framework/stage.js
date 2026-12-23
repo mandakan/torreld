@@ -25,7 +25,6 @@
   var n1 = L_.n1, line = L_.line, text = L_.text, table = L_.table, p = L_.p, h = L_.h, rule = L_.rule;
 
   var RULES_URL = "https://www.ipsc.org/";
-  var OFFICERS_URL = "https://www.police1.com/use-of-force/articles/can-cops-really-avoid-extra-shots-a-realistic-research-review-eiYK9TNmPftcWwZy";
   var WAIT = 1;                   /* seconds to stand and wait for the target in the last scene */
   var active = false;
   var lv = V.now;                 /* the level the numbers are for */
@@ -196,7 +195,7 @@
     return h("Where the answer turns", "st-pay") +
       p("The two stages above are two places on the chart below, at " + one(V.rate(lv)) + " and " + one(lv.points / lv.slowTime) + ". The flat lines are what a make-up gives. " +
         "The rising line is what its time costs, and where they meet the answer turns.") +
-      p("Most of your stages are in the shaded part, hit factor " + range(lv) + ".") +
+      p("About eight in ten of your stages are in the shaded part, hit factor " + range(lv) + ".") +
       p("A miss lies far above: it costs " + C.MISS + " and you have no A for it, so making it up gives " + gain("miss", "minor") + ".") +
       '<div class="as-opts">' +
         '<div class="as-opt"><span class="as-opt-l">Power factor</span>' +
@@ -221,8 +220,8 @@
       p("In major a C and a D are worth more from the start, which leaves less to win back.") +
       '<div class="st-pair">' + worthTable() + gainTable() + '</div>' +
       levelTable() +
-      p("The D pays on every stage in the table, at every level. The C does so only on the slower ones. " +
-        "Running back for a miss pays on a New shooter's stages and on none of a Pro's.") +
+      p("The D pays on every stage in the table, at every level. The C does so only on the slower ones, if at all. " +
+        "Running back for a miss pays on a New shooter's stages and on hardly any of a Pro's.") +
       p("Which hit factor is yours? Look in the results of your last match for a stage like this one.");
   }
 
@@ -269,9 +268,9 @@
       table("Seconds at four levels", ["Level", "Still there", "Target left", "Position left", "Swing, two shots"],
         V.LEVELS.map(function(l){ return [l.name, one(l.on), one(l.back), one(l.run), one(l.pair)]; })) +
       p("<b>The stages:</b> " + L_.MATCHES) +
+      p(L_.STRENGTH) +
       p("<b>Still there, and the swing with two shots:</b> " + a(L_.TABLE_URL, "a table by the instructor Greg Hamilton") +
-        " from the 1990s. It has 0.3&nbsp;s between two shots for Pro. We count 0.4, since a third shot has to be decided on.") +
-      p("Police officers in a test took about half a second to start a shot " + a(OFFICERS_URL, "they had to decide on") + ", and half of that to a plain signal.") +
+        " from the 1990s. It times two shots in a row. A third shot has to be decided on, and may take longer.") +
       p("<b>Target left, position left:</b> our own estimates, put together from the same table and the time a turn takes in a short run. We found no one who has timed them.") +
       p("To measure your third shot on the range: fire two at a target, a third when you see the second hit, and read the last split.");
   }
