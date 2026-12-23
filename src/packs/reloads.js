@@ -20,11 +20,11 @@ registerPack({
   documentTitle: "TORRELD - Reloads dry-fire",
   kind: "fundamental",
   order: 40,
-  symptom: "Reloads feel like a pause: eyes leave the mag early and the seat is a gamble.",
+  symptom: "Reloads feel like a pause: you look up early and fumble the magazine into the gun.",
   share: {
     title: "Reloads dry-fire",
     tagline: "The mag goes where you look",
-    description: "Par-time dry fire for the look-in and the carrier index, until the seat needs no thought.",
+    description: "A dry-fire week on finding the magazine the same way and watching it into the gun.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -38,21 +38,21 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire fundamentals &middot; dynamic pistol shooting",
       title: ["Reloads", "on the eye."],
-      lede: "A fast reload is an <strong>eye-led, indexed sequence</strong>. The mag goes where you look, and the magwell is a small target. Five par-time sessions build the look-in and the carrier index until the seat needs no thought.",
+      lede: "The magwell is a small hole, and most fumbled reloads miss it because the eyes have already gone back to the target. This week you <strong>watch the magazine all the way in</strong>, until it seats without a thought.",
       readout: { num: "2.00", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the program",
-      intro: "Slow reloads come from <em>breaking the eye-to-mag-to-target chain</em>. Fix the look-in and the carrier index; the seat and the press-out follow.",
+      intro: "A reload is slow when something has to be done twice: the hand feels for the magazine, or the magazine hits the edge of the well. Both start before the magazine reaches the gun.",
       chain: [
-        { root: true, tag: "Root",      title: "Vision + carrier index", body: "The eyes leave before the mag reaches the well, and the support-hand index on the carrier isn't repeatable." },
-        {              tag: "Symptom",   title: "Seat",                   body: "Fumbled or unsure insert, ~80% a consequence of a poor index and a wandering eye." },
-        {              tag: "Secondary", title: "Press-out + first shot", body: "The gun stays low after the click and the dot wanders. Improves once the seat is committed; partly trained alongside the root." }
+        { root: true, tag: "Root",      title: "The eyes and the first grip", body: "You look up before the magazine is in, or the hand grips it differently each time. That first grip is the index." },
+        {              tag: "Symptom",   title: "The fumble",                   body: "The magazine catches on the edge, or you are not sure it locked. Look at the eyes and the index first." },
+        {              tag: "Secondary", title: "Back to the target", body: "The gun stays low after the click and the dot wanders. It gets better when you trust that the magazine is in." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "The whole reload: mag release, support hand to the carrier, index from the toe of the mag, look-in, firm seat and press-out to the next aim point." },
-        cant: { title: "&#10007; What it doesn't",        body: "Recoil mid-reload, the slide closing on a live round with a tired grip, reloads late in a hard stage. Live fire covers those, ideally in a stage." }
+        can:  { title: "&#10003; What dry fire gives",   body: "The whole reload: pressing the release, finding the new magazine, watching it in, seating it hard and bringing the gun back to the next aim point." },
+        cant: { title: "&#10007; What it doesn't",        body: "A reload between live shots, the slide closing on a real round, and reloads late in a hard stage. Try those in live fire." }
       }
     },
     program: {
@@ -65,7 +65,7 @@ registerPack({
         { n: "Session 04", primary: false, focus: "Stage context",   items: ["Position-to-position reload"] },
         { n: "Session 05", primary: false, focus: "Pressure",        items: ["Reload + 1", "Reload on a tightening clock"] }
       ],
-      note: "10-15 min/session. A fumbled rep doesn't count; reset and run it again. <b>Spend ~70% of the time on Index-and-insert</b>: it works the root fault."
+      note: "10-15 min/session. A fumbled rep doesn't count; reset and run it again. <b>Spend ~70% of the time on Index-and-insert</b>: taking the magazine and watching it in is where reloads are lost."
     },
     drills: {
       lane: "ARM",
@@ -76,7 +76,7 @@ registerPack({
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Index &middot; vision" }],
           title: "Index-and-insert",
-          why: "Under the dot the gaze leaves the magwell before the seat, and the support hand finds the carrier differently each time. This drill fixes both.",
+          why: "Both faults in one short piece: the hand takes the magazine the same way, and the eyes stay on the magwell until it is in.",
           steps: [
             "Start gun up, aimed at a small reference. Drop the mag with the strong-hand thumb as the gun tilts toward the carrier.",
             "Support hand to the carrier: index finger flat against the <em>front</em> of the mag, thumb on its body. Same grip every time.",
@@ -111,7 +111,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Vision" }],
           title: "Eyes-on-the-mag",
-          why: "Most missed seats come from the eyes snapping to the target before the mag is committed. This drill holds the eye on the well until contact.",
+          why: "The eyes want to go back to the target before the magazine is in. Here they stay on the magwell until it is.",
           steps: [
             "Set up at the aim point, gun up.",
             "Run the reload and hold the eye on the magwell until you feel the seat.",
@@ -138,7 +138,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Reload &middot; first shot" }],
           title: "Reload + 1",
-          why: "The full sequence under a par: release, index, look in, seat, press out, break the shot. It tests whether the isolated work has joined up.",
+          why: "The whole reload with a shot at the end, against the clock. It shows whether the pieces hold together when nobody stops between them.",
           steps: [
             "Gun up on the aim point, trigger already pressed (or a simulated empty chamber).",
             "On the start beep, run the reload and break a single dry shot on the same aim point.",
@@ -165,7 +165,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Movement &middot; stage" }],
           title: "Position-to-position reload",
-          why: "Match reloads happen <em>during</em> movement between positions. Overlap the reload with leaving and entering, so no time is paid twice.",
+          why: "In a match you reload <em>while</em> you move. Done on the way out and in, the reload costs no time of its own.",
           steps: [
             "Set up in one position. On the beep, break a dry shot, then leave the position.",
             "Reload <em>while moving</em>: the seat lands before the foot does at the new position.",
@@ -198,7 +198,7 @@ registerPack({
         {
           chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Pressure &middot; coordination" }],
           title: "Reload on a tightening clock",
-          why: "Late in a stage the eye gets lazy on the magwell and the carrier index drifts. This finds the fastest par your look-in holds.",
+          why: "Late in a stage the eyes leave the magwell a little earlier each time. This finds the fastest par at which they still stay.",
           steps: [
             "Start at par 2.0. Run a clean rep: eyes drive the mag to the magwell and stay there until you feel the seat, then go to the aim point.",
             "If the look-in held, drop the par by 0.1&nbsp;s and run again. Keep tightening until a rep fails: the eye snapped up early or the index missed.",

@@ -3,7 +3,7 @@
  * Trains the firing grip through starts that deny a clean loaded-and-holstered
  * draw - a rack folded into the draw, a table pick-up-and-load, an occupied
  * support hand - plus the steel platform that has to hold when the support
- * hand is disrupted. Built as a taper against the HFO Masters 2026 stages
+ * hand is disrupted. Built before the match around the HFO Masters 2026 stages
  * (Hacksjobanan, Level III, 30 Jul - 2 Aug 2026) that punish these leaks
  * hardest; the match is the worked example, the skill is the point. Stage
  * facts are from the published HFO Masters 2026 briefings (Shoot'n Score It).
@@ -28,11 +28,11 @@ registerPack({
   documentTitle: "TORRELD - Non-standard starts dry-fire",
   kind: "overlay",
   matchOnly: true,
-  symptom: "Unloaded starts, table pick-ups, or an occupied support hand wrecks your first shots.",
+  symptom: "An empty chamber, a table start or a busy support hand spoils your first shots.",
   share: {
     title: "Non-standard starts dry-fire",
-    tagline: "Grip the start, hold the steel",
-    description: "A dry-fire taper for starts that deny a clean draw, worked against HFO Masters 2026 stages.",
+    tagline: "When the start is not a draw",
+    description: "Dry fire for empty-chamber, table and one-handed starts, with stages from HFO Masters 2026 as examples.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -46,43 +46,43 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire overlay &middot; dynamic pistol shooting",
       title: ["Grip", "the start."],
-      lede: "Three starts deny the normal loaded-and-holstered draw: a rack folded into the draw, a table pick-up-and-load, a support hand tied to a string. In each, <strong>the firing grip must survive the start</strong>, then hold steel. A par-time dry-fire taper for HFO Masters 2026.",
+      lede: "The chamber is empty, or the gun lies on a table, or one hand holds a string. Your practised draw is no use, and the first shots go while you still look for a grip. Here you practise <strong>getting the grip anyway</strong>.",
       readout: { num: "2.50", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the pack",
-      intro: "Built for one Production Optics shooter's leak: a support hand that degrades under disruption, and steel missed or chased instead of called. Three HFO Masters 2026 stages punish it hardest, one drill each. The base grip build is <a href=\"?pack=grip-first\">grip-first</a>.",
+      intro: "A normal draw gives the support hand its place. Without one, the hand lands wherever it can and the first steel is missed. The examples are three stages from HFO Masters 2026. <a href=\"?pack=grip-first\">Grip-first</a> trains the grip itself.",
       chain: [
-        { root: true, tag: "Root",      title: "Grip through a non-standard start", body: "The support hand doesn't reach its reference when the start denies a clean draw. Everything below rests on this." },
-        {              tag: "Symptom",   title: "Fumbled start / weak platform",     body: "Time bled on the load, or a strong-hand-dominant grip that can't hold a steel array. ~80% a consequence of the start." },
-        {              tag: "Secondary", title: "Missed / chased steel",             body: "The downstream cost. Improves once the platform is solid; partly trained alongside the root." }
+        { root: true, tag: "Root",      title: "The grip after an unusual start", body: "The support hand does not find its usual place, or is not free at all." },
+        {              tag: "Symptom",   title: "A slow start, a loose hold",     body: "Time goes to loading and to fixing the grip, and the gun moves more than you are used to." },
+        {              tag: "Secondary", title: "Missed steel",             body: "You shoot at steel before the gun is still, then chase it. It gets better when the hold does." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "The three start sequences, the grip reference under each and the eyes-first steel plan." },
-        cant: { title: "&#10007; What it doesn't",        body: "Real chambering and feed, recoil on steel, calling hits on live poppers, and the seated base under match nerves. Save live fire and the walkthrough for those." }
+        can:  { title: "&#10003; What dry fire gives",   body: "The three starts in order, the grip you end up with in each, and moving from steel to steel with the eyes first." },
+        cant: { title: "&#10007; What it doesn't",        body: "A real round going into the chamber, recoil, steel that falls, and nerves. Save live fire and the walk-through for those." }
       }
     },
     program: {
       lane: "3 SESSIONS",
-      title: "The match block",
+      title: "The week",
       sessions: [
         { n: "Session 01", primary: true,  focus: "Steel + start", items: ["One-handed steel", "Empty-chamber draw"] },
         { n: "Session 02", primary: true,  focus: "Steel + start", items: ["One-handed steel", "Table start"] },
         { n: "Session 03", primary: true,  focus: "Steel + starts", items: ["One-handed steel", "Empty-chamber draw", "Table start"] }
       ],
-      note: "10-15 min/session. A rep you can't call clean doesn't count. Run these two or three sessions a week; keep the rest on <b>Grip-first</b> and <b>Reloads</b>, which this leans on. <b>Spend ~70% of the time on One-handed steel</b>. Match: HFO Masters, 30 Jul - 2 Aug 2026."
+      note: "10-15 min/session. A rep where you can't say where the shot went doesn't count. Run two or three sessions a week and keep the rest on <b>Grip-first</b> and <b>Reloads</b>, which this builds on. <b>Spend ~70% of the time on One-handed steel</b>."
     },
     drills: {
       lane: "ARM",
       title: "The drills",
-      intro: "Each card sets up the timer. Use dummy or empty mags; never live rounds in dry fire. Par times are <em>starting values</em> for an intermediate Production Optics shooter; adjust them and log your own. Stage facts are from the published HFO Masters 2026 briefings.",
+      intro: "Each card sets up the timer. Use dummy or empty mags; never live rounds in dry fire. Par times are <em>starting values</em> for an intermediate Production Optics shooter; adjust them and log your own. Stage numbers are from the public HFO Masters 2026 briefings.",
       items: [
         {
           primary: true, span: true,
-          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Steel &middot; Stage 3" }],
+          chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Steel" }],
           title: "One-handed steel",
-          why: "Stage 3 (A200): six steel from a horse-prop, feet off the ground, support hand can be tied to a hatch string. Without it the dot swims.",
+          why: "At HFO stage 3 you shot six steel from a horse-prop, feet up, the support hand on a hatch string. One hand has to do.",
           steps: [
             "Perch on a stool or the edge of a chair, feet off the floor if you can - match the unstable seated base.",
             "Occupy the support hand: hold a cord or strap out in front as if you are holding the hatch string open.",
@@ -118,9 +118,9 @@ registerPack({
           label: "One-handed steel (Stage 3)"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Draw &middot; Stage 1" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Draw" }],
           title: "Empty-chamber draw",
-          why: "Stage 1 (B50): chamber empty, mag in, one foot on the mark, rare in the division. A rack folded into the draw makes that free time.",
+          why: "At HFO stage 1 the magazine was in and the chamber empty. Rack while the gun comes up, and the start costs little extra.",
           steps: [
             "Start with one foot on the mark, hands relaxed.",
             "Lock your eyes on the first target <em>before</em> the gun moves.",
@@ -157,9 +157,9 @@ registerPack({
           label: "Empty-chamber draw (Stage 1)"
         },
         {
-          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Load &middot; Stage 9" }],
+          chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Load" }],
           title: "Table start",
-          why: "Stage 9 (B4): gun unloaded on a table, grip inside the table edges. The pick-up-load-grip is the fumble: set the firing grip <em>during</em> the load.",
+          why: "At HFO stage 9 the gun lay unloaded on a table. Take the shooting grip <em>while</em> you load, so there is nothing to fix after.",
           steps: [
             "Gun unloaded on the table, mags on the table, standing, hands relaxed.",
             "Lock your eyes on the first target <em>before</em> your hands move.",

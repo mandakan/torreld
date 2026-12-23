@@ -24,7 +24,7 @@ registerPack({
   share: {
     title: "Off-range grip conditioning",
     tagline: "Grip work with no gun to hand",
-    description: "Support-hand crush endurance and a forearm-driven wrist lock, so your grip survives a full stage.",
+    description: "Hand and forearm work for a grip that lasts the whole stage.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -38,21 +38,21 @@ registerPack({
     hero: {
       eyebrow: "Conditioning supplement &middot; companion to grip-first",
       title: ["No gun", "needed."],
-      lede: "When you can't dry-fire, condition the hands. This raises the <strong>capacity floor</strong>: support-hand crush endurance and a forearm-driven wrist lock, so a good grip doesn't fade late in a stage.",
+      lede: "The first targets go well. By the last ones your forearm is tired and the gun moves more in your hands. These sessions train <strong>how long the hands can hold on</strong>, for days when you can't dry-fire.",
       readout: { num: "12", label: "hold &middot; seconds" }
     },
     diagnosis: {
       lane: "SCOPE",
       title: "What this pack can and can't move",
-      intro: "A consistent grip is built from placement (tactile index), support-hand crush and a locked wrist, and almost all of that needs the gun. This pack builds the <em>capacity floor</em> under it, so your grip holds on the last array.",
+      intro: "A grip is where the hands sit, how hard the support hand squeezes, and a wrist that does not give. Where the hands sit takes a gun to train. The squeeze and the wrist can be trained without one.",
       chain: [
-        { root: true, tag: "Root",      title: "Support-hand crush endurance", body: "The support hand does the recoil work, so its endurance sets how late a good grip lasts." },
-        {              tag: "Capacity",   title: "Wrist lock",                   body: "A forearm-driven joint lock, distinct from crush (Kim). Trained here off the gun, felt on the gun." },
-        {              tag: "Needs the gun", title: "Placement + index",         body: "The tactile reference and the grip pattern itself can't be trained without the gun. Punted to <a href=\"?pack=grip-first\">grip-first</a>." }
+        { root: true, tag: "Root",      title: "A support hand that tires", body: "The support hand does most of the work of holding the gun still in recoil. When it tires, the grip goes." },
+        {              tag: "Capacity",   title: "Wrist lock",                   body: "The forearm muscles hold the wrist still. That is separate from squeezing hard (Kim), and trained on its own here." },
+        {              tag: "Needs the gun", title: "Where the hands sit",         body: "Finding the same grip each time takes a gun in the hands. <a href=\"?pack=grip-first\">Grip-first</a> trains that." }
       ],
       notes: {
-        can:  { title: "&#10003; What conditioning gives",  body: "Support-hand crush endurance, forearm and wrist-lock engagement, and extensor balance to hold the lock. A grip that survives fatigue late in a long stage." },
-        cant: { title: "&#10007; What it doesn't",           body: "Placement, index and the grip pattern need the gun; recoil control needs live fire. A strength floor matters only once technique is there. Consistency is <a href=\"?pack=grip-first\">grip-first</a>'s job." }
+        can:  { title: "&#10003; What conditioning gives",  body: "A support hand that can squeeze for longer, a wrist that stays put, and the finger-opening muscles that balance both." },
+        cant: { title: "&#10007; What it doesn't",           body: "Where the hands sit, and recoil. Stronger hands help only a grip that is already right: <a href=\"?pack=grip-first\">Grip-first</a> comes before this." }
       }
     },
     program: {
@@ -63,7 +63,7 @@ registerPack({
         { n: "Session 02", primary: false, focus: "Wrist + extensor", items: ["Wrist-lock + forearm set"] },
         { n: "Session 03", primary: true,  focus: "Crush + lock",   items: ["Support-hand crush endurance", "Wrist-lock + forearm set"] }
       ],
-      note: "5-8 min/session, <b>alongside</b> grip-first, never in place of range or dry-fire time. Leave a rest day between the two hard crush sessions; the wrist-lock and extensor work is fine most days. When it gets easy, hold longer or add resistance."
+      note: "5-8 min/session, <b>alongside</b> Grip-first, never in place of range or dry-fire time. Leave a rest day between the two hard squeezing sessions; the wrist and finger work is fine most days. When it gets easy, hold longer or add resistance."
     },
     drills: {
       lane: "ARM",
@@ -74,7 +74,7 @@ registerPack({
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Grip &middot; endurance" }],
           title: "Support-hand crush endurance",
-          why: "The support hand fails late in a stage, when the forearm is cooked. Endurance keeps the crush from the first array there on the last.",
+          why: "Late in a stage the forearm is tired and the support hand lets go first. Longer holds move that moment further away.",
           steps: [
             "Crush a rolled towel in the support hand near-max, short of pain or shaking. Or wring it, or hold a gripper closed, or dead-hang from a bar.",
             "Hold the crush to the par beep.",
@@ -108,7 +108,7 @@ registerPack({
           primary: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "par", label: "Par" }, { cls: "", label: "Wrist &middot; forearm" }],
           title: "Wrist-lock + forearm set",
-          why: "Kim's point: recoil stability comes from locking the wrist through forearm engagement, a capacity separate from crush. The finger extensors balance the lock.",
+          why: "Kim's point: the forearm locks the wrist and keeps the gun steady in recoil, apart from how hard you squeeze. The finger-opening muscles balance the lock.",
           steps: [
             "Extend the arms as if presenting, no gun.",
             "Lock the wrist flat and neutral with the forearm against a static load: knuckles pressed into a wall, or a full water bottle, resistance band or light dumbbell at extension.",

@@ -22,8 +22,8 @@ registerPack({
   symptom: "The dot isn't where you expect after you move.",
   share: {
     title: "Grip-first dry-fire",
-    tagline: "The one lever when range time is rare",
-    description: "Dry fire built on a grip that survives movement: the root of index, movement and follow-up.",
+    tagline: "A grip that survives the move",
+    description: "A dry-fire program for a support hand that slips out of place when you move.",
   },
   data: {
     brand: { pre: "TORR", post: "ELD" },
@@ -37,21 +37,21 @@ registerPack({
     hero: {
       eyebrow: "Dry-fire protocol &middot; dynamic pistol shooting",
       title: ["Grip", "first."],
-      lede: "Index, movement and follow-up shots all hang on one thing: a <strong>consistent grip that survives movement</strong>. A par-time program for home, built on the one lever you have when range time is rare.",
+      lede: "You draw and the dot is there. You run three steps, bring the gun up, and have to look for it. Often the <strong>support hand has shifted</strong>. This program trains taking the same grip again while you move.",
       readout: { num: "1.20", label: "par &middot; seconds" }
     },
     diagnosis: {
       lane: "CASE",
       title: "The diagnosis behind the program",
-      intro: "A fault analysis of a Production Optics competitor: the grip holds from the holster, but the <em>support hand degrades after movement</em>. A consistent support hand carries the crush; the firing hand stays light and runs the trigger. This generalizes.",
+      intro: "The support hand should squeeze hard and land in the same place each time; the firing hand stays light and runs the trigger. In one competitor this held from the holster and failed after a move. That fault is common.",
       chain: [
-        { root: true, tag: "Root",      title: "Grip",                  body: "Inconsistent support hand after movement." },
-        {              tag: "Symptom",   title: "Index",                 body: "The dot isn't there on presentation. ~80% a consequence of the grip." },
-        {              tag: "Secondary", title: "Movement + follow-up",  body: "Improve once the grip holds. Partly trained alongside the root." }
+        { root: true, tag: "Root",      title: "Grip",                  body: "After a move the support hand lands in a new place, or squeezes less than it did." },
+        {              tag: "Symptom",   title: "The dot is missing",                 body: "The gun comes up a little off, and you search for the dot. Fix the grip before you look for other causes." },
+        {              tag: "Secondary", title: "Movement + follow-up",  body: "Moving and quick second shots get easier when the grip holds. You train parts of both along the way." }
       ],
       notes: {
-        can:  { title: "&#10003; What dry fire gives",   body: "Grip consistency, index, presentation and, above all, rebuilding the grip <em>during</em> movement, which is most of the problem." },
-        cant: { title: "&#10007; What it doesn't",        body: "Grip strength under recoil, recoil control and follow-up speed need live fire. National precision disciplines transfer almost nothing here. Spend your rare live sessions on those." }
+        can:  { title: "&#10003; What dry fire gives",   body: "The same grip every time, the dot in view as the gun comes up, and, most of the problem, taking the grip again <em>during</em> a move." },
+        cant: { title: "&#10007; What it doesn't",        body: "How the grip holds in recoil, and how fast you can fire again. Spend your live sessions on those." }
       }
     },
     program: {
@@ -64,7 +64,7 @@ registerPack({
         { n: "Session 04", primary: false, focus: "Presentation",   items: ["Target-focused presentation"] },
         { n: "Session 05", primary: false, focus: "Movement",       items: ["Move-and-regrip", "Grip under load"] }
       ],
-      note: "10-15 min/session. A bad rep doesn't count. <b>Spend ~70% of the time on Move-and-regrip</b>: it works the root fault. On days with no gun to hand, run <a href=\"?pack=grip-conditioning\">off-range grip conditioning</a>."
+      note: "10-15 min/session. A rep where the support hand landed wrong doesn't count. <b>Spend ~70% of the time on Move-and-regrip</b>: that is where the grip fails. With no gun to hand, run <a href=\"?pack=grip-conditioning\">Grip conditioning</a>."
     },
     drills: {
       lane: "ARM",
@@ -75,7 +75,7 @@ registerPack({
           primary: true, span: true,
           chips: [{ cls: "prim", label: "Primary" }, { cls: "cyc", label: "Circuit" }, { cls: "", label: "Grip &middot; movement" }],
           title: "Move-and-regrip",
-          why: "Rebuilding the grip under dynamic load is the whole problem; building it from the holster is the easy part. Only the move-and-regrip rep itself fixes it.",
+          why: "Taking the grip from the holster is the easy part. It goes wrong when the feet are moving, so that is where you practise it.",
           steps: [
             "Set up in one position. Move to the next; a couple of steps is enough.",
             "Eyes find the next aim point as you move. Rebuild the support hand <em>first</em>: grip set and confirmed before the dot settles.",
@@ -108,7 +108,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Index" }],
           title: "Eyes-closed index",
-          why: "Isolates index from searching. Reveals whether the dot arrives low (presenting below the eyeline) or left/high (the support hand).",
+          why: "With your eyes closed you cannot correct the gun on the way up. Open them, and the dot shows where the grip alone put it.",
           steps: [
             "Fix your eyes on an exact point on the target, then close them.",
             "Present. Open your eyes.",
@@ -147,7 +147,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Index &middot; presentation" }],
           title: "Target-focused presentation",
-          why: "Drive the gun into your line of sight and the dot appears where your eye already is. Searching the glass for it makes you late.",
+          why: "Keep your eyes on the target and bring the gun up to them, and the dot appears where you look. Searching the glass makes you late.",
           steps: [
             "Lock your eyes on a small exact aim point <em>before</em> the gun comes up.",
             "Drive the gun up into that line, bringing the dot to the eye. Keep your eyes on the aim point as the gun arrives.",
@@ -187,7 +187,7 @@ registerPack({
         {
           chips: [{ cls: "par", label: "Par" }, { cls: "", label: "Grip" }],
           title: "Grip reference",
-          why: "Build a grip you can recreate exactly without looking, from tactile reference points: magwell, trigger-guard underside, thumb rest.",
+          why: "You find the same grip without looking when you know what each hand touches: the magwell, the underside of the trigger guard, the thumb rest.",
           steps: [
             "Eyes up on a distant aim point; the grip is built by feel, without looking at the gun.",
             "Build the grip; the support hand finds the same reference point every time.",
@@ -222,7 +222,7 @@ registerPack({
         {
           chips: [{ cls: "cyc", label: "Circuit" }, { cls: "", label: "Grip &middot; endurance" }],
           title: "Grip under load",
-          why: "The support hand fails late in a stage, forearm cooked and heart rate up. Train in that state to find and fix the failure at home.",
+          why: "Late in a stage the forearm is tired, the heart rate up, and the support hand lets go first. Here you meet that at home.",
           steps: [
             "Before the circuit, raise your heart rate: 20 burpees, a sprint up the stairs, or 30&nbsp;s of hard isometric squeeze on a towel until the support forearm burns.",
             "Lock your eyes on a distant aim point. Run the move-and-regrip rep with the forearm shaking; drive the support hand to the same tactile reference as when fresh.",
