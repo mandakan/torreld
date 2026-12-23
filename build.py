@@ -183,11 +183,13 @@ def _flame(y, scale) -> str:
             '<rect width="100" height="100" fill="url(#f)" mask="url(#t)"/></g>')
 
 
-def _wordmark(y, size=34) -> str:
-    # The spacing after the last letter would pull the word off centre.
-    return (f'<text x="{_MID + size * 0.12}" y="{y}" text-anchor="middle" {_MONO} font-size="{size}" '
-            f'letter-spacing="{size * 0.24}" font-weight="700">'
-            '<tspan fill="#ffb02e">TORR</tspan><tspan fill="#dce3e5">ELD</tspan></text>')
+def _wordmark(y, size) -> str:
+    """Letter by letter: rsvg-convert drops the letter spacing where the colour changes."""
+    step = size * 0.842
+    return "".join(
+        f'<text x="{_MID + (i - 3) * step:.1f}" y="{y}" text-anchor="middle" {_MONO} '
+        f'font-size="{size}" font-weight="700" fill="{"#ffb02e" if i < 4 else "#dce3e5"}">{c}</text>'
+        for i, c in enumerate("TORRELD"))
 
 
 def _eyebrow(y, s) -> str:
