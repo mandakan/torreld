@@ -1677,7 +1677,7 @@ h2.gs-first{margin-top:0}
 .gs-note{margin-top:18px}
 .gs-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
 
-/* ===== Stage math (stage.js, and its calculator calc.js) ===== */
+/* ===== Stage math (stage.js, and its deep dive calc.js) ===== */
 /* It borrows the test's headings, notes and rows (.as-*). */
 body.is-calc .hero:empty{display:none}
 .hero-calc .calc-open{min-width:132px;justify-content:center}
@@ -1769,11 +1769,6 @@ body.is-calc .hero:empty{display:none}
 .st-table thead th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);vertical-align:bottom}
 .st-table tbody th{font-weight:600}
 .st-table td{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.st-cost{flex:1 1 280px;max-width:420px;min-width:0}
-.st-slide{display:flex;align-items:center;gap:14px}
-.st-slide input{flex:1;min-width:0;height:var(--tap);margin:0;accent-color:var(--amber)}
-.st-slide input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.st-slide output{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
 .st-places{display:flex;flex-wrap:wrap;gap:8px}
 .st-places button{
   min-height:var(--tap); padding:0 12px; cursor:pointer;
@@ -1808,6 +1803,9 @@ body.is-calc .hero:empty{display:none}
 .ch-dot{fill:var(--text);stroke:var(--void);stroke-width:2}
 .st-table.words th,.st-table.words td{text-align:left;font-family:var(--sans)}
 .st-table.words thead th{font-family:var(--mono)}
+.st-do{font-weight:700}
+.st-do.yes{color:var(--go)}
+.st-do.no{color:var(--amber)}
 .st-hits .st-sum:first-child{margin-left:0}
 .st-key .k-see{border-top:1px solid var(--muted)}
 /* Plan a stage: the stage from above, and the plan as a row. */

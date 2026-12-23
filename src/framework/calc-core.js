@@ -72,6 +72,15 @@
     return gain * (chance === undefined ? 1 : chance) / hf;
   }
 
+  /* A choice worth `worth` seconds that takes `cost`: "yes", "no", or "even"
+     when they are as good as the same. Both as printed, in tenths, so that the
+     answer agrees with the numbers beside it. */
+  function answer(worth, cost){
+    var d = tenth(worth) - tenth(cost);
+    return Math.abs(d) < Math.max(0.05, 0.06 * cost) ? "even" : d > 0 ? "yes" : "no";
+  }
+  function tenth(n){ return Math.round(n * 10) / 10; }
+
   /* The hit factor a choice pays under: the same limit, with the time known.
      A stage run above it loses by the choice. */
   function paysUnder(gain, cost, chance){
@@ -95,7 +104,7 @@
 
   T.calcCore = {
     ZONES: ZONES, MISS: MISS, HITS: HITS, PROCEDURAL: PROCEDURAL, STEEL: STEEL, CHOICES: CHOICES,
-    hitFactor: hitFactor, paper: paper, gained: gained,
+    hitFactor: hitFactor, answer: answer, paper: paper, gained: gained,
     worthUnder: worthUnder, paysUnder: paysUnder, withChoice: withChoice, rows: rows
   };
 })();

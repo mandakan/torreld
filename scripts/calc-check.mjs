@@ -2,11 +2,11 @@
 //
 //   - In from the landing to the lesson: each choice opens its answer in
 //     place, the page does not move, and no paragraph runs over 50 words.
-//   - The lesson (?calc=1): the slider, the places, the level and the group
-//     (minor, Open major, Standard major) move the limits. On to the calculator
-//     (?numbers=1); Back goes the same way out.
-//   - The numbers: the hit factor, a row a choice, the power factor, the
-//     chance, a decimal comma, and the verdict on one choice.
+//   - The lesson (?calc=1): the seconds and the answers in the tables follow the
+//     level and the group (minor, Open major, Standard major). On to the deep
+//     dive (?numbers=1); Back goes the same way out.
+//   - The deep dive: a stage and a scenario fill the fields, typing lets go of
+//     them, and the hit factor, the rows, the chart and the verdict follow.
 //   - What was entered is still there after Back and in again; a reload
 //     keeps the view.
 //   - Every step passes axe and fits the screen with no sideways scroll.
@@ -59,14 +59,14 @@ for (const name of engines) {
   // In from the landing.
   await look(page, `${name} landing`);
   await tap(page, '[data-calc-open]');
-  await page.waitForSelector('#stChart svg');
+  await page.waitForSelector('#st-short');
   if (!/[?&]calc=1/.test(page.url())) fail(name, 'stage math has no address of its own');
   await look(page, `${name} stage math`);
 
   // The scenes: no answer before the choice, and then the one for it.
   if (await page.locator('.st-answer:visible').count()) fail(name, 'an answer shows before the choice');
   const ids = await page.evaluate(() => [...document.querySelectorAll('[data-st-answer]')].map((e) => e.getAttribute('data-st-answer')));
-  await expect(name, 'the scenes', ids.join(' '), 'd c slow bonus');
+  await expect(name, 'the scenes', ids.join(' '), 'd c miss bonus');
   for (const id of ids) {
     await page.locator(`[data-st-pick="${id}:no"]`).scrollIntoViewIfNeeded();
     const y = await page.evaluate(() => window.scrollY);
@@ -82,55 +82,62 @@ for (const name of engines) {
   }
   await look(page, `${name} every choice made`);
 
-  // The chart's limits for a miss, a D and a C, and the answers for the stage set.
-  const limits = () => page.locator('#stChart .ch-val').allTextContents().then((l) => l.map((x) => x.replace('under ', '')).join(' '));
-  const answers = () => page.locator('#stLimits td:last-child').allTextContents().then((l) => l.join(', '));
-  await expect(name, 'the limits, minor at 0.7 s', await limits(), '21.4 5.7 2.9');
-  await expect(name, 'the answers on the first stage', await answers(), 'Make it up, Make it up, Go on');
-  await page.fill('#stHf', '2.5');
-  await expect(name, 'the answers at hit factor 2.5', await answers(), 'Make it up, Make it up, Make it up');
-  await page.fill('#stHf', '8');
-  await expect(name, 'the answers at hit factor 8', await answers(), 'Make it up, Go on, Go on');
-  await expect(name, 'the hit factor set', await text(page, '#stHfV'), '8.0');
-  await tap(page, '[data-group="open"]');
-  await expect(name, 'a new group sets the stage again', await text(page, '#stHfV'), '3.9');
-  await expect(name, 'the limits, major at 0.7 s', await limits(), '21.4 4.3 1.4');
-  await tap(page, '[data-st-place="run"]');
-  await expect(name, 'the limits, major at 3.8 s', await limits(), '3.9 0.8 0.3');
-  await expect(name, 'the slider', await page.inputValue('#stCost'), '3.8');
-  await look(page, `${name} back to the position`);
-  await page.focus('#stCost');
-  await page.keyboard.press('ArrowLeft');
-  await expect(name, 'the time after an arrow key', await text(page, '#stCostV'), '3.7 s');
-  if (await page.locator('[data-st-place][aria-pressed="true"]').count()) fail(name, 'a place is still chosen at 3.7 s');
-  await tap(page, '[data-group="minor"]');
-  await tap(page, '[data-st-place="back"]');
-  await expect(name, 'the limits, minor at 1.1 s', await limits(), '13.6 3.6 1.8');
-
-  // The levels: the numbers and the place follow, and the choices stay open.
-  for (const [lv, lim, cost] of [['new', '12.5 3.3 1.7', '2'], ['strong', '16.7 4.4 2.2', '2.9'], ['pro', '21.4 5.7 2.9', '2.3'],
-    ['open new', '12.5 2.5 0.8', '2.1'], ['open strong', '16.7 3.3 1.1', '3.1'], ['open pro', '21.4 4.3 1.4', '2.6'],
-    ['standard new', '12.5 2.5 0.8', '1.9'], ['standard strong', '16.7 3.3 1.1', '2.8'], ['standard pro', '21.4 4.3 1.4', '2.2']]) {
+  // The seconds for all four levels, and what to do at the one picked.
+  const cells = (cap) => page.locator('.st-table', { has: page.locator('caption', { hasText: cap }) }).first()
+    .locator('td').allTextContents().then((l) => l.map((x) => x.replace(/\u00a0s$/, '')).join(' '));
+  await expect(name, 'the seconds, minor', await cells('A make-up may take, Minor'), '0.8 1.6 6.0 0.5 1.1 3.9 0.4 0.8 3.1 0.3 0.7 2.6');
+  const M = 'Make it up', G = 'Go on', E = 'Even';
+  for (const [lv, want] of [
+    ['minor new', [E, G, G, M, M, G, M, M, M]], ['club', [G, G, G, M, E, G, M, M, E]], ['strong', [G, G, G, M, G, G, M, M, G]], ['pro', [G, G, G, M, E, G, M, M, G]],
+    ['open new', [G, G, G, M, E, G, M, M, M]], ['open club', [G, G, G, M, G, G, M, M, E]], ['open strong', [G, G, G, E, G, G, M, M, G]], ['open pro', [G, G, G, M, G, G, M, M, G]],
+    ['standard new', [G, G, G, M, M, G, M, M, M]], ['standard club', [G, G, G, M, G, G, M, M, M]], ['standard strong', [G, G, G, M, G, G, M, M, G]], ['standard pro', [G, G, G, M, G, G, M, M, G]]]) {
     const [id, group] = lv.split(' ').reverse();
     if (group) await tap(page, `[data-group="${group}"]`);
     await tap(page, `[data-level="${id}"]`);
     const few = (await text(page, '#lvShare')).includes('too few shooters');
     if (few !== ['open new', 'standard new', 'standard pro'].includes(lv)) fail(name, `the note about too few shooters is wrong at ${lv}`);
-    if (group && /(^|[^\d.])1 points\b/.test(await text(page, '#stBody'))) fail(name, `"1 points" at ${lv}`);
+    await expect(name, `what to do, ${lv}`, await cells('What to do'), want.join(' '));
+    const body = await text(page, '#stBody');
+    if (/(^|[^\d.])1 points\b/.test(body)) fail(name, `"1 points" at ${lv}`);
+    if (/NaN|undefined|Infinity|-0\.0/.test(body)) fail(name, `a number is missing at ${lv}`);
     for (const t of await page.locator('.st .calc-p').allTextContents()) if (t.trim().split(/\s+/).length > 50) fail(name, `a paragraph over 50 words at ${lv}: "${t.slice(0, 60)}"`);
-    await expect(name, `the limits back at the target, ${lv}`, await limits(), lim);
-    if (!(await text(page, '[data-st-answer="c"]')).includes(`The shot costs ${cost} points here`)) fail(name, `the C scene does not follow level ${lv}`);
-    if ((await page.locator('.st-answer:visible').count()) !== 4) fail(name, `level ${lv} closed an answer`);
-    if (/NaN|undefined|Infinity|-0\.0/.test(await page.textContent('#app'))) fail(name, `a number is missing at level ${lv}`);
-    await look(page, `${name} level ${lv}`);
+    if ((await page.locator('.st-answer:visible').count()) !== 4) fail(name, `${lv} closed an answer`);
   }
-  await look(page, `${name} back to the target`);
+  await look(page, `${name} stage math, Standard Pro`);
+  await tap(page, '[data-group="minor"]');
+  await tap(page, '[data-level="club"]');
 
-  // On to the calculator.
+  // On to the deep dive: it opens on the usual stage and a scenario.
   await tap(page, '[data-numbers-open]');
   await page.waitForSelector('#calcHf');
-  if (!/[?&]numbers=1/.test(page.url()) || /[?&]calc=/.test(page.url())) fail(name, `the calculator's address is ${page.url()}`);
-  await look(page, `${name} calculator`);
+  if (!/[?&]numbers=1/.test(page.url()) || /[?&]calc=/.test(page.url())) fail(name, `the deep dive's address is ${page.url()}`);
+  const fields = () => page.evaluate(() => ['calcPoints', 'calcTime', 'calcGain', 'calcCost'].map((id) => document.getElementById(id).value).join(' '));
+  const limits = () => page.locator('#calcChart .ch-val').allTextContents().then((l) => l.map((x) => x.replace('under ', '')).join(' '));
+  const pressed = (a) => page.locator(`[${a}][aria-pressed="true"]`).count();
+  await expect(name, 'the fields at the start', await fields(), '101 26.7 15 3.8');
+  await expect(name, 'the limits at 3.8 s', await limits(), '3.9 1.1 0.5');
+  await look(page, `${name} deep dive`);
+  for (const [sc, want] of [['c-on', '2 0.7'], ['d-on', '4 0.7'], ['d-back', '4 1.1'], ['miss-back', '15 1.1'], ['swing', '10 1.5'], ['wait', '10 2.5']]) {
+    await tap(page, `[data-calc-scene="${sc}"]`);
+    await expect(name, `the scenario ${sc}`, await fields(), `101 26.7 ${want}`);
+  }
+  await tap(page, '[data-calc-pace="slow"]');
+  await tap(page, '[data-calc-scene="c-on"]');
+  await expect(name, 'a C on a slow stage', await fields(), '101 37.5 2 0.7');
+  await expect(name, 'the limits, minor at 0.7 s', await limits(), '21.4 5.7 2.9');
+  await tap(page, '[data-group="open"]');
+  await expect(name, 'the limits, major at 0.7 s', await limits(), '21.4 4.3 1.4');
+  await tap(page, '[data-level="pro"]');
+  await expect(name, 'a C in Open at Pro', (await fields()).split(' ').slice(2).join(' '), '1 0.4');
+  await look(page, `${name} deep dive, Open Pro`);
+  await tap(page, '[data-group="minor"]');
+
+  // Typed: nothing is picked any more, and a power factor leaves it alone.
+  for (const [id, v] of [['calcPoints', '100'], ['calcTime', '20'], ['calcGain', '10'], ['calcCost', '1.5']]) await page.fill('#' + id, v);
+  if ((await pressed('data-calc-pace')) || (await pressed('data-calc-scene'))) fail(name, 'a stage or a scenario is still picked after typing');
+  await tap(page, '[data-group="standard"]');
+  await expect(name, 'the typed fields after a new power factor', await fields(), '100 20 10 1.5');
+  await tap(page, '[data-group="minor"]');
 
   // 100 points in 20 s, minor.
   await expect(name, 'the hit factor', await text(page, '#calcHf'), '5.00');
@@ -150,13 +157,13 @@ for (const name of engines) {
   await expect(name, 'the verdict at the limit', await text(page, '#calcVerdict'), 'No difference. Hit factor 5.00 \u2192 5.00.');
 
   // Major, and a chance.
-  await tap(page, '[data-calc-set="pf"][data-v="major"]');
+  await tap(page, '[data-group="open"]');
   await expect(name, 'C to A, major', await rowTime(page, 1), '0.20 s');
   await expect(name, 'D to A, major', await rowTime(page, 2), '0.60 s');
   await tap(page, '[data-calc-set="chance"][data-v="80"]');
   await expect(name, 'C to A, major at 80%', await rowTime(page, 1), '0.16 s');
   await expect(name, 'the verdict at 80%', await text(page, '#calcVerdict'), 'Leave it. Hit factor 5.00 \u2192 4.91.');
-  if ((await page.getAttribute('[data-calc-set="pf"][data-v="major"]', 'aria-pressed')) !== 'true') fail(name, 'Major is not shown as chosen');
+  if ((await page.getAttribute('[data-group="open"]', 'aria-pressed')) !== 'true') fail(name, 'Major is not shown as chosen');
   await look(page, `${name} major at 80`);
 
   // A decimal comma, and a field left empty.
@@ -170,8 +177,8 @@ for (const name of engines) {
 
   // Back leaves; in again, what was entered is still there.
   await page.goBack();
-  await page.waitForSelector('#stChart svg');
-  if (await page.$('#calcHf')) fail(name, 'the calculator is still on screen after Back');
+  await page.waitForSelector('#st-short');
+  if (await page.$('#calcHf')) fail(name, 'the deep dive is still on screen after Back');
   await page.goBack();
   await page.waitForSelector('.pcard');
   if (/[?&](calc|numbers)=1/.test(page.url())) fail(name, 'Back did not leave stage math');
@@ -191,13 +198,13 @@ for (const name of engines) {
 
   // A reload keeps the view.
   await tap(page, '[data-calc-open]');
-  await page.waitForSelector('#stChart svg');
+  await page.waitForSelector('#st-short');
   await page.reload();
-  await page.waitForSelector('#stChart svg').catch(() => fail(name, 'a reload did not keep stage math'));
+  await page.waitForSelector('#st-short').catch(() => fail(name, 'a reload did not keep stage math'));
   await tap(page, '[data-numbers-open]');
   await page.waitForSelector('#calcHf');
   await page.reload();
-  await page.waitForSelector('#calcHf').catch(() => fail(name, 'a reload did not keep the calculator'));
+  await page.waitForSelector('#calcHf').catch(() => fail(name, 'a reload did not keep the deep dive'));
 
   // A wide screen: one choice beside the stage.
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -206,9 +213,9 @@ for (const name of engines) {
     return b.left >= a.right;
   });
   if (!side) fail(name, 'on a wide screen one choice is not beside the stage');
-  await look(page, `${name} calculator, wide`);
+  await look(page, `${name} deep dive, wide`);
   await page.goBack();
-  await page.waitForSelector('#stChart svg');
+  await page.waitForSelector('#st-short');
   await look(page, `${name} stage math, wide`);
 
   for (const e of errors) fail(name, `page error: ${e}`);

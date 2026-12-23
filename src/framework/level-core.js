@@ -125,5 +125,14 @@
     return { max: max, points: Math.round(l.points * k), time: r1(l.time * k), slowTime: r1(l.slowTime * k) };
   }
 
-  T.levelCore = { GROUPS: GROUPS, group: group, levels: levels, level: level, rate: rate, stage: stage, now: level("club") };
+  /* A slow, a usual and a fast stage worth `max` points, each with its hit
+     factor as printed. The lessons count with that one. */
+  function paces(l, max){
+    var b = stage(l, max);
+    return [["slow", "Slow", b.slowTime], ["usual", "Usual", b.time], ["fast", "Fast", r1(b.points / l.fast)]].map(function(x){
+      return { id: x[0], name: x[1], points: b.points, time: x[2], hf: r1(b.points / x[2]) };
+    });
+  }
+
+  T.levelCore = { GROUPS: GROUPS, group: group, levels: levels, level: level, rate: rate, stage: stage, paces: paces, now: level("club") };
 })();

@@ -4,7 +4,7 @@
  *   - Landing picker (no active pack): the home view. See renderer.renderLanding.
  *   - Pack view (?pack=<id> active).
  *   - The test (?test=1), drawn by assess.js. Leaving it drops a test under way.
- *   - Stage math (?calc=1), drawn by stage.js, and its calculator
+ *   - Stage math (?calc=1), drawn by stage.js, and its deep dive
  *     (?numbers=1), drawn by calc.js.
  *   - Plan a stage (?plan=1), drawn by plan.js.
  *   - The guess (?guess=1), drawn by guess.js. Leaving the questions stores nothing.
