@@ -70,6 +70,9 @@ the figures. 18 it draws (11 there, 7 at Ockelbo) were not read.
 4. **Points and time in minor.** One stage of 16 rounds. `time` is 16 times the
    median seconds a round on stages of 13 to 24 rounds. `points` is that time at
    the median hit factor on the same stages.
+   Stage math shows the same shooter on a stage worth 120 points, so both are
+   multiplied by 1.5. At the eight matches 98 of 121 stages were worth an even
+   ten, most often 60, 120 or 160, and the rest ended in 5.
 5. **Slow and fast.** For each shooter, the hit factors at 10% and 90% of their
    stages, and then the median over the level. `slowTime` is about `points / slow`.
 6. **Major against minor.** Each major result on a stage of 13 to 24 rounds is

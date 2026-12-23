@@ -108,7 +108,7 @@ for (const name of engines) {
   await page.locator('[data-st-pick="t4:yes"]').click();
   await look(page, `${name} plan a stage, wide`);
   await page.locator('.st-answer [data-calc-open]').click();
-  await page.waitForSelector('#stChart svg');
+  await page.waitForSelector('#st-short');
   if (await page.$('#pl-h')) fail(name, 'both lessons are on screen');
   await page.locator('[data-level="new"]').click();
   await page.locator('[data-group="standard"]').click();

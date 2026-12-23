@@ -1677,7 +1677,7 @@ h2.gs-first{margin-top:0}
 .gs-note{margin-top:18px}
 .gs-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
 
-/* ===== Stage math (stage.js, and its calculator calc.js) ===== */
+/* ===== Stage math (stage.js, and its deep dive calc.js) ===== */
 /* It borrows the test's headings, notes and rows (.as-*). */
 body.is-calc .hero:empty{display:none}
 .hero-calc .calc-open{min-width:132px;justify-content:center}
@@ -1769,11 +1769,6 @@ body.is-calc .hero:empty{display:none}
 .st-table thead th{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);vertical-align:bottom}
 .st-table tbody th{font-weight:600}
 .st-table td{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.st-cost{flex:1 1 280px;max-width:420px;min-width:0}
-.st-slide{display:flex;align-items:center;gap:14px}
-.st-slide input{flex:1;min-width:0;height:var(--tap);margin:0;accent-color:var(--amber)}
-.st-slide input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.st-slide output{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
 .st-places{display:flex;flex-wrap:wrap;gap:8px}
 .st-places button{
   min-height:var(--tap); padding:0 12px; cursor:pointer;
@@ -1788,7 +1783,8 @@ body.is-calc .hero:empty{display:none}
 .st-key li{display:flex;align-items:center;gap:7px}
 .st-key span{width:20px;border-top:3px solid var(--go)}
 .st-key .k-not{border-top:2px dashed var(--muted2)}
-.st-key .k-cost{border-top-color:var(--amber)}
+.st-key .k-do,.st-key .k-leave{height:12px;border-top:0;background:var(--go)}
+.st-key .k-leave{background:var(--line2)}
 .st-key .k-band{height:10px;border-top:0;background:var(--amber);opacity:.3}
 .st-src{margin-top:28px}
 .chart{width:100%;height:auto}
@@ -1797,9 +1793,9 @@ body.is-calc .hero:empty{display:none}
 .chart .ch-zone{font-size:14px}
 .ch-grid{stroke:var(--line);stroke-width:1}
 .ch-axis{stroke:var(--line2);stroke-width:1}
-.ch-pays{stroke:var(--go);stroke-width:2.5}
-.ch-not{stroke:var(--muted2);stroke-width:1.5;stroke-dasharray:4 4}
-.ch-cost{stroke:var(--amber);stroke-width:2.5;stroke-linecap:round}
+.ch-do{fill:var(--go)}
+.ch-leave{fill:var(--line2)}
+.ch-now{stroke:var(--text);stroke-width:2}
 .ch-area{fill:var(--go);opacity:.14}
 .st-range{white-space:nowrap}
 .ch-band{fill:var(--amber);opacity:.14}
@@ -1807,6 +1803,9 @@ body.is-calc .hero:empty{display:none}
 .ch-dot{fill:var(--text);stroke:var(--void);stroke-width:2}
 .st-table.words th,.st-table.words td{text-align:left;font-family:var(--sans)}
 .st-table.words thead th{font-family:var(--mono)}
+.st-do{font-weight:700}
+.st-do.yes{color:var(--go)}
+.st-do.no{color:var(--amber)}
 .st-hits .st-sum:first-child{margin-left:0}
 .st-key .k-see{border-top:1px solid var(--muted)}
 /* Plan a stage: the stage from above, and the plan as a row. */

@@ -126,3 +126,41 @@ test('an unknown level is Club, an unknown group minor, and that is where the le
   assert.equal(V.level('pro', 'x').group, 'minor');
   assert.equal(V.now.id + V.now.group, 'clubminor');
 });
+
+test('the 120 point stage in the text is the same shooter: same hit factors, and even tens', () => {
+  for (const l of ALL) {
+    const b = V.stage(l, 120);
+    assert.equal(b.max, 120);
+    close(b.points / b.time, V.rate(l), 0.05, `${at(l)} rate`);
+    close(b.points / b.slowTime, l.slow, 0.07, `${at(l)} slow`);
+    assert.ok(b.points < b.max);
+  }
+});
+
+// The rules of thumb in stage.js, against the seconds the page prints.
+test('the short version holds at every level', () => {
+  for (const l of ALL) {
+    const hf = V.paces(l, 120)[1].hf;
+    const says = (points, cost) => window.TORRELD.calcCore.answer(points / hf, cost);
+    const swift = l.id === 'strong' || l.id === 'pro';
+    assert.equal(says(gain(l, 'miss'), l.back), 'yes', at(l));
+    const back = says(gain(l, 'miss'), l.run);
+    if (l.id === 'new') assert.equal(back, 'yes', at(l));
+    if (l.id === 'club') assert.ok(15 / hf - l.run > -0.1 && 15 / hf - l.run < 0.5, at(l));
+    if (swift) assert.equal(back, 'no', at(l));
+    assert.notEqual(says(gain(l, 'd'), l.on), 'no', at(l));
+    if (l.pf === 'minor' || !swift) assert.equal(says(gain(l, 'd'), l.on), 'yes', at(l));
+    assert.equal(says(gain(l, 'd'), l.back) === 'yes', l.id === 'new' && l.group !== 'open', at(l));
+    assert.notEqual(says(gain(l, 'c'), l.on), 'yes', at(l));
+    assert.equal(says(gain(l, 'bonus'), l.pair), 'yes', at(l));
+    if (l.id === 'new') assert.equal(says(gain(l, 'bonus'), l.pair + 1), 'yes', at(l));
+    if (swift) assert.notEqual(says(gain(l, 'bonus'), l.pair + 1), 'yes', at(l));
+  }
+});
+
+test('a slow, a usual and a fast stage have the level\'s own hit factors', () => {
+  for (const l of ALL) {
+    const [slow, usual, fast] = V.paces(l, 120);
+    close(slow.hf, l.slow, 0.1, at(l)); close(usual.hf, V.rate(l), 0.1, at(l)); close(fast.hf, l.fast, 0.1, at(l));
+  }
+});

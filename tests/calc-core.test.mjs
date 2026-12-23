@@ -90,3 +90,11 @@ test('the hit factor a make-up pays under', () => {
 test('paysUnder and worthUnder are the same limit', () => {
   for (const g of [1, 2, 4, 15]) for (const c of [0.3, 0.8, 3]) near(C.worthUnder(g, C.paysUnder(g, c, 0.8), 0.8), c);
 });
+
+test('the answer is read from the printed tenths, and close is even', () => {
+  assert.equal(C.answer(1.1, 0.7), 'yes');
+  assert.equal(C.answer(0.5, 0.7), 'no');
+  assert.equal(C.answer(1.06, 1.1), 'even');   // both print as 1.1
+  assert.equal(C.answer(3.9, 3.8), 'even');    // a tenth of nearly four
+  assert.equal(C.answer(0.8, 0.9), 'no');      // a tenth of nearly one
+});
